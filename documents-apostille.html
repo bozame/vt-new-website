@@ -743,9 +743,8 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .docs-photo img{width:100%;height:100%;object-fit:cover}
 
 /* --- perks grid (title-only cards) --- */
-.vtw .perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.vtw .perk{display:flex;align-items:center;gap:16px;padding:22px;border-radius:var(--r);background:var(--white);box-shadow:0 0 0 1px var(--line);transition:transform .25s var(--ease),box-shadow .25s}
-.vtw .perk:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--pale),0 24px 40px -28px rgba(10,20,48,.4)}
+.vtw .perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
+.vtw .perk{display:flex;align-items:center;gap:16px;padding:8px 0}
 .vtw .perk .use-ico{flex:0 0 52px;background:var(--ice);color:var(--cobalt)}
 .vtw .perk h3{font-size:17px!important;line-height:1.3!important;color:var(--night)}
 @media(max-width:1024px){.vtw .perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
