@@ -1161,6 +1161,7 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
 /* Sworn: bold title, bigger cards, white background, blue borders */
 #vt-pricing #vp-sworn{background:#FFFFFF;border-top:1px solid #DCE3EF}
 #vt-pricing #vp-sworn h2.vp-sworn-title{font-weight:800!important}
+#vt-pricing #vp-rates h2{font-weight:800!important}
 #vt-pricing .vp-country{padding:20px 22px 22px;background:#FFFFFF;box-shadow:inset 1px 1px 0 #BCD0F5,1px 1px 0 #BCD0F5}
 #vt-pricing .vp-country:hover{background:#F5F8FE}
 #vt-pricing .vp-country-head{gap:10px}
@@ -1174,6 +1175,46 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
   #vt-pricing .vp-country h3{font-size:15px!important}
   #vt-pricing .vp-country-price{font-size:24px}
 }
+/* Client logos */
+.vap .vap-marquee{
+  position:relative;
+  overflow:hidden;
+  padding-block:6px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+}
+.vap .vap-marquee-track{display:flex;width:max-content;animation:vapMarquee 45s linear infinite}
+.vap .vap-marquee:hover .vap-marquee-track{animation-play-state:paused}
+.vap .vap-logos{display:flex;gap:14px;padding-right:14px}
+.vap .vap-logo{
+  width:160px;
+  height:88px;
+  display:grid;
+  place-items:center;
+  padding:14px;
+  border:1px solid var(--line);
+  background:var(--white);
+}
+.vap .vap-logo img{
+  display:block;
+  max-width:86%;
+  max-height:50px;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  filter:grayscale(1);
+  opacity:.72;
+  transition:filter .3s,opacity .3s;
+}
+.vap .vap-logo:hover img{filter:none;opacity:1}
+@keyframes vapMarquee{to{transform:translateX(-50%)}}
+/* Meet Our Clients: harmonized with the new website */
+.vap .vap-clients{background:#FFFFFF;padding-bottom:clamp(64px,7vw,100px)}
+.vap .vap-logo{width:176px;height:96px;border:1px solid #DCE3EF;border-radius:16px;background:#FFFFFF;transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.vap .vap-logo:hover{border-color:#BCD0F5;box-shadow:0 18px 30px -22px rgba(10,20,48,.35);transform:translateY(-2px)}
+.vap .vap-logos{gap:16px;padding-right:16px}
+@media(max-width:560px){.vap .vap-logo{width:132px;height:76px}}
+@media(prefers-reduced-motion:reduce){.vap .vap-marquee-track{animation:none!important}}
 </style>
 
   <!-- HERO -->
@@ -1236,6 +1277,59 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
           <span class="vap-tl-num">STEP 03</span>
           <h3>Deliver to your client</h3>
           <p>In the agreed format, with the certification or extra service your order needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+  <!-- MEET OUR CLIENTS (logo marquee from apostille-pricing.html) -->
+<div class="vap">
+<!-- CLIENT LOGOS -->
+  <section class="vap-section vap-clients" aria-labelledby="vap-clients-title">
+    <div class="vap-wrap">
+      <div class="vap-center" data-reveal>
+        <h2 id="vap-clients-title">Meet Our Clients</h2>
+      </div>
+    </div>
+
+    <div class="vap-marquee">
+      <div class="vap-marquee-track">
+        <div class="vap-logos" role="list" aria-label="Our clients">
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c3104c607891038458a874.png"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d35448a4fe43b0fd694c.png"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/69515856ee10476e01035ca5.webp"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/695159b2835a584884f54398.png"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d35444a66354a51a171c.png"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/6951591f835a584ffaf5346a.png"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d3547886d6db4f58b205.png"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d3544ab6403f3ae3e22a.png"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d3547886d67b2b58b206.jpeg"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c3104d3164e923f1df91af.jpeg"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d35444a66314ca1a170f.jpeg"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d354c6b38030198e6164.png"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/69515825835a58eae6f51c78.png"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/695fe93fd461d41bb22f99f4.webp"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d354353d13461d02c223.jpeg"></div>
+          <div class="vap-logo" role="listitem"><img loading="lazy" decoding="async" alt="Client logo" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/695fead96eabe604622e3a87.png"></div>
+        </div>
+
+        <div class="vap-logos" aria-hidden="true">
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c3104c607891038458a874.png"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d35448a4fe43b0fd694c.png"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/69515856ee10476e01035ca5.webp"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/695159b2835a584884f54398.png"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d35444a66354a51a171c.png"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/6951591f835a584ffaf5346a.png"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d3547886d6db4f58b205.png"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d3544ab6403f3ae3e22a.png"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d3547886d67b2b58b206.jpeg"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c3104d3164e923f1df91af.jpeg"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d35444a66314ca1a170f.jpeg"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d354c6b38030198e6164.png"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/69515825835a58eae6f51c78.png"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/695fe93fd461d41bb22f99f4.webp"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/68c1d354353d13461d02c223.jpeg"></div>
+          <div class="vap-logo"><img loading="lazy" decoding="async" alt="" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/FjpLBy1JLPyNXZorivyF/media/695fead96eabe604622e3a87.png"></div>
         </div>
       </div>
     </div>
