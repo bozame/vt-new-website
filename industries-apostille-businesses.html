@@ -610,7 +610,6 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 </style>
 
 <main class="vtw">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
 /* ===== Styles copied from apostille-pricing.html (process + pricing), used only on this page ===== */
 html:has(.vap),body:has(.vap){overflow-x:clip}
@@ -1072,26 +1071,67 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
   #vt-pricing *,#vt-pricing *::before{transition:none!important;animation:none!important}
 }
 #vt-pricing{width:100%!important;margin:0!important}
-/* How it works: same design as apostille-pricing.html, with the new website colors */
-.vap{--navy:#0A1430;--gold:#F6B91C;--on-navy:#DCE7FA;--tag-navy:#9FB1D4;--accent:#1F4FE0;--cta:#1F4FE0}
-.vap .vap-process{
-  background:
-    radial-gradient(42% 70% at 92% 10%,rgba(31,79,224,.45),transparent 70%),
-    radial-gradient(30% 50% at 4% 100%,rgba(246,185,28,.10),transparent 70%),
-    var(--navy);
-  border-bottom:1px solid rgba(255,255,255,.08);
-}
-.vap .vap-timeline::before{background:rgba(159,177,212,.25)}
-.vap .vap-tl-node{box-shadow:0 0 0 8px var(--navy),0 0 0 9px rgba(31,79,224,.35)}
+/* ===== Harmonized with the new website: same layout as apostille-pricing.html,
+   but with the site's font, title sizes, colors and section rhythm ===== */
+.vap,#vt-pricing{font-family:"Plus Jakarta Sans",Arial,sans-serif!important}
+.vap{--navy:#0B1A3F;--gold:#F6B91C;--muted:#4D5B78;--accent:#1F4FE0;--cta:#1F4FE0;--line:#DCE3EF;--pad:clamp(20px,5vw,72px);background:transparent;font-size:16px}
+.vap .vap-wrap{max-width:1280px}
+.vap .vap-section{padding-block:clamp(72px,8vw,120px)}
+.vap h2,.vap h3,#vt-pricing h2,#vt-pricing h3{font-family:"Plus Jakarta Sans",Arial,sans-serif!important;font-weight:800!important;letter-spacing:-.025em}
+.vap h2,#vt-pricing h2,#vt-pricing .vp-section h2{font-size:clamp(30px,3.4vw,46px)!important;line-height:1.1!important;color:#0B1A3F}
+.vap h2 em,#vt-pricing h2 em,#vt-pricing .vp-section h2 em{color:inherit!important}
 
-/* Pricing: same design as apostille-pricing.html, with the new website colors */
+/* How It Works: light version of the timeline */
+.vap .vap-process{background:#EEF3FB;border:0}
+.vap .vap-process h2{color:#0B1A3F}
+.vap .vap-process .vap-center p{color:#4D5B78;font-size:clamp(16px,1.3vw,18px)}
+.vap .vap-timeline::before{background:#DCE3EF}
+.vap .vap-timeline::after{background:#F6B91C}
+.vap .vap-tl-node{background:#FFFFFF;border:2px solid #1F4FE0;color:#1F4FE0;box-shadow:0 0 0 8px #EEF3FB,0 18px 30px -18px rgba(31,79,224,.55)}
+.vap .vap-tl-step:hover .vap-tl-node{background:#1F4FE0;color:#FFFFFF}
+.vap .vap-tl-num{color:#1F4FE0;font-weight:800;letter-spacing:.14em}
+.vap .vap-tl-step h3{color:#0B1A3F;font-size:19px!important}
+.vap .vap-tl-step p{color:#4D5B78;font-size:15.5px}
+
+/* Pricing */
 #vt-pricing{
-  --vp-paper:#EEF3FB;--vp-navy:#0A1430;--vp-accent:#1F4FE0;--vp-blue:#1F4FE0;--vp-copy:#4D5B78;
+  --vp-paper:#FFFFFF;--vp-navy:#0A1430;--vp-accent:#1F4FE0;--vp-blue:#1F4FE0;--vp-copy:#4D5B78;
   --vp-line:#DCE3EF;--vp-on-navy:#DCE7FA;--vp-tag-navy:#9FB1D4;
+  --vp-serif:"Plus Jakarta Sans",Arial,sans-serif;--vp-sans:"Plus Jakarta Sans",Arial,sans-serif;
+  background:#FFFFFF;font-size:16px;
 }
-#vt-pricing .vp-rush{background:radial-gradient(ellipse 45% 130% at 50% 50%,rgba(31,79,224,.08),transparent 70%),var(--vp-paper)}
-#vt-pricing .vp-rate-table thead th{background:var(--vp-navy)}
-#vt-pricing .vp-rate-table thead th span{color:#F6B91C}
+#vt-pricing .vp-wrap{max-width:1280px;padding-inline:clamp(20px,5vw,72px)}
+#vt-pricing .vp-section{padding-block:clamp(72px,8vw,120px)}
+#vt-pricing .vp-heading-stack::after{display:none}
+#vt-pricing .vp-sub{color:#4D5B78;font-size:clamp(16px,1.3vw,18px)}
+#vt-pricing .vp-table-scroll{border:0;border-radius:20px;box-shadow:0 0 0 1px #DCE3EF,0 30px 50px -36px rgba(10,20,48,.35)}
+#vt-pricing .vp-rate-table thead th{background:#0A1430;color:#9FB1D4}
+#vt-pricing .vp-rate-table thead th span{color:#FFFFFF;font-weight:800;font-size:24px}
+#vt-pricing .vp-rate-table tr>:first-child{padding-left:18px}
+#vt-pricing .vp-rate-table tbody th{background:#FFFFFF;color:#0B1A3F;font-weight:700}
+#vt-pricing .vp-table-prices td{color:#0B1A3F;font-size:22px;font-weight:800}
+#vt-pricing .vp-table-prices:first-child td{color:#1F4FE0}
+#vt-pricing .vp-rate-table tbody tr:nth-child(even)>*{background:#F7F9FD}
+#vt-pricing .vp-more{color:#1F4FE0;font-weight:600}
+#vt-pricing .vp-table-foot{color:#4D5B78}
+/* rush: speed = red, like the rest of the site */
+#vt-pricing .vp-rush{background:#FFFFFF;border-top:1px solid #DCE3EF}
+#vt-pricing .vp-rush-mark{border:0;background:#FDE9E9;color:#EF2B2D}
+#vt-pricing .vp-rush-mark .vp-icon{color:#EF2B2D}
+#vt-pricing .vp-rush .vp-kicker{color:#EF2B2D;font-weight:800}
+#vt-pricing .vp-rush h2{font-size:clamp(26px,2.6vw,34px)!important}
+#vt-pricing .vp-rush p{color:#4D5B78}
+#vt-pricing .vp-rush p strong{color:#0B1A3F}
+/* sworn: white cards on ice */
+#vt-pricing #vp-sworn{background:#EEF3FB;border-top:0}
+#vt-pricing .vp-sworn-head::before{background:linear-gradient(90deg,transparent,#DCE3EF 30%,#1F4FE0)}
+#vt-pricing .vp-sworn-head::after{background:linear-gradient(90deg,#1F4FE0,#DCE3EF 70%,transparent)}
+#vt-pricing .vp-country{background:#FFFFFF}
+#vt-pricing .vp-country:hover{background:#F7F9FD}
+#vt-pricing .vp-country h3{font-size:16px!important;color:#0B1A3F}
+#vt-pricing .vp-country-price{font-weight:800;font-size:24px;color:#0B1A3F}
+#vt-pricing .vp-time{color:#4D5B78}
+#vt-pricing .vp-time .vp-icon{color:#1F4FE0}
 </style>
 
   <!-- HERO -->
@@ -1130,7 +1170,7 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
   <section class="vap-section vap-process" aria-labelledby="vap-process-title">
     <div class="vap-wrap">
       <div class="vap-center" data-reveal>
-        <h2 id="vap-process-title">How it <em>works</em></h2>
+        <h2 id="vap-process-title">How It Works</h2>
         <p>A delivery plan agreed before any work begins.</p>
       </div>
 
@@ -1223,7 +1263,7 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
   <section class="vp-section" id="vp-rates">
     <div class="vp-wrap vp-rates-layout">
       <div class="vp-heading vp-heading-stack">
-        <h2>Our <em>pricing</em></h2>
+        <h2>Our Pricing</h2>
         <p class="vp-sub">USD rates for language pairs that include English.</p>
       </div>
 
@@ -1309,7 +1349,7 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
 
         <div class="vp-rush-text">
           <span class="vp-kicker">Rush orders</span>
-          <h2 id="vp-rush-title">Need it <em>sooner?</em></h2>
+          <h2 id="vp-rush-title">Need It Sooner?</h2>
         </div>
 
         <p>
@@ -1324,7 +1364,7 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
   <section class="vp-section vp-divider" id="vp-sworn" aria-labelledby="vp-sworn-title">
     <div class="vp-wrap">
       <div class="vp-sworn-head">
-        <h2 class="vp-sworn-title" id="vp-sworn-title">Sworn <em>Translation</em></h2>
+        <h2 class="vp-sworn-title" id="vp-sworn-title">Sworn Translation</h2>
       </div>
 
       <div class="vp-country-grid" id="vp-country-grid"><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/ar.svg" alt="" width="26" height="18" loading="lazy"><h3>Argentina</h3></div><div class="vp-country-price">$70</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>24–96 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/at.svg" alt="" width="26" height="18" loading="lazy"><h3>Austria</h3></div><div class="vp-country-price">$75</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>24–48 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/br.svg" alt="" width="26" height="18" loading="lazy"><h3>Brazil</h3></div><div class="vp-country-price">$40</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>12–48 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/co.svg" alt="" width="26" height="18" loading="lazy"><h3>Colombia</h3></div><div class="vp-country-price">$27</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>12–24 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/hr.svg" alt="" width="26" height="18" loading="lazy"><h3>Croatia</h3></div><div class="vp-country-price">$60</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>24–48 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/cz.svg" alt="" width="26" height="18" loading="lazy"><h3>Czech Republic</h3></div><div class="vp-country-price">$100</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>48-72 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/do.svg" alt="" width="26" height="18" loading="lazy"><h3>Dominican Republic</h3></div><div class="vp-country-price">$50</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>48-72 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/ec.svg" alt="" width="26" height="18" loading="lazy"><h3>Ecuador</h3></div><div class="vp-country-price">$44</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>24–48 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/eg.svg" alt="" width="26" height="18" loading="lazy"><h3>Egypt</h3></div><div class="vp-country-price">$45</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>24–96 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/fr.svg" alt="" width="26" height="18" loading="lazy"><h3>France</h3></div><div class="vp-country-price">$90</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>5 business days</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/gr.svg" alt="" width="26" height="18" loading="lazy"><h3>Greece</h3></div><div class="vp-country-price">$50</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>48–72 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/it.svg" alt="" width="26" height="18" loading="lazy"><h3>Italy</h3></div><div class="vp-country-price">$125</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>12–24 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/mx.svg" alt="" width="26" height="18" loading="lazy"><h3>Mexico</h3></div><div class="vp-country-price">$45</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>48–72 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/pe.svg" alt="" width="26" height="18" loading="lazy"><h3>Peru</h3></div><div class="vp-country-price">$55</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>48–72 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/ph.svg" alt="" width="26" height="18" loading="lazy"><h3>Philippines</h3></div><div class="vp-country-price">$40</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>24–48 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/pl.svg" alt="" width="26" height="18" loading="lazy"><h3>Poland</h3></div><div class="vp-country-price">$55</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>24–72 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/pt.svg" alt="" width="26" height="18" loading="lazy"><h3>Portugal</h3></div><div class="vp-country-price">$60</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>24–48 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/sa.svg" alt="" width="26" height="18" loading="lazy"><h3>Saudi Arabia</h3></div><div class="vp-country-price">$120</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>5 business days</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/es.svg" alt="" width="26" height="18" loading="lazy"><h3>Spain</h3></div><div class="vp-country-price">$45</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>12–24 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/tr.svg" alt="" width="26" height="18" loading="lazy"><h3>Turkey</h3></div><div class="vp-country-price">$50</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>24–48 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/ua.svg" alt="" width="26" height="18" loading="lazy"><h3>Ukraine</h3></div><div class="vp-country-price">$50</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>24–48 hr</span></div></article><article class="vp-country"><div class="vp-country-head"><img class="vp-flag" src="https://flagcdn.com/ve.svg" alt="" width="26" height="18" loading="lazy"><h3>Venezuela</h3></div><div class="vp-country-price">$45</div><div class="vp-time"><svg class="vp-icon" aria-hidden="true"><use href="#vp-clock"/></svg><span>48-72 hr</span></div></article></div>
