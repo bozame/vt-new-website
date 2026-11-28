@@ -1132,6 +1132,48 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
 #vt-pricing .vp-country-price{font-weight:800;font-size:24px;color:#0B1A3F}
 #vt-pricing .vp-time{color:#4D5B78}
 #vt-pricing .vp-time .vp-icon{color:#1F4FE0}
+
+/* --- round 2 --- */
+/* How It Works: same design, in the Visa Translators logo colors (blue, yellow, red) */
+.vap .vap-process{background:#EEF3FB;border-top:0}
+.vap .vap-timeline::before{background:#C9D8F7}
+.vap .vap-timeline::after{background:linear-gradient(90deg,#1F4FE0,#F6B91C 50%,#EF2B2D)}
+.vap .vap-tl-node{box-shadow:0 0 0 8px #EEF3FB}
+.vap .vap-tl-step:nth-child(1) .vap-tl-node{border-color:#1F4FE0;color:#1F4FE0;background:#EEF3FB}
+.vap .vap-tl-step:nth-child(2) .vap-tl-node{border-color:#F6B91C;color:#B07F00;background:#FEF6DD}
+.vap .vap-tl-step:nth-child(3) .vap-tl-node{border-color:#EF2B2D;color:#EF2B2D;background:#FDE9E9}
+.vap .vap-tl-step:nth-child(1):hover .vap-tl-node{background:#1F4FE0;color:#FFFFFF}
+.vap .vap-tl-step:nth-child(2):hover .vap-tl-node{background:#F6B91C;color:#0B1A3F}
+.vap .vap-tl-step:nth-child(3):hover .vap-tl-node{background:#EF2B2D;color:#FFFFFF}
+.vap .vap-tl-step:nth-child(1) .vap-tl-num{color:#1F4FE0}
+.vap .vap-tl-step:nth-child(2) .vap-tl-num{color:#B07F00}
+.vap .vap-tl-step:nth-child(3) .vap-tl-num{color:#EF2B2D}
+
+/* Scopes table: no dark header */
+#vt-pricing .vp-rate-table thead th{background:#EEF3FB;color:#4D5B78;border-bottom:2px solid #1F4FE0;border-left-color:#DCE3EF}
+#vt-pricing .vp-rate-table thead th span{color:#1F4FE0}
+#vt-pricing .vp-rate-table thead th:first-child{color:#0B1A3F}
+@media(max-width:760px){#vt-pricing .vp-rate-table thead th:first-child{background:#EEF3FB}}
+
+/* Rush: very subtle gradient */
+#vt-pricing .vp-rush{background:radial-gradient(ellipse 50% 140% at 50% 50%,rgba(31,79,224,.07),transparent 70%),#FFFFFF}
+
+/* Sworn: bold title, bigger cards, white background, blue borders */
+#vt-pricing #vp-sworn{background:#FFFFFF;border-top:1px solid #DCE3EF}
+#vt-pricing #vp-sworn h2.vp-sworn-title{font-weight:800!important}
+#vt-pricing .vp-country{padding:20px 22px 22px;background:#FFFFFF;box-shadow:inset 1px 1px 0 #BCD0F5,1px 1px 0 #BCD0F5}
+#vt-pricing .vp-country:hover{background:#F5F8FE}
+#vt-pricing .vp-country-head{gap:10px}
+#vt-pricing .vp-flag{width:30px;height:20px;flex:0 0 30px}
+#vt-pricing .vp-country h3{font-size:18px!important}
+#vt-pricing .vp-country-price{margin-top:12px;font-size:30px}
+#vt-pricing .vp-time{margin-top:9px;font-size:14px}
+#vt-pricing .vp-time .vp-icon{width:15px;height:15px}
+@media(max-width:600px){
+  #vt-pricing .vp-country{padding:14px}
+  #vt-pricing .vp-country h3{font-size:15px!important}
+  #vt-pricing .vp-country-price{font-size:24px}
+}
 </style>
 
   <!-- HERO -->
