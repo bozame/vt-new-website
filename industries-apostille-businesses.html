@@ -1570,7 +1570,7 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
 <script src="https://link.elite360.io/js/form_embed.js"></script>
 <script>
 (function(){
-  /* Meet Our Clients: logos keep scrolling; pointer on the right side = they go back to the right, on the left side = to the left (same speed) */
+  /* Meet Our Clients: logos keep scrolling; pointer on the right side = they go back to the right, on the left side = to the left; a bit faster near the edges */
   function init(){
     document.querySelectorAll(".vap .vap-marquee").forEach(function(m){
       if(m.dataset.ready) return; m.dataset.ready="1";
@@ -1582,8 +1582,10 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
       measure(); window.addEventListener("resize",measure,{passive:true});
       m.addEventListener("pointermove",function(e){
         var r=m.getBoundingClientRect(), rel=((e.clientX-r.left)/r.width)*2-1; /* -1 left edge, 1 right edge */
-        if(rel<-.1) target=-base;      /* pointer on the left: logos go left */
-        else if(rel>.1) target=base;   /* pointer on the right: logos go back to the right */
+        /* left half: go left, right half: go back to the right; near the edges a bit faster (up to 2x) */
+        var boost=1+Math.max(0,(Math.abs(rel)-.6)/.4);
+        if(rel<-.1) target=-base*boost;
+        else if(rel>.1) target=base*boost;
       });
       m.addEventListener("pointerleave",function(){target=-base});
       function step(ts){
