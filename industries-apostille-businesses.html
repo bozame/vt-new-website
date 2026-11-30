@@ -1568,6 +1568,44 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
     </div>
   </section>
 <script src="https://link.elite360.io/js/form_embed.js"></script>
+<script>
+(function(){
+  /* Meet Our Clients: logos keep scrolling; pointer on the left side = faster to the left, on the right side = faster to the right */
+  function init(){
+    document.querySelectorAll(".vap .vap-marquee").forEach(function(m){
+      if(m.dataset.ready) return; m.dataset.ready="1";
+      if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var track=m.querySelector(".vap-marquee-track"); if(!track) return;
+      track.style.animation="none";
+      var pos=0, half=0, base=0, v=0, target=0, last=null;
+      function measure(){ half=track.scrollWidth/2; base=half/45; if(!target) target=-base; if(!v) v=-base; }
+      measure(); window.addEventListener("resize",measure,{passive:true});
+      m.addEventListener("pointermove",function(e){
+        var r=m.getBoundingClientRect(), rel=((e.clientX-r.left)/r.width)*2-1; /* -1 left edge, 1 right edge */
+        if(rel<-.2) target=-base*(1+3.5*((-rel-.2)/.8));
+        else if(rel>.2) target=base*(1+3.5*((rel-.2)/.8));
+        else target=-base;
+      });
+      m.addEventListener("pointerleave",function(){target=-base});
+      function step(ts){
+        if(last===null) last=ts;
+        var dt=Math.min(.05,(ts-last)/1000); last=ts;
+        if(!half) measure();
+        v+=(target-v)*Math.min(1,dt*4);           /* smooth speed changes */
+        pos+=v*dt;
+        if(half){ if(pos<=-half) pos+=half; if(pos>0) pos-=half; }
+        track.style.transform="translateX("+pos+"px)";
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true}); else init();
+  window.addEventListener("load",init,{once:true});
+  document.addEventListener("hydrationDone",init);
+})();
+</script>
+
 </main>
 
 <script>
