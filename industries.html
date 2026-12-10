@@ -166,6 +166,7 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
 .vtw-hd .vtw-hd-list ul{display:grid;gap:0 10px}
 .vtw-hd .vtw-hd-list ul.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .vtw-hd .vtw-hd-list ul.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vtw-hd .vtw-hd-list ul.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vtw-hd .vtw-hd-mega .vtw-hd-list li a{padding:6px 10px;border-radius:9px;color:var(--ink);font-size:14px;font-weight:600;line-height:1.45}
 .vtw-hd .vtw-hd-mega .vtw-hd-list li a:hover{background:var(--ice);color:var(--cobalt)}
 @media(max-width:1024px){
@@ -411,10 +412,16 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .trust a:hover{color:var(--cobalt)}
 .vtw .trust img{width:52px;height:auto}
 .vtw .trust .ata-no{display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.02em}
+.vtw .trust .t-logos{display:flex;align-items:center;gap:8px;flex:none}
+.vtw .trust .t-logos img{width:auto;height:52px}
+.vtw .trust-4{grid-template-columns:1.3fr 1.3fr 1.15fr .8fr 1fr}
+.vtw .trust-4>*{gap:12px;padding:16px 14px;font-size:14.5px}
+.vtw .trust-4 .ata-no{font-size:12.5px}
+.vtw .trust-4 img[width="119"]{width:46px}
 .vtw .trust .ti{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:var(--ice);color:var(--cobalt)}
 
 /* --- SERVICES (bento) --- */
-.vtw .svc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:20px}
+.vtw .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .vtw .svc-card{
   position:relative;display:flex;flex-direction:column;padding:clamp(26px,3vw,40px);border-radius:var(--r);background:var(--white);
   box-shadow:0 0 0 1px var(--line);transition:transform .25s var(--ease),box-shadow .25s;
@@ -425,6 +432,8 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .svc-card h3 a:hover{color:inherit}
 .vtw .svc-card p{margin-top:12px;color:var(--muted);transition:color .3s}
 .vtw .svc-card .tl{margin-top:auto;padding-top:22px;position:relative;z-index:1;transition:color .3s}
+.vtw .svc-card .tl{align-self:flex-start;font-size:14.5px}
+.vtw .svc-card .tl svg{flex:none}
 .vtw .svc-ico{display:grid;place-items:center;width:52px;height:52px;margin-bottom:22px;border-radius:16px;background:var(--ice);color:var(--cobalt)}
 .vtw .svc .svc-ico{transition:background-color .3s,color .3s}
 .vtw.js .svc .svc-card[data-r]{transition:opacity .7s var(--ease),transform .3s var(--ease),box-shadow .3s,background-color .3s,color .3s}
@@ -844,8 +853,7 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
   .vtw .docs-head,.vtw .faq-head{position:static}
   .vtw .use-photo{aspect-ratio:16/10}
   .vtw .ind{grid-template-columns:minmax(0,1fr)}
-  .vtw .svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .vtw .svc>.svc-card:first-child{grid-column:1 / -1}
+  .vtw .svc{grid-template-columns:minmax(0,1fr)}
   .vtw .countries{grid-template-columns:repeat(4,minmax(0,1fr))}
   .vtw .pcard,.vtw .pphoto{justify-self:start}
   .vtw .docs-photo{display:none}
@@ -862,6 +870,12 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
   .vtw .quad-3{grid-template-columns:minmax(0,1fr)}
   .vtw .cta{grid-template-columns:minmax(0,1fr)}
   .vtw .cta .b{justify-self:start}
+}
+@media(max-width:1100px) and (min-width:761px){
+  .vtw .trust-4{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .vtw .trust-4>*{grid-column:span 2}
+  .vtw .trust-4>:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}
+  .vtw .trust-4>:nth-child(4){border-left:0}
 }
 @media(max-width:760px){
   .vtw .trust{grid-template-columns:minmax(0,1fr)}
@@ -946,20 +960,20 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
         <article class="svc-card svc-feature svc-c" data-r>
           <span class="svc-ico"><svg class="i" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 3h9l4 4v8"/><path d="M6 3v18h7"/><circle cx="17" cy="18" r="3"/><path d="m15.5 20.5-.8 2.5 2.3-1 2.3 1-.8-2.5"/></svg></span>
           <h3><a href="certified-translations.html">Certified Translations</a></h3>
-          <p>For documents you’re submitting to USCIS, a court, a university, or another institution that requests a certified translation. Your translation comes with a signed Certificate of Accuracy. If your recipient asks for notarization or a physical copy, include that in your quote request.</p>
-          <a class="tl" href="certified-translations.html">Explore Certified Translations<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p>For documents submitted to USCIS, courts, universities, or other institutions that request a certified translation. Includes a signed Certificate of Accuracy. Notarization and printed copies are available when needed.</p>
+          <a class="tl" href="certified-translations.html">View Certified Translation Services<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="svc-card svc-d" data-r>
           <span class="svc-ico"><svg class="i" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 3h6l-1 7h-4z"/><path d="M5 14h14v4H5zM4 21h16"/></svg></span>
           <h3><a href="sworn-translation.html">Sworn Translations</a></h3>
-          <p>For official use in countries where the receiving authority asks for a sworn translator. Tell us the destination country and who will receive the documents so we can confirm the available translation and delivery options.</p>
-          <a class="tl" href="sworn-translation.html">Explore Sworn Translations<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p>For documents submitted to foreign authorities that require a sworn or official translation. We coordinate with a qualified translator and guide you through the certification and delivery requirements for your destination.</p>
+          <a class="tl" href="sworn-translation.html">View Sworn Translation Services<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="svc-card svc-s" data-r>
           <span class="svc-ico"><svg class="i" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 7h10M7 11h10M7 15h6"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></span>
           <h3><span class="vtw-nolink">Standard Translations</span></h3>
-          <p>For materials you need to read, share, or use in your business. Choose standard translation for employee handbooks, product manuals, internal communications, or personal documents when a certificate isn’t required.</p>
-          <span class="vtw-nolink tl">Explore Standard Translations<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <p>For business, personal, and literary texts that don’t require certification. We translate employee handbooks, product manuals, internal communications, manuscripts, and more.</p>
+          <span class="vtw-nolink tl">View Standard Translation Services<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </article>
       </div>
     </div>

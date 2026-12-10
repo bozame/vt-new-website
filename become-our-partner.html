@@ -166,6 +166,7 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
 .vtw-hd .vtw-hd-list ul{display:grid;gap:0 10px}
 .vtw-hd .vtw-hd-list ul.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .vtw-hd .vtw-hd-list ul.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vtw-hd .vtw-hd-list ul.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vtw-hd .vtw-hd-mega .vtw-hd-list li a{padding:6px 10px;border-radius:9px;color:var(--ink);font-size:14px;font-weight:600;line-height:1.45}
 .vtw-hd .vtw-hd-mega .vtw-hd-list li a:hover{background:var(--ice);color:var(--cobalt)}
 @media(max-width:1024px){
@@ -411,10 +412,16 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .trust a:hover{color:var(--cobalt)}
 .vtw .trust img{width:52px;height:auto}
 .vtw .trust .ata-no{display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.02em}
+.vtw .trust .t-logos{display:flex;align-items:center;gap:8px;flex:none}
+.vtw .trust .t-logos img{width:auto;height:52px}
+.vtw .trust-4{grid-template-columns:1.3fr 1.3fr 1.15fr .8fr 1fr}
+.vtw .trust-4>*{gap:12px;padding:16px 14px;font-size:14.5px}
+.vtw .trust-4 .ata-no{font-size:12.5px}
+.vtw .trust-4 img[width="119"]{width:46px}
 .vtw .trust .ti{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:var(--ice);color:var(--cobalt)}
 
 /* --- SERVICES (bento) --- */
-.vtw .svc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:20px}
+.vtw .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .vtw .svc-card{
   position:relative;display:flex;flex-direction:column;padding:clamp(26px,3vw,40px);border-radius:var(--r);background:var(--white);
   box-shadow:0 0 0 1px var(--line);transition:transform .25s var(--ease),box-shadow .25s;
@@ -425,6 +432,8 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .svc-card h3 a:hover{color:inherit}
 .vtw .svc-card p{margin-top:12px;color:var(--muted);transition:color .3s}
 .vtw .svc-card .tl{margin-top:auto;padding-top:22px;position:relative;z-index:1;transition:color .3s}
+.vtw .svc-card .tl{align-self:flex-start;font-size:14.5px}
+.vtw .svc-card .tl svg{flex:none}
 .vtw .svc-ico{display:grid;place-items:center;width:52px;height:52px;margin-bottom:22px;border-radius:16px;background:var(--ice);color:var(--cobalt)}
 .vtw .svc .svc-ico{transition:background-color .3s,color .3s}
 .vtw.js .svc .svc-card[data-r]{transition:opacity .7s var(--ease),transform .3s var(--ease),box-shadow .3s,background-color .3s,color .3s}
@@ -844,8 +853,7 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
   .vtw .docs-head,.vtw .faq-head{position:static}
   .vtw .use-photo{aspect-ratio:16/10}
   .vtw .ind{grid-template-columns:minmax(0,1fr)}
-  .vtw .svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .vtw .svc>.svc-card:first-child{grid-column:1 / -1}
+  .vtw .svc{grid-template-columns:minmax(0,1fr)}
   .vtw .countries{grid-template-columns:repeat(4,minmax(0,1fr))}
   .vtw .pcard,.vtw .pphoto{justify-self:start}
   .vtw .docs-photo{display:none}
@@ -862,6 +870,12 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
   .vtw .quad-3{grid-template-columns:minmax(0,1fr)}
   .vtw .cta{grid-template-columns:minmax(0,1fr)}
   .vtw .cta .b{justify-self:start}
+}
+@media(max-width:1100px) and (min-width:761px){
+  .vtw .trust-4{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .vtw .trust-4>*{grid-column:span 2}
+  .vtw .trust-4>:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}
+  .vtw .trust-4>:nth-child(4){border-left:0}
 }
 @media(max-width:760px){
   .vtw .trust{grid-template-columns:minmax(0,1fr)}
@@ -910,7 +924,7 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
     </div>
   </section>
   <div class="w trust-wrap"><div class="trust">
-    <a href="https://www.atanet.org/member-directory/visa-translators-llc/" target="_blank" rel="noopener"><img src="data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAAdgAALQAAQUxQSNwCAAABkHJbW5BZTya/2alYx4rVqZLJZDPZ/Gby81sFXj7nzlo3RsQE4P+qu8vflMk/aeffJEqWvyiTDH+QkFS0nXyt277v61+gJK+flK9bOaj7v8zJuv9kzt7+UXJp5WfjP8rx4+EfBeef6aHlqc2Onvjd7mvbY4zbjLaSVMF82fYYU/yRV63pUnavWTtJCubKnm8OLq9ZU2W/6nVMEiUZMdNF5Wi9k3vJWtitaRfMP0kWTJTMfkm7OLx1LWzX0+OjQpIyIVa2y+7wYilsF49PZ5IRZilsZ49XH5XN4vHxjaTCvCibt8erpbB94IVKMphCZTPh3aGyWT1eeJIssJ5s1oB3n2yr4IVCkmI52V7w7sx2FdgPZ1OSGcaT7QP2HzdDomtkdj3sJ1fTSZJiSGxH2E8uE0S5PBK7EXYhnWUhyYzxzLbCLpXrhJuNk92MiTcrjKIPGcvshgmZXGyJVADCvkw4yGIpJFkwnNl3toMkzCfJAEB7F+xSyWQ4+QwjrrBfYBaSatpIKoCd/WATJfk9dvJZMehufkB0xlJJBgA6sJhESXIdCmyWAXdzNFvczQlLJakAPAfFIsqnjAS2U09uDheDu/msY0slSQEQR1bDVtnE4MFu7IhyvI65m20ZCZUkMyxpyCV2peMS+6m1KK3biCi7secSnyqPPMI4sCr7qbUqB0vjqDTXtXdU9qu0NmUzwEbdHZxsqXA4C9xaOB4Fy8WpefsSWWPlsO5fssbKdsGMNyt/q0or/pZ+DeVlAe3jl9UF/l0RXTfvnnBNqAuAMitPSRjMk9R7W0A1qQCA1Cn1QJmQMCp1SnZAMVQPnJbi0PQzdAG8LWL8mKDfAODHbgHg6tiBfrAlBwDFoB7W01JPh+Y1khyex0hZMPpdx4pHU3QoOdiDjujp0HV3pyzonp3iYZSrV4tHX7RTs2DudyqqeudjwXi4SU0eo6GQmjwmLvEq5Uq7w3goqpoPBztWUDggwgAAADAIAJ0BKncALgA+ZSyMRbuioRqt/QG4BkS0gzgzQF4Az0mw/8qt/JfsAAGPMSpc8r4IlWAS3FgLdGqPWwEFms3DXPx9A9aQZfIAAP78XjLt//uKJkXGShbPq1+3IPni/eHByfh7973uBPXo6IJLrQKcbw/JjIKoBFc4KSA1/nFRTntiEwo5hB3BLccV6QZQke59qMZH98Mt2WkNb0Jqau6lxPlLlu9ld9AFckobQ6FgnSJHJCFaNdCq+Ojaf/oDOQAA" alt="" width="119" height="46">American Translators Association Member</a><div><span class="ti ti-bolt"><svg class="i" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span>Rush Available</div><div><span class="ti ti-tag"><svg class="i" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Free White Labeling</div>
+    <a href="https://www.atanet.org/member-directory/visa-translators-llc/" target="_blank" rel="noopener"><img src="data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAAdgAALQAAQUxQSNwCAAABkHJbW5BZTya/2alYx4rVqZLJZDPZ/Gby81sFXj7nzlo3RsQE4P+qu8vflMk/aeffJEqWvyiTDH+QkFS0nXyt277v61+gJK+flK9bOaj7v8zJuv9kzt7+UXJp5WfjP8rx4+EfBeef6aHlqc2Onvjd7mvbY4zbjLaSVMF82fYYU/yRV63pUnavWTtJCubKnm8OLq9ZU2W/6nVMEiUZMdNF5Wi9k3vJWtitaRfMP0kWTJTMfkm7OLx1LWzX0+OjQpIyIVa2y+7wYilsF49PZ5IRZilsZ49XH5XN4vHxjaTCvCibt8erpbB94IVKMphCZTPh3aGyWT1eeJIssJ5s1oB3n2yr4IVCkmI52V7w7sx2FdgPZ1OSGcaT7QP2HzdDomtkdj3sJ1fTSZJiSGxH2E8uE0S5PBK7EXYhnWUhyYzxzLbCLpXrhJuNk92MiTcrjKIPGcvshgmZXGyJVADCvkw4yGIpJFkwnNl3toMkzCfJAEB7F+xSyWQ4+QwjrrBfYBaSatpIKoCd/WATJfk9dvJZMehufkB0xlJJBgA6sJhESXIdCmyWAXdzNFvczQlLJakAPAfFIsqnjAS2U09uDheDu/msY0slSQEQR1bDVtnE4MFu7IhyvI65m20ZCZUkMyxpyCV2peMS+6m1KK3biCi7secSnyqPPMI4sCr7qbUqB0vjqDTXtXdU9qu0NmUzwEbdHZxsqXA4C9xaOB4Fy8WpefsSWWPlsO5fssbKdsGMNyt/q0or/pZ+DeVlAe3jl9UF/l0RXTfvnnBNqAuAMitPSRjMk9R7W0A1qQCA1Cn1QJmQMCp1SnZAMVQPnJbi0PQzdAG8LWL8mKDfAODHbgHg6tiBfrAlBwDFoB7W01JPh+Y1khyex0hZMPpdx4pHU3QoOdiDjujp0HV3pyzonp3iYZSrV4tHX7RTs2DudyqqeudjwXi4SU0eo6GQmjwmLvEq5Uq7w3goqpoPBztWUDggwgAAADAIAJ0BKncALgA+ZSyMRbuioRqt/QG4BkS0gzgzQF4Az0mw/8qt/JfsAAGPMSpc8r4IlWAS3FgLdGqPWwEFms3DXPx9A9aQZfIAAP78XjLt//uKJkXGShbPq1+3IPni/eHByfh7973uBPXo6IJLrQKcbw/JjIKoBFc4KSA1/nFRTntiEwo5hB3BLccV6QZQke59qMZH98Mt2WkNb0Jqau6lxPlLlu9ld9AFckobQ6FgnSJHJCFaNdCq+Ojaf/oDOQAA" alt="American Translators Association (ATA) member logo" width="119" height="46">American Translators Association Member</a><div><span class="ti ti-bolt"><svg class="i" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span>Rush Available</div><div><span class="ti ti-tag"><svg class="i" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Free White Labeling</div>
   </div></div>
 
   <!-- WHO IT'S FOR -->
