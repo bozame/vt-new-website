@@ -501,6 +501,11 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .quad-item h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
 .vtw .quad-item p{margin-top:6px;color:var(--muted);font-size:15.5px}
 .vtw .quad-foot{margin-top:32px}
+.vtw .need-more{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:18px;padding:28px 32px;border-radius:var(--r);background:var(--white);box-shadow:inset 4px 0 0 var(--sun)}
+.vtw .need-more .need-t{color:var(--night);font-size:18px;font-weight:800;line-height:1.4;max-width:720px}
+.vtw .need-more p:not(.need-t){margin-top:6px;color:var(--muted);font-size:15.5px}
+.vtw .need-more .b{flex:none}
+@media(max-width:760px){.vtw .need-more{flex-direction:column;align-items:flex-start;padding:24px}}
 .vtw .sec:not(.sec-ice):not(.sec-deep) .quad-item{box-shadow:0 0 0 1px var(--line)}
 
 /* --- INDUSTRIES --- */
@@ -743,6 +748,38 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .cf-foot a{display:inline-flex;align-items:center;gap:6px;margin-left:4px}
 @media(max-width:1000px){.vtw .cf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.vtw .cf-grid{grid-template-columns:minmax(0,1fr)}.vtw .cf-chip{padding:8px 14px;font-size:14px}}
+/* --- How It Works timeline (same design as the apostille pages) --- */
+.vtw .fh-tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin:0;padding:0;list-style:none}
+.vtw .fh-tl::before,.vtw .fh-tl::after{content:"";position:absolute;top:31px;left:12.5%;right:12.5%;height:2px;background:#C9D8F7}
+.vtw .fh-tl::after{background:linear-gradient(90deg,#1F4FE0,#F6B91C 35%,#EF2B2D 70%,#0B1A3F);transform-origin:left;animation:fh-line 6s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes fh-line{0%{transform:scaleX(0)}60%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.vtw .fh-tl-step{position:relative;z-index:1;text-align:center}
+.vtw .fh-tl-node{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 22px;border-radius:50%;border:2px solid #1F4FE0;background:#EEF3FB;color:#1F4FE0;box-shadow:0 0 0 8px var(--white);transition:background .3s,color .3s}
+.vtw .fh-tl-step:nth-child(2) .fh-tl-node{border-color:#F6B91C;background:#FEF6DD;color:#B07F00}
+.vtw .fh-tl-step:nth-child(3) .fh-tl-node{border-color:#EF2B2D;background:#FDE9E9;color:#EF2B2D}
+.vtw .fh-tl-step:nth-child(4) .fh-tl-node{border-color:#0B1A3F;background:#E6EAF2;color:#0B1A3F}
+.vtw .fh-tl-step:nth-child(1):hover .fh-tl-node{background:#1F4FE0;color:#fff}
+.vtw .fh-tl-step:nth-child(2):hover .fh-tl-node{background:#F6B91C;color:#0B1A3F}
+.vtw .fh-tl-step:nth-child(3):hover .fh-tl-node{background:#EF2B2D;color:#fff}
+.vtw .fh-tl-step:nth-child(4):hover .fh-tl-node{background:#0B1A3F;color:#fff}
+.vtw .fh-tl-num{display:block;margin-bottom:6px;color:#1F4FE0;font-size:11px;font-weight:800;letter-spacing:.14em}
+.vtw .fh-tl-step:nth-child(2) .fh-tl-num{color:#B07F00}
+.vtw .fh-tl-step:nth-child(3) .fh-tl-num{color:#EF2B2D}
+.vtw .fh-tl-step:nth-child(4) .fh-tl-num{color:#0B1A3F}
+.vtw .fh-tl-step h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
+.vtw .fh-tl-step p{max-width:280px;margin:10px auto 0;color:var(--muted);font-size:15.5px;line-height:1.65}
+@media (max-width:960px){
+  .vtw .fh-tl{grid-template-columns:minmax(0,1fr);gap:34px}
+  .vtw .fh-tl::before{top:32px;bottom:32px;left:50%;right:auto;width:2px;height:auto}
+  .vtw .fh-tl::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){.vtw .fh-tl::after{animation:none}}
+/* 3-step version of the timeline (shared "How It Works" design) */
+.vtw .fh-tl-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vtw .fh-tl-3::before,.vtw .fh-tl-3::after{left:16.67%;right:16.67%}
+.vtw .fh-tl-3::after{background:linear-gradient(90deg,#1F4FE0,#F6B91C 50%,#EF2B2D)}
+.vtw .sec-ice .fh-tl-node{box-shadow:0 0 0 8px var(--ice)}
+@media (max-width:960px){.vtw .fh-tl-3{grid-template-columns:minmax(0,1fr)}}
 /* --- linked countries & list items --- */
 .vtw .countries-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .vtw a.country{height:100%;background:var(--sun);color:var(--night);box-shadow:none;font-weight:800;transition:transform .2s var(--ease)}
@@ -761,6 +798,8 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 /* full-width bands (no rounded card) */
 .vtw .sec-flat-sun{background:var(--sun);color:var(--night)}
 .vtw .sec-flat-sun .biz{padding:0;border-radius:0;background:none}
+.vtw .sec-flat-gray{background:#F5F6F8}  /* same as the pricing table section */
+.vtw .sec-flat-gray .biz .b-sun{background:var(--sun);color:var(--night)!important}
 .vtw .sec-flat-deep{position:relative;overflow:hidden;background:radial-gradient(50% 90% at 100% 0%,rgba(31,79,224,.7),transparent 70%),radial-gradient(40% 70% at 0% 100%,rgba(239,43,45,.2),transparent 70%),var(--deep)}
 .vtw .sec-flat-deep .cta{padding:0;border-radius:0;background:none;overflow:visible}
 .vtw .sec-flat-deep .cta::after{display:none}
@@ -1094,12 +1133,12 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
     <div class="w">
       <div class="lang" data-r>
         <div>
-          <h2 class="h2" id="vtw-lang">Languages and Translation Directions</h2>
-          <p class="lead">We work across a wide range of language pairs, including combinations involving English, Spanish, French, German, Italian, Portuguese, and Polish. Availability depends on the translation direction and on which translators are authorized for that language pair under the relevant rules.</p>
+          <h2 class="h2" id="vtw-lang">Languages Available for Sworn Translation</h2>
+          <p class="lead">We arrange sworn translations in all language pairs. We guide you through your destination’s requirements and coordinate the appropriate translation and certification for your documents.</p>
           <a class="tl" href="languages.html">Browse Languages<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <ul class="chips" aria-label="Some of our languages">
-          <li><a class="chip" href="languages.html#english">English</a></li><li><a class="chip" href="languages-spanish.html">Spanish</a></li><li><a class="chip" href="languages.html#french">French</a></li><li><a class="chip" href="languages.html#german">German</a></li><li><a class="chip" href="languages.html#italian">Italian</a></li><li><a class="chip" href="languages.html#portuguese-european">Portuguese</a></li><li><a class="chip" href="languages.html#polish">Polish</a></li><li><a class="chip more" href="languages.html">All languages</a></li>
+          <li><a class="chip" href="languages.html#arabic">Arabic</a></li><li><a class="chip" href="languages.html#portuguese-european">Portuguese</a></li><li><a class="chip" href="languages.html#croatian">Croatian</a></li><li><a class="chip" href="languages.html#german">German</a></li><li><a class="chip" href="languages.html#greek">Greek</a></li><li><a class="chip" href="languages.html#italian">Italian</a></li><li><a class="chip" href="languages-spanish.html">Spanish</a></li><li><a class="chip" href="languages.html#turkish">Turkish</a></li><li><a class="chip more" href="languages.html">All languages</a></li>
         </ul>
       </div>
     </div>
@@ -1110,26 +1149,26 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
     <div class="w docs">
       <div class="docs-head" data-r>
         <h2 class="h2" id="vtw-docs">Documents We Translate</h2>
-        
-        <a class="b b-cobalt" href="documents.html">Browse Documents<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="lead">We translate all types of documents, including those listed here. Whatever you need translated, we’ll help arrange the appropriate translation and certification.</p>
+        <a class="b b-cobalt" href="documents.html">View Document Examples<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         
       </div>
       <div class="docs-grid">
           <article class="doc" id="doc-civil-records-and-identification" data-r>
             <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><span class="doc-n">01</span></div>
-            <h3>Civil records and identification</h3><p>Birth, marriage, and death certificates, divorce decrees, adoption records, name change documents, and passports.</p>
+            <h3>Civil Records and Identification</h3><p>Birth, marriage, and death certificates; divorce decrees; adoption records; name change documents; and passports.</p>
           </article>
           <article class="doc" id="doc-legal-and-inheritance-documents" data-r>
             <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="doc-n">02</span></div>
-            <h3>Legal and inheritance documents</h3><p>Wills, powers of attorney, affidavits, court orders, probate records, and documents showing who is entitled to inherit.</p>
+            <h3>Legal and Inheritance Documents</h3><p>Wills, powers of attorney, affidavits, court orders, probate records, and certificates of inheritance.</p>
           </article>
-          <article class="doc" id="doc-background-checks-and-supporting-documents" data-r>
+          <article class="doc" id="doc-background-checks-and-apostilles" data-r>
             <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4h7l5 5v11H7z"/><path d="M14 4v5h5"/><path d="m10 14 2 2 4-4"/></svg></span><span class="doc-n">03</span></div>
-            <h3>Background checks and supporting documents</h3><p>Police clearance certificates, FBI background checks, apostilles, and supporting documents issued by public authorities.</p>
+            <h3>Background Checks and Apostilles</h3><p>FBI background checks, Apostilles, police clearance certificates, and other supporting government documents.</p>
           </article>
           <article class="doc" id="doc-academic-and-professional-records" data-r>
             <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="doc-n">04</span></div>
-            <h3>Academic and professional records</h3><p>Diplomas, academic transcripts, professional licenses, and other credentials for recognition abroad.</p>
+            <h3>Academic and Professional Records</h3><p>Diplomas, degree certificates, academic transcripts, professional licenses, and qualification certificates for recognition abroad.</p>
           </article>
       </div>
     </div>
@@ -1137,14 +1176,21 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
   <section class="sec sec-ice" aria-labelledby="vtw-when" style="padding-top:0">
     <div class="w">
       <div class="head head-row" data-r>
-        <div><h2 class="h2" id="vtw-when">When You May Need a Sworn Translation</h2></div>
+        <div><h2 class="h2" id="vtw-when">When You May Need a Sworn Translation</h2><p class="lead">Sworn translations may be required for applications, registrations, and legal proceedings. We help identify the requirements and arrange the appropriate translation for your documents. Common situations include:</p></div>
         
       </div>
       <div class="quad">
-        <article class="quad-item" data-r><span class="use-ico ic-passport"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><div><h3>Citizenship, residency, and visas</h3><p>Submit civil records and background checks for citizenship by descent, dual citizenship, residency, or visa applications.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-heart"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><h3>Marriage and civil registration abroad</h3><p>Prepare birth certificates, marriage certificates, and divorce decrees for a foreign civil registry or consulate.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-court"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 10h18L12 4zM5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></span><div><h3>Inheritance, probate, and court proceedings</h3><p>Translate wills, death certificates, powers of attorney, and court records for proceedings involving a foreign court, notary, or registry.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-cap"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Recognition of academic or professional credentials</h3><p>Prepare diplomas, transcripts, and licenses for a university, credential evaluator, or professional licensing authority abroad.</p></div></article>
+        <article class="quad-item" data-r><span class="use-ico ic-passport"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><div><h3>Citizenship, Residency, and Visas</h3><p>We provide translations of civil records, background checks, and supporting documents for citizenship by descent, dual citizenship, residency, and visa applications.</p></div></article>
+        <article class="quad-item" data-r><span class="use-ico ic-heart"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><h3>Marriage and Civil Registration</h3><p>We arrange translations for getting married abroad or registering a birth, marriage, or divorce with a civil registry or consulate.</p></div></article>
+        <article class="quad-item" data-r><span class="use-ico ic-court"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 10h18L12 4zM5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></span><div><h3>Inheritance, Probate, and Court Proceedings</h3><p>We translate wills, death certificates, powers of attorney, court records, and other documents for inheritance matters, estate administration, and legal proceedings.</p></div></article>
+        <article class="quad-item" data-r><span class="use-ico ic-cap"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Academic and Professional Recognition</h3><p>We translate diplomas, academic transcripts, professional licenses, and supporting credentials for university admission, qualification recognition, and professional registration abroad.</p></div></article>
+      </div>
+      <div class="need-more" data-r>
+        <div>
+          <p class="need-t">Need a translation for another purpose? Tell us what you’re working on and where your documents will be submitted.</p>
+          <p>We’ll guide you through the requirements and coordinate the right translation.</p>
+        </div>
+        <a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
@@ -1152,10 +1198,10 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
   <section class="sec " aria-labelledby="vtw-how">
     <div class="w">
       <div class="head head-c" data-r><h2 class="h2" id="vtw-how">How It Works</h2></div>
-      <ol class="steps">
-        <li class="step" data-r><span class="step-n">1</span><h3>Send your documents and destination</h3><p>Upload a clear scan or photo of every page. Include any apostille pages, the source and target languages, and the receiving office’s instructions.</p></li>
-        <li class="step" data-r><span class="step-n">2</span><h3>Review your quote</h3><p>We confirm the available service, the delivery format, and the estimated turnaround before you proceed.</p></li>
-        <li class="step" data-r><span class="step-n">3</span><h3>Receive your translation</h3><p>We arrange delivery in the agreed format. If you need a physical copy, let us know when requesting your quote.</p></li>
+      <ol class="fh-tl fh-tl-3">
+        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div><span class="fh-tl-num">STEP 01</span><h3>Send us your documents</h3><p>Upload clear scans or photos of every page, including any apostilles. Tell us the target language, your deadline, and the country and authority receiving your documents. If you have any submission instructions, include them—we’ll guide you through the translation and certification requirements.</p></li>
+        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4h7l5 5v11H7z"/><path d="M14 4v5h5"/><path d="m10 14 2 2 4-4"/></svg></div><span class="fh-tl-num">STEP 02</span><h3>Review your quote</h3><p>Receive clear pricing, estimated turnaround, and delivery options for your translation.</p></li>
+        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg></div><span class="fh-tl-num">STEP 03</span><h3>Receive your translation</h3><p>We deliver your translation in the required format, including paper originals and shipping where needed.</p></li>
       </ol>
     </div>
   </section>
@@ -1167,10 +1213,12 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
         
       </div>
       <div class="faq-list" data-r>
-        <details><summary>How do I know if I need a sworn translation?</summary><div class="ans">Check the instructions from the office receiving your documents. If the instructions are unclear, share them with us along with your destination country and language pair.</div></details>
-        <details><summary>What’s the difference between a sworn and a certified translation?</summary><div class="ans">A <a href="certified-translations.html">certified translation</a> includes a signed statement of accuracy. A sworn translation is prepared by a translator authorized under the relevant jurisdiction’s rules. The format you need depends on the receiving authority.</div></details>
-        <details><summary>Can you translate the apostille along with my document?</summary><div class="ans">Yes. Upload the apostille and the underlying document together, and tell us if the receiving authority has given you specific instructions about what must be translated.</div></details>
-        <details><summary>Will I receive a digital or a printed copy?</summary><div class="ans">That depends on the receiving authority’s requirements and the options available for your destination. Tell us if you need an ink signature, a stamp, or a physical copy so we can confirm delivery with your quote.</div></details>
+        <details><summary>How do I know if I need a sworn translation?</summary><div class="ans">Tell us the destination country and receiving authority. We’ll help determine whether you need a sworn translation or another form of certified translation and guide you through the next steps.</div></details>
+        <details><summary>What’s the difference between a sworn and a certified translation?</summary><div class="ans">The terminology varies by country. A certified translation typically includes a signed statement confirming that it is complete and accurate. A sworn translation follows the translator authorization or oath requirements of the relevant jurisdiction. We’ll help identify which service your receiving authority requires.</div></details>
+        <details><summary>Can you translate the apostille along with my document?</summary><div class="ans">Yes. We translate apostilles along with the documents they accompany. Upload all pages together, including the apostille, and we’ll guide you through any translation and certification requirements.</div></details>
+        <details><summary>Will I receive a digital or printed copy?</summary><div class="ans">We deliver your translation according to your submission requirements, with digital files and printed originals when needed. Your quote will include the delivery details.</div></details>
+        <details><summary>How much does a sworn translation cost?</summary><div class="ans">Pricing depends on the language pair, document length, and required certification. Select your destination in <a href="#vtw-country">our country directory</a> for specific pricing information, or send your documents for a personalized quote.</div></details>
+        <details><summary>How long does a sworn translation take?</summary><div class="ans">Turnaround depends on the language pair, document volume, and certification process. Select your destination in <a href="#vtw-country">our country directory</a> for estimated turnaround times. Have a deadline? Tell us when you need your translation, and we’ll help coordinate it.</div></details>
       </div>
     </div>
   </section>
@@ -1178,7 +1226,7 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
   <section class="sec " aria-labelledby="vtw-cta">
     <div class="w">
       <div class="cta" data-r>
-        <div><h2 class="h2" id="vtw-cta">Get a Quote for Your Sworn Translation</h2><p>Upload your documents and tell us where you’ll submit them. We’ll confirm availability for your language pair and send you a quote.</p></div>
+        <div><h2 class="h2" id="vtw-cta">Get a Quote for Your Sworn Translation</h2><p>Send your documents, destination country, receiving authority, and deadline. We’ll provide a quote with pricing, turnaround, and delivery options tailored to your requirements.</p></div>
         <a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -1287,7 +1335,7 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
   <div class="w vtw-ft-top">
     <div class="vtw-ft-brand">
       <a href="index.html" aria-label="Visa Translators home"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/FjpLBy1JLPyNXZorivyF/media/6898b1ae0d42f95b48977e94.png" alt="Visa Translators" width="140" height="70"></a>
-      <p>Certified, standard, and sworn document translation services.</p>
+      <p>Expert translation. Personal service. Global reach.</p>
       <a class="vtw-ft-mail" href="mailto:hello@visatranslators.com"><span><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>hello@visatranslators.com</a>
       <a class="vtw-ft-ata" href="https://www.atanet.org/member-directory/visa-translators-llc/" target="_blank" rel="noopener"><img src="data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAAdgAALQAAQUxQSNwCAAABkHJbW5BZTya/2alYx4rVqZLJZDPZ/Gby81sFXj7nzlo3RsQE4P+qu8vflMk/aeffJEqWvyiTDH+QkFS0nXyt277v61+gJK+flK9bOaj7v8zJuv9kzt7+UXJp5WfjP8rx4+EfBeef6aHlqc2Onvjd7mvbY4zbjLaSVMF82fYYU/yRV63pUnavWTtJCubKnm8OLq9ZU2W/6nVMEiUZMdNF5Wi9k3vJWtitaRfMP0kWTJTMfkm7OLx1LWzX0+OjQpIyIVa2y+7wYilsF49PZ5IRZilsZ49XH5XN4vHxjaTCvCibt8erpbB94IVKMphCZTPh3aGyWT1eeJIssJ5s1oB3n2yr4IVCkmI52V7w7sx2FdgPZ1OSGcaT7QP2HzdDomtkdj3sJ1fTSZJiSGxH2E8uE0S5PBK7EXYhnWUhyYzxzLbCLpXrhJuNk92MiTcrjKIPGcvshgmZXGyJVADCvkw4yGIpJFkwnNl3toMkzCfJAEB7F+xSyWQ4+QwjrrBfYBaSatpIKoCd/WATJfk9dvJZMehufkB0xlJJBgA6sJhESXIdCmyWAXdzNFvczQlLJakAPAfFIsqnjAS2U09uDheDu/msY0slSQEQR1bDVtnE4MFu7IhyvI65m20ZCZUkMyxpyCV2peMS+6m1KK3biCi7secSnyqPPMI4sCr7qbUqB0vjqDTXtXdU9qu0NmUzwEbdHZxsqXA4C9xaOB4Fy8WpefsSWWPlsO5fssbKdsGMNyt/q0or/pZ+DeVlAe3jl9UF/l0RXTfvnnBNqAuAMitPSRjMk9R7W0A1qQCA1Cn1QJmQMCp1SnZAMVQPnJbi0PQzdAG8LWL8mKDfAODHbgHg6tiBfrAlBwDFoB7W01JPh+Y1khyex0hZMPpdx4pHU3QoOdiDjujp0HV3pyzonp3iYZSrV4tHX7RTs2DudyqqeudjwXi4SU0eo6GQmjwmLvEq5Uq7w3goqpoPBztWUDggwgAAADAIAJ0BKncALgA+ZSyMRbuioRqt/QG4BkS0gzgzQF4Az0mw/8qt/JfsAAGPMSpc8r4IlWAS3FgLdGqPWwEFms3DXPx9A9aQZfIAAP78XjLt//uKJkXGShbPq1+3IPni/eHByfh7973uBPXo6IJLrQKcbw/JjIKoBFc4KSA1/nFRTntiEwo5hB3BLccV6QZQke59qMZH98Mt2WkNb0Jqau6lxPlLlu9ld9AFckobQ6FgnSJHJCFaNdCq+Ojaf/oDOQAA" alt="" width="119" height="46">American Translators Association Member</a>
     </div>

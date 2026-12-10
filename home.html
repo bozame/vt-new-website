@@ -501,6 +501,11 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .quad-item h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
 .vtw .quad-item p{margin-top:6px;color:var(--muted);font-size:15.5px}
 .vtw .quad-foot{margin-top:32px}
+.vtw .need-more{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:18px;padding:28px 32px;border-radius:var(--r);background:var(--white);box-shadow:inset 4px 0 0 var(--sun)}
+.vtw .need-more .need-t{color:var(--night);font-size:18px;font-weight:800;line-height:1.4;max-width:720px}
+.vtw .need-more p:not(.need-t){margin-top:6px;color:var(--muted);font-size:15.5px}
+.vtw .need-more .b{flex:none}
+@media(max-width:760px){.vtw .need-more{flex-direction:column;align-items:flex-start;padding:24px}}
 .vtw .sec:not(.sec-ice):not(.sec-deep) .quad-item{box-shadow:0 0 0 1px var(--line)}
 
 /* --- INDUSTRIES --- */
@@ -743,6 +748,38 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .cf-foot a{display:inline-flex;align-items:center;gap:6px;margin-left:4px}
 @media(max-width:1000px){.vtw .cf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.vtw .cf-grid{grid-template-columns:minmax(0,1fr)}.vtw .cf-chip{padding:8px 14px;font-size:14px}}
+/* --- How It Works timeline (same design as the apostille pages) --- */
+.vtw .fh-tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin:0;padding:0;list-style:none}
+.vtw .fh-tl::before,.vtw .fh-tl::after{content:"";position:absolute;top:31px;left:12.5%;right:12.5%;height:2px;background:#C9D8F7}
+.vtw .fh-tl::after{background:linear-gradient(90deg,#1F4FE0,#F6B91C 35%,#EF2B2D 70%,#0B1A3F);transform-origin:left;animation:fh-line 6s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes fh-line{0%{transform:scaleX(0)}60%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.vtw .fh-tl-step{position:relative;z-index:1;text-align:center}
+.vtw .fh-tl-node{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 22px;border-radius:50%;border:2px solid #1F4FE0;background:#EEF3FB;color:#1F4FE0;box-shadow:0 0 0 8px var(--white);transition:background .3s,color .3s}
+.vtw .fh-tl-step:nth-child(2) .fh-tl-node{border-color:#F6B91C;background:#FEF6DD;color:#B07F00}
+.vtw .fh-tl-step:nth-child(3) .fh-tl-node{border-color:#EF2B2D;background:#FDE9E9;color:#EF2B2D}
+.vtw .fh-tl-step:nth-child(4) .fh-tl-node{border-color:#0B1A3F;background:#E6EAF2;color:#0B1A3F}
+.vtw .fh-tl-step:nth-child(1):hover .fh-tl-node{background:#1F4FE0;color:#fff}
+.vtw .fh-tl-step:nth-child(2):hover .fh-tl-node{background:#F6B91C;color:#0B1A3F}
+.vtw .fh-tl-step:nth-child(3):hover .fh-tl-node{background:#EF2B2D;color:#fff}
+.vtw .fh-tl-step:nth-child(4):hover .fh-tl-node{background:#0B1A3F;color:#fff}
+.vtw .fh-tl-num{display:block;margin-bottom:6px;color:#1F4FE0;font-size:11px;font-weight:800;letter-spacing:.14em}
+.vtw .fh-tl-step:nth-child(2) .fh-tl-num{color:#B07F00}
+.vtw .fh-tl-step:nth-child(3) .fh-tl-num{color:#EF2B2D}
+.vtw .fh-tl-step:nth-child(4) .fh-tl-num{color:#0B1A3F}
+.vtw .fh-tl-step h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
+.vtw .fh-tl-step p{max-width:280px;margin:10px auto 0;color:var(--muted);font-size:15.5px;line-height:1.65}
+@media (max-width:960px){
+  .vtw .fh-tl{grid-template-columns:minmax(0,1fr);gap:34px}
+  .vtw .fh-tl::before{top:32px;bottom:32px;left:50%;right:auto;width:2px;height:auto}
+  .vtw .fh-tl::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){.vtw .fh-tl::after{animation:none}}
+/* 3-step version of the timeline (shared "How It Works" design) */
+.vtw .fh-tl-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vtw .fh-tl-3::before,.vtw .fh-tl-3::after{left:16.67%;right:16.67%}
+.vtw .fh-tl-3::after{background:linear-gradient(90deg,#1F4FE0,#F6B91C 50%,#EF2B2D)}
+.vtw .sec-ice .fh-tl-node{box-shadow:0 0 0 8px var(--ice)}
+@media (max-width:960px){.vtw .fh-tl-3{grid-template-columns:minmax(0,1fr)}}
 /* --- linked countries & list items --- */
 .vtw .countries-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .vtw a.country{height:100%;background:var(--sun);color:var(--night);box-shadow:none;font-weight:800;transition:transform .2s var(--ease)}
@@ -761,6 +798,8 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 /* full-width bands (no rounded card) */
 .vtw .sec-flat-sun{background:var(--sun);color:var(--night)}
 .vtw .sec-flat-sun .biz{padding:0;border-radius:0;background:none}
+.vtw .sec-flat-gray{background:#F5F6F8}  /* same as the pricing table section */
+.vtw .sec-flat-gray .biz .b-sun{background:var(--sun);color:var(--night)!important}
 .vtw .sec-flat-deep{position:relative;overflow:hidden;background:radial-gradient(50% 90% at 100% 0%,rgba(31,79,224,.7),transparent 70%),radial-gradient(40% 70% at 0% 100%,rgba(239,43,45,.2),transparent 70%),var(--deep)}
 .vtw .sec-flat-deep .cta{padding:0;border-radius:0;background:none;overflow:visible}
 .vtw .sec-flat-deep .cta::after{display:none}
@@ -1253,7 +1292,7 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
   <div class="w vtw-ft-top">
     <div class="vtw-ft-brand">
       <a href="index.html" aria-label="Visa Translators home"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/FjpLBy1JLPyNXZorivyF/media/6898b1ae0d42f95b48977e94.png" alt="Visa Translators" width="140" height="70"></a>
-      <p>Certified, standard, and sworn document translation services.</p>
+      <p>Expert translation. Personal service. Global reach.</p>
       <a class="vtw-ft-mail" href="mailto:hello@visatranslators.com"><span><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>hello@visatranslators.com</a>
       <a class="vtw-ft-ata" href="https://www.atanet.org/member-directory/visa-translators-llc/" target="_blank" rel="noopener"><img src="data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAAdgAALQAAQUxQSNwCAAABkHJbW5BZTya/2alYx4rVqZLJZDPZ/Gby81sFXj7nzlo3RsQE4P+qu8vflMk/aeffJEqWvyiTDH+QkFS0nXyt277v61+gJK+flK9bOaj7v8zJuv9kzt7+UXJp5WfjP8rx4+EfBeef6aHlqc2Onvjd7mvbY4zbjLaSVMF82fYYU/yRV63pUnavWTtJCubKnm8OLq9ZU2W/6nVMEiUZMdNF5Wi9k3vJWtitaRfMP0kWTJTMfkm7OLx1LWzX0+OjQpIyIVa2y+7wYilsF49PZ5IRZilsZ49XH5XN4vHxjaTCvCibt8erpbB94IVKMphCZTPh3aGyWT1eeJIssJ5s1oB3n2yr4IVCkmI52V7w7sx2FdgPZ1OSGcaT7QP2HzdDomtkdj3sJ1fTSZJiSGxH2E8uE0S5PBK7EXYhnWUhyYzxzLbCLpXrhJuNk92MiTcrjKIPGcvshgmZXGyJVADCvkw4yGIpJFkwnNl3toMkzCfJAEB7F+xSyWQ4+QwjrrBfYBaSatpIKoCd/WATJfk9dvJZMehufkB0xlJJBgA6sJhESXIdCmyWAXdzNFvczQlLJakAPAfFIsqnjAS2U09uDheDu/msY0slSQEQR1bDVtnE4MFu7IhyvI65m20ZCZUkMyxpyCV2peMS+6m1KK3biCi7secSnyqPPMI4sCr7qbUqB0vjqDTXtXdU9qu0NmUzwEbdHZxsqXA4C9xaOB4Fy8WpefsSWWPlsO5fssbKdsGMNyt/q0or/pZ+DeVlAe3jl9UF/l0RXTfvnnBNqAuAMitPSRjMk9R7W0A1qQCA1Cn1QJmQMCp1SnZAMVQPnJbi0PQzdAG8LWL8mKDfAODHbgHg6tiBfrAlBwDFoB7W01JPh+Y1khyex0hZMPpdx4pHU3QoOdiDjujp0HV3pyzonp3iYZSrV4tHX7RTs2DudyqqeudjwXi4SU0eo6GQmjwmLvEq5Uq7w3goqpoPBztWUDggwgAAADAIAJ0BKncALgA+ZSyMRbuioRqt/QG4BkS0gzgzQF4Az0mw/8qt/JfsAAGPMSpc8r4IlWAS3FgLdGqPWwEFms3DXPx9A9aQZfIAAP78XjLt//uKJkXGShbPq1+3IPni/eHByfh7973uBPXo6IJLrQKcbw/JjIKoBFc4KSA1/nFRTntiEwo5hB3BLccV6QZQke59qMZH98Mt2WkNb0Jqau6lxPlLlu9ld9AFckobQ6FgnSJHJCFaNdCq+Ojaf/oDOQAA" alt="" width="119" height="46">American Translators Association Member</a>
     </div>
