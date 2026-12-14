@@ -504,7 +504,7 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .quad-item h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
 .vtw .quad-item p{margin-top:6px;color:var(--muted);font-size:15.5px}
 .vtw .quad-foot{margin-top:32px}
-.vtw .quad>.quad-item:last-child:nth-child(odd){grid-column:1/-1}
+.vtw .quad:not(.quad-3)>.quad-item:last-child:nth-child(odd){grid-column:1/-1}
 .vtw .quad-item p a{color:var(--cobalt);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .vtw .need-more{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:18px;padding:28px 32px;border-radius:var(--r);background:var(--white);box-shadow:inset 4px 0 0 var(--sun)}
 .vtw .need-more .need-t{color:var(--night);font-size:18px;font-weight:800;line-height:1.4;max-width:720px}
@@ -685,7 +685,7 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .dir-empty{padding:26px 0 6px;color:var(--muted);font-weight:600}
 .vtw [hidden]{display:none!important}
 .vtw .quad-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.vtw .quad-3 .quad-item{grid-template-columns:minmax(0,1fr);gap:18px}
+.vtw .quad-3 .quad-item{grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
 .vtw .sec-deep .quad-item{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .vtw .sec-deep .quad-item .use-ico{background:rgba(255,255,255,.08);color:var(--sun)}
 .vtw .sec-deep .quad-item h3{color:var(--white)}
@@ -818,6 +818,108 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 @media (max-width:960px){.vtw .fh-tl-3{grid-template-columns:minmax(0,1fr)}}
 /* --- linked countries & list items --- */
 .vtw .countries-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* documents page: "Next Step" cards */
+.vtw [aria-labelledby="vtw-next"] .quad-item{transition:transform .25s var(--ease),box-shadow .25s}
+.vtw [aria-labelledby="vtw-next"] .quad-item:hover{transform:translateY(-4px);box-shadow:0 0 0 1px #C6D4EF,0 24px 40px -24px rgba(11,26,63,.4)}
+.vtw [aria-labelledby="vtw-next"] .quad-item .use-ico{transition:transform .3s var(--ease)}
+.vtw [aria-labelledby="vtw-next"] .quad-item:hover .use-ico{transform:rotate(-6deg) scale(1.06)}
+.vtw [aria-labelledby="vtw-next"] .quad-item:nth-child(1) .use-ico{background:#E2EAFC;color:var(--cobalt)}
+.vtw [aria-labelledby="vtw-next"] .quad-item:nth-child(2) .use-ico{background:#FEF1CF;color:#B57A00}
+.vtw [aria-labelledby="vtw-next"] .quad-item:nth-child(3) .use-ico{background:#FDE6E6;color:var(--red)}
+/* documents page: one flowing ice background with rounded dark panels */
+.vtw .hero-docs{position:relative;z-index:1;overflow:hidden;border-radius:0 0 44px 44px}
+.vtw .hero-docs .hero-grid{align-items:center}
+.vtw .dxh-photo{position:relative;justify-self:end;width:100%;max-width:470px;margin:0;aspect-ratio:4/5}
+.vtw .dxh-photo::before{content:"";position:absolute;inset:-18px -18px 18px 18px;border-radius:32px;background:linear-gradient(140deg,var(--sun),#FFD966 45%,rgba(246,185,28,0) 80%);opacity:.9}
+.vtw .dxh-photo::after{content:"";position:absolute;inset:0;border-radius:28px;background:linear-gradient(200deg,transparent 55%,rgba(11,26,63,.45));pointer-events:none}
+.vtw .dxh-photo img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.75)}
+.vtw .dx-next{position:relative;margin-top:-44px;padding-top:calc(clamp(72px,8vw,120px) + 44px)}
+.vtw .dx-next .quad-item.dx-card{padding:0;overflow:hidden;gap:0;background:var(--white);box-shadow:0 0 0 1px rgba(11,26,63,.06),0 24px 48px -32px rgba(11,26,63,.45);transition:transform .35s var(--ease),box-shadow .35s}
+.vtw .dx-next .quad-item.dx-card:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(11,26,63,.06),0 34px 60px -30px rgba(11,26,63,.55)}
+.vtw .dx-ph{margin:0;aspect-ratio:16/10;overflow:hidden}
+.vtw .dx-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.vtw .dx-card:hover .dx-ph img{transform:scale(1.06)}
+.vtw .dx-card .use-ico{position:relative;margin:-28px 0 0 26px;width:56px;height:56px;box-shadow:0 0 0 5px var(--white),0 12px 24px -12px rgba(11,26,63,.5)}
+.vtw .dx-card>div{padding:16px 26px 28px}
+.vtw .dx-next .quad-item:nth-child(1) .use-ico{background:var(--cobalt);color:var(--white)}
+.vtw .dx-next .quad-item:nth-child(2) .use-ico{background:var(--sun);color:var(--night)}
+.vtw .dx-next .quad-item:nth-child(3) .use-ico{background:var(--red);color:var(--white)}
+.vtw .df2.dx-panel{padding:0 clamp(12px,2.4vw,32px) clamp(56px,6vw,88px)}
+.vtw .dx-panel .df2-top{max-width:1340px;margin:0 auto;border-radius:40px;background-color:var(--night);background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.6px),radial-gradient(60% 80% at 85% 0%,rgba(31,79,224,.45),transparent 70%),radial-gradient(40% 60% at 5% 100%,rgba(246,185,28,.14),transparent 70%);background-size:22px 22px,100% 100%,100% 100%}
+.vtw .dx-panel .df2-top::after{display:none}
+.vtw .dx-cta{padding-top:0}
+.vtw .dx-cta .cta{border-radius:40px}
+@media (max-width:980px){.vtw .dxh-photo{justify-self:start;max-width:380px;margin:14px 0 10px 18px}}
+@media (max-width:620px){.vtw .hero-docs{border-radius:0 0 28px 28px}.vtw .dx-panel .df2-top,.vtw .dx-cta .cta{border-radius:28px}}
+/* documents finder (team mockup) */
+.vtw .df2{position:relative;background:var(--ice);padding-bottom:clamp(64px,7vw,104px)}
+.vtw .df2-top{position:relative;overflow:hidden;background:var(--night);background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.6px);background-size:22px 22px;padding:clamp(72px,8vw,112px) 0 clamp(170px,15vw,210px);color:var(--white)}
+.vtw .df2-top::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(31,79,224,.14));pointer-events:none}
+.vtw .df2-head{position:relative;z-index:1;text-align:center}
+.vtw .df2-head .h2{margin:0 auto;color:var(--white);font-size:clamp(38px,5.4vw,68px);line-height:1.02}
+.vtw .df2-head .h2 span{display:block;color:var(--sun)}
+.vtw .df2-head .lead{margin:16px auto 0;color:rgba(255,255,255,.72)}
+.vtw .df2-doc{position:absolute;z-index:0;width:168px;height:100px;padding:14px 16px;border-radius:14px;background:var(--white);box-shadow:0 24px 40px -18px rgba(0,0,0,.55);animation:vtwDocFloat 7s ease-in-out infinite alternate}
+.vtw .df2-doc b{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt)}
+.vtw .df2-doc i{display:block;height:6px;margin-top:9px;border-radius:4px;background:#DCE4F5;width:78%}
+.vtw .df2-doc i+i{width:62%;margin-top:7px}.vtw .df2-doc i+i+i{width:44%}
+.vtw .df2-doc span{position:absolute;right:16px;bottom:14px;width:26px;height:26px;border-radius:50%;border:2px solid var(--sun)}
+.vtw .df2-doc1{left:4%;top:14%;--r:-8deg}
+.vtw .df2-doc2{left:9%;top:50%;--r:5deg;background:var(--sun);animation-delay:-2s}
+.vtw .df2-doc2 b{color:var(--night)}.vtw .df2-doc2 i{background:rgba(11,26,63,.18)}.vtw .df2-doc2 span{border-color:var(--night)}
+.vtw .df2-doc3{right:5%;top:12%;--r:7deg;background:var(--cobalt);animation-delay:-4s}
+.vtw .df2-doc3 b{color:var(--white)}.vtw .df2-doc3 i{background:rgba(255,255,255,.28)}.vtw .df2-doc3 span{border-color:rgba(255,255,255,.7);left:16px;right:auto;top:36px;bottom:auto;width:30px;height:30px}.vtw .df2-doc3 i{margin-left:42px;width:60%}
+.vtw .df2-doc4{right:8%;top:47%;--r:-5deg;animation-delay:-1s}
+@keyframes vtwDocFloat{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(-14px) rotate(calc(var(--r) * -.4))}}
+.vtw .df2-card{position:relative;z-index:2;max-width:880px;margin:calc(-1 * clamp(130px,12vw,160px)) auto 0;padding:clamp(18px,2.4vw,28px);border-radius:24px;background:var(--white);box-shadow:0 0 0 1px rgba(11,26,63,.06),0 40px 80px -40px rgba(11,26,63,.55)}
+.vtw .df2-search{position:relative;display:block}
+.vtw .df2-search .i{position:absolute;left:20px;top:50%;transform:translateY(-50%);color:var(--cobalt);pointer-events:none}
+.vtw .df2-search input{width:100%;height:58px;padding:0 20px 0 52px;border:0;border-radius:14px;background:#F3F6FC;color:var(--night);font:inherit;font-size:16px;box-shadow:inset 0 0 0 1.5px #D5DFF2;outline:none;transition:box-shadow .2s,background .2s}
+.vtw .df2-search input::placeholder{color:#8A94AD}
+.vtw .df2-search input:focus{background:var(--white);box-shadow:inset 0 0 0 2px var(--cobalt),0 0 0 5px rgba(31,79,224,.12)}
+.vtw .df2-label{margin:22px 0 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vtw .df2-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vtw .df2-cat{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border:0;border-radius:16px;background:var(--white);color:var(--night);font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s var(--ease),box-shadow .25s}
+.vtw .df2-cat:hover,.vtw .df2-cat:focus-visible{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--cc),0 18px 30px -20px rgba(11,26,63,.45);outline:none}
+.vtw .df2-ci{display:grid;place-items:center;width:40px;height:40px;margin-bottom:8px;border-radius:12px;background:var(--cb);color:var(--cc);transition:transform .3s var(--ease)}
+.vtw .df2-cat:hover .df2-ci{transform:rotate(-6deg) scale(1.08)}
+.vtw .df2-cat b{font-size:16px;font-weight:800}
+.vtw .df2-cat small{font-size:13px;color:var(--muted)}
+.vtw [data-cat="personal"]{--cc:var(--cobalt);--cb:#E2EAFC}
+.vtw [data-cat="academic"]{--cc:#B57A00;--cb:#FEF1CF}
+.vtw [data-cat="legal"]{--cc:#6D4BD8;--cb:#ECE6FD}
+.vtw [data-cat="financial"]{--cc:#0F8A5F;--cb:#DDF5EA}
+.vtw [data-cat="business"]{--cc:var(--night);--cb:#E3E8F2}
+.vtw [data-cat="medical"]{--cc:var(--red);--cb:#FDE6E6}
+.vtw .df2-res[hidden],.vtw .df2-pick[hidden],.vtw .df2-list li[hidden],.vtw .df2-empty[hidden],.vtw .df2-az[hidden]{display:none}
+.vtw .df2-res-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 14px}
+.vtw .df2-back{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border:0;border-radius:999px;background:var(--ice);color:var(--night);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}
+.vtw .df2-back:hover{background:#DFE7F7}
+.vtw .df2-back .i{transform:rotate(180deg)}
+.vtw .df2-res-title{margin:0;display:flex;align-items:baseline;gap:10px;color:var(--night)}
+.vtw .df2-res-title b{font-size:17px}
+.vtw .df2-res-title span{font-size:13px;color:var(--muted)}
+.vtw .df2-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.vtw .df2-list li.in{animation:vtwDfIn .4s var(--ease) both;animation-delay:var(--i,0ms)}
+@keyframes vtwDfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vtw .df2-it{display:flex;align-items:center;gap:10px;height:100%;padding:11px 12px;border-radius:12px;background:#F6F8FD;color:var(--night);font-size:15px;font-weight:700;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}
+.vtw .df2-ii{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--cb);color:var(--cc)}
+.vtw .df2-link{box-shadow:inset 0 0 0 1.5px var(--cobalt);background:var(--white)}
+.vtw .df2-link>.i:last-child{margin-left:auto;color:var(--cobalt);transition:transform .25s var(--ease)}
+.vtw .df2-link:hover>.i:last-child{transform:translateX(3px)}
+.vtw .df2-empty{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:14px;background:var(--ice)}
+.vtw .df2-empty p{margin:0;color:var(--muted)}.vtw .df2-empty b{color:var(--night)}
+.vtw .df2-azwrap{margin-top:28px;text-align:center}
+.vtw .df2-azbtn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:0;border-radius:999px;background:var(--white);color:var(--cobalt);font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 0 0 1px var(--line),0 12px 24px -16px rgba(11,26,63,.4);transition:transform .2s var(--ease),box-shadow .2s}
+.vtw .df2-azbtn:hover{transform:translateY(-2px)}
+.vtw .df2-azbtn .i{transition:transform .3s var(--ease)}
+.vtw .df2-azbtn.on .i{transform:rotate(180deg)}
+.vtw .df2-az{margin:24px auto 0;text-align:left;animation:vtwDfIn .4s var(--ease)}
+.vtw .df2-az .dir-item.hit{background:#FEF3D6;box-shadow:inset 3px 0 0 var(--sun)}
+@media (max-width:1100px){.vtw .df2-doc{width:130px;height:84px}.vtw .df2-doc1,.vtw .df2-doc2{left:2%}.vtw .df2-doc3,.vtw .df2-doc4{right:2%}}
+@media (max-width:900px){.vtw .df2-doc{display:none}.vtw .df2-cats,.vtw .df2-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.vtw .df2-cat{padding:13px}.vtw .df2-cat small{display:none}.vtw .df2-list{grid-template-columns:1fr}.vtw .df2-ci{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){.vtw .df2-doc,.vtw .df2-list li.in,.vtw .df2-az{animation:none}}
 /* world map: Spanish-speaking countries */
 .vtw .wmap{position:relative;margin:clamp(28px,4vw,52px) auto clamp(28px,3.5vw,44px);max-width:1080px}
 .vtw .wmap svg{display:block;width:100%;height:auto;overflow:visible}
@@ -1057,78 +1159,62 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 <main class="vtw">
 
   <!-- HERO -->
-  <section class="hero hero-solo" aria-labelledby="vtw-h1">
+  <section class="hero hero-solo hero-docs" aria-labelledby="vtw-h1">
     <div class="w hero-grid">
       <div>
         <h1 id="vtw-h1">Documents We Translate</h1>
-        <p class="hero-lead">From a single birth certificate to a set of legal records, we translate the paperwork you need for your next step.</p>
-        <div class="hero-btns"><a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <p class="hero-lead">Whether you need one birth certificate or a full set of legal records translated, just send us your documents. We’ll take care of the translation and deliver it promptly.</p>
+        <div class="hero-btns"><a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b b-ghost" href="#vtw-all">Browse Documents<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
-      <figure class="pphoto">
+      <figure class="dxh-photo">
         <!-- PHOTO: replace src with your own image when ready -->
-        <img src="https://images.unsplash.com/photo-1586282391129-76a6df230234?auto=format&fit=crop&w=1100&q=75" alt="Application form on a clipboard next to a laptop" width="1100" height="820" fetchpriority="high">
-        
+        <img src="https://images.unsplash.com/photo-1758874384555-37d50c0ee81a?auto=format&fit=crop&w=1100&q=75" alt="Woman reviewing paperwork at a desk with a laptop in a bright office" width="1100" height="1375" fetchpriority="high">
       </figure>
     </div>
   </section>
-  <!-- DOCUMENTS -->
-  <section class="sec " aria-labelledby="vtw-docs">
-    <div class="w docs">
-      <div class="docs-head" data-r>
-        <h2 class="h2" id="vtw-docs">Document Categories</h2>
-        
-        <a class="b b-cobalt" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        
-      </div>
-      <div class="docs-grid">
-          <article class="doc" id="doc-civil-and-personal-records" data-r>
-            <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><span class="doc-n">01</span></div>
-            <h3>Civil and Personal Records</h3><p>Birth and marriage certificates, divorce decrees, death certificates, passports, and name change documents.</p>
-          </article>
-          <article class="doc" id="doc-legal-and-official-documents" data-r>
-            <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="doc-n">02</span></div>
-            <h3>Legal and Official Documents</h3><p>Apostilles, affidavits, FBI background checks, court records, and powers of attorney.</p>
-          </article>
-          <article class="doc" id="doc-academic-and-professional-records" data-r>
-            <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="doc-n">03</span></div>
-            <h3>Academic and Professional Records</h3><p>Diplomas, academic transcripts, course descriptions, and professional licenses.</p>
-          </article>
-          <article class="doc" id="doc-business-and-other-documents" data-r>
-            <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="doc-n">04</span></div>
-            <h3>Business and Other Documents</h3><p>Contracts, financial statements, employee handbooks, product manuals, and medical records.</p>
-          </article>
-      </div>
-    </div>
-  </section>
-  <!-- FULL LIST (documents) -->
-  <section class="sec sec-ice" aria-labelledby="vtw-all">
-    <div class="w">
-      <div class="head head-row" data-r>
-        <div><h2 class="h2" id="vtw-all">Find Your Document</h2><p class="lead">Search for your document type. If it isn’t listed, upload it with your quote request and we’ll confirm the right service.</p></div>
-        <label class="dir-search"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Search documents" aria-label="Search documents" data-dir-search autocomplete="off"></label>
-      </div>
-      <div data-r>
-        <div class="dir"><div class="dir-group"><h3>A</h3><ul><li class="dir-item" id="academic-transcripts">Academic Transcripts</li><li class="dir-item" id="adoption-documents">Adoption Documents</li><li class="dir-item" id="affidavit">Affidavit</li><li class="dir-item dir-link" id="apostille"><a href="documents-apostille.html">Apostille<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li class="dir-item" id="asylum-documents">Asylum Documents</li></ul></div><div class="dir-group"><h3>B</h3><ul><li class="dir-item" id="background-check">Background Check</li><li class="dir-item" id="bank-statement">Bank Statement</li><li class="dir-item" id="birth-certificate">Birth Certificate</li><li class="dir-item" id="brochure">Brochure</li><li class="dir-item" id="business-license">Business License</li></ul></div><div class="dir-group"><h3>C</h3><ul><li class="dir-item" id="change-of-name">Change of Name</li><li class="dir-item" id="course-guide">Course Guide</li><li class="dir-item" id="criminal-record">Criminal Record</li></ul></div><div class="dir-group"><h3>D</h3><ul><li class="dir-item" id="death-certificate">Death Certificate</li><li class="dir-item" id="deposition">Deposition</li><li class="dir-item" id="diploma">Diploma</li><li class="dir-item" id="divorce-documents">Divorce Documents</li><li class="dir-item" id="drivers-license">Driver&#x27;s License</li></ul></div><div class="dir-group"><h3>E</h3><ul><li class="dir-item" id="email">Email</li><li class="dir-item" id="employee-manual">Employee Manual</li></ul></div><div class="dir-group"><h3>F</h3><ul><li class="dir-item" id="financial-statement">Financial Statement</li></ul></div><div class="dir-group"><h3>H</h3><ul><li class="dir-item" id="handbook">Handbook</li></ul></div><div class="dir-group"><h3>L</h3><ul><li class="dir-item" id="legal-contract">Legal Contract</li></ul></div><div class="dir-group"><h3>M</h3><ul><li class="dir-item" id="marriage-certificate">Marriage Certificate</li><li class="dir-item" id="medical-records">Medical Records</li><li class="dir-item" id="meeting-minutes">Meeting Minutes</li><li class="dir-item" id="mortgage-application">Mortgage Application</li></ul></div><div class="dir-group"><h3>P</h3><ul><li class="dir-item" id="passport">Passport</li><li class="dir-item" id="patent-application">Patent Application</li><li class="dir-item" id="press-release">Press Release</li><li class="dir-item" id="product-manual">Product Manual</li><li class="dir-item" id="professional-license">Professional License</li></ul></div><div class="dir-group"><h3>R</h3><ul><li class="dir-item" id="rental-agreement">Rental Agreement</li><li class="dir-item" id="resume">Resume</li></ul></div><div class="dir-group"><h3>T</h3><ul><li class="dir-item" id="tax-returns">Tax Returns</li><li class="dir-item" id="text-message">Text Message</li></ul></div><div class="dir-group"><h3>U</h3><ul><li class="dir-item" id="university-application">University Application</li></ul></div><div class="dir-group"><h3>V</h3><ul><li class="dir-item" id="vaccination-record">Vaccination Record</li></ul></div></div>
-        <p class="dir-empty" hidden>No matches in this list. Send us your document anyway and we’ll confirm what we can do.</p>
-      </div>
-      
-    </div>
-  </section>
-  <section class="sec sec-deep" aria-labelledby="vtw-next">
+  <section class="sec sec-ice dx-next" aria-labelledby="vtw-next">
     <div class="w">
       <div class="head head-row" data-r>
         <div><h2 class="h2" id="vtw-next">Translations for Your Next Step</h2><p class="lead">Tell us what you’re applying for or where you’ll submit your documents. That helps us match the translation and delivery to your request.</p></div>
         
       </div>
       <div class="quad quad-3">
-        <article class="quad-item" data-r><span class="use-ico ic-passport"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><div><h3>Immigration and Citizenship</h3><p>Prepare civil records and supporting documents for visa, residency, citizenship, or USCIS applications.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-cap"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Studying or Working Abroad</h3><p>Translate diplomas, academic transcripts, and credentials for admissions, credential evaluations, or professional licensing.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-heart"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><h3>Marriage, Family, and Inheritance Abroad</h3><p>Translate marriage records, wills, death certificates, and other documents for personal or legal matters across borders.</p></div></article>
+        <article class="quad-item dx-card" data-r><figure class="dx-ph"><img src="https://images.unsplash.com/photo-1487274910620-1add53247020?auto=format&fit=crop&w=800&q=75" alt="Passport on a clipboard with travel documents" width="800" height="500" loading="lazy"></figure><span class="use-ico ic-passport"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><div><h3>Immigration and Citizenship</h3><p>Prepare civil records and supporting documents for visa, residency, citizenship, or USCIS applications.</p></div></article>
+        <article class="quad-item dx-card" data-r><figure class="dx-ph"><img src="https://images.unsplash.com/photo-1758270703824-a6565c6a33a8?auto=format&fit=crop&w=800&q=75" alt="Graduates in gowns taking a selfie with their diplomas" width="800" height="500" loading="lazy"></figure><span class="use-ico ic-cap"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Studying or Working Abroad</h3><p>Translate diplomas, academic transcripts, and credentials for admissions, credential evaluations, or professional licensing.</p></div></article>
+        <article class="quad-item dx-card" data-r><figure class="dx-ph"><img src="https://images.unsplash.com/photo-1745031627343-257db003de1e?auto=format&fit=crop&w=800&q=75" alt="Couple holding hands showing their wedding rings" width="800" height="500" loading="lazy"></figure><span class="use-ico ic-heart"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><h3>Marriage, Family, and Inheritance Abroad</h3><p>Translate marriage records, wills, death certificates, and other documents for personal or legal matters across borders.</p></div></article>
+      </div>
+    </div>
+  </section>
+  <!-- FIND YOUR DOCUMENT -->
+  <section class="df2 dx-panel" aria-labelledby="vtw-all" data-df2>
+    <div class="df2-top">
+      <div class="df2-doc df2-doc1" aria-hidden="true"><b>Birth Certificate</b><i></i><i></i><i></i><span></span></div><div class="df2-doc df2-doc2" aria-hidden="true"><b>Diploma</b><i></i><i></i><i></i><span></span></div><div class="df2-doc df2-doc3" aria-hidden="true"><b>Passport</b><i></i><i></i><i></i><span></span></div><div class="df2-doc df2-doc4" aria-hidden="true"><b>Bank Statement</b><i></i><i></i><i></i><span></span></div>
+      <div class="w df2-head" data-r>
+        <h2 class="h2" id="vtw-all">What do you need <span>translated?</span></h2>
+        <p class="lead">Search your document or pick a category below.</p>
+      </div>
+    </div>
+    <div class="w">
+      <div class="df2-card" data-r>
+        <label class="df2-search"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="e.g. birth certificate, diploma, bank statement…" aria-label="Search documents" autocomplete="off"></label>
+        <div class="df2-pick">
+          <p class="df2-label">Or choose a category</p>
+          <div class="df2-cats"><button type="button" class="df2-cat" data-cat="personal" data-label="Personal & Immigration"><span class="df2-ci"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b>Personal & Immigration</b><small>Birth, marriage, passports…</small></button><button type="button" class="df2-cat" data-cat="academic" data-label="Academic"><span class="df2-ci"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><b>Academic</b><small>Diplomas, transcripts…</small></button><button type="button" class="df2-cat" data-cat="legal" data-label="Legal"><span class="df2-ci"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><b>Legal</b><small>Contracts, affidavits…</small></button><button type="button" class="df2-cat" data-cat="financial" data-label="Financial"><span class="df2-ci"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span><b>Financial</b><small>Bank statements, tax returns…</small></button><button type="button" class="df2-cat" data-cat="business" data-label="Business"><span class="df2-ci"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><b>Business</b><small>Manuals, press releases…</small></button><button type="button" class="df2-cat" data-cat="medical" data-label="Medical"><span class="df2-ci"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg></span><b>Medical</b><small>Medical and vaccination records</small></button></div>
+        </div>
+        <div class="df2-res" hidden>
+          <div class="df2-res-head"><button type="button" class="df2-back"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>All categories</button><p class="df2-res-title" aria-live="polite"></p></div>
+          <ul class="df2-list"><li data-cat="academic"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Academic Transcripts</span></li><li data-cat="personal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Adoption Documents</span></li><li data-cat="legal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>Affidavit</span></li><li data-cat="legal"><a class="df2-it df2-link" href="documents-apostille.html"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>Apostille<svg class="i" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li data-cat="personal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Asylum Documents</span></li><li data-cat="legal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>Background Check</span></li><li data-cat="financial"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span>Bank Statement</span></li><li data-cat="personal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Birth Certificate</span></li><li data-cat="business"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Brochure</span></li><li data-cat="business"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Business License</span></li><li data-cat="personal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Change of Name</span></li><li data-cat="academic"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Course Guide</span></li><li data-cat="legal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>Criminal Record</span></li><li data-cat="personal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Death Certificate</span></li><li data-cat="legal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>Deposition</span></li><li data-cat="academic"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Diploma</span></li><li data-cat="personal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Divorce Documents</span></li><li data-cat="personal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Driver&#x27;s License</span></li><li data-cat="business"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Email</span></li><li data-cat="business"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Employee Manual</span></li><li data-cat="financial"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span>Financial Statement</span></li><li data-cat="business"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Handbook</span></li><li data-cat="legal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>Legal Contract</span></li><li data-cat="personal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Marriage Certificate</span></li><li data-cat="medical"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg></span>Medical Records</span></li><li data-cat="business"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Meeting Minutes</span></li><li data-cat="financial"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span>Mortgage Application</span></li><li data-cat="personal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Passport</span></li><li data-cat="legal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>Patent Application</span></li><li data-cat="business"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Press Release</span></li><li data-cat="business"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Product Manual</span></li><li data-cat="academic"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Professional License</span></li><li data-cat="legal"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>Rental Agreement</span></li><li data-cat="academic"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Resume</span></li><li data-cat="financial"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span>Tax Returns</span></li><li data-cat="business"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Text Message</span></li><li data-cat="academic"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>University Application</span></li><li data-cat="medical"><span class="df2-it"><span class="df2-ii"><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg></span>Vaccination Record</span></li></ul>
+          <div class="df2-empty" hidden><p><b>No matches in this list.</b> Send us your document anyway and we’ll confirm what we can do.</p><a class="b b-cobalt" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </div>
+      <div class="df2-azwrap">
+        <button type="button" class="df2-azbtn" aria-expanded="false">Browse all documents A–Z<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="df2-az" hidden><div class="dir"><div class="dir-group"><h3>A</h3><ul><li class="dir-item" id="academic-transcripts">Academic Transcripts</li><li class="dir-item" id="adoption-documents">Adoption Documents</li><li class="dir-item" id="affidavit">Affidavit</li><li class="dir-item dir-link" id="apostille"><a href="documents-apostille.html">Apostille<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li class="dir-item" id="asylum-documents">Asylum Documents</li></ul></div><div class="dir-group"><h3>B</h3><ul><li class="dir-item" id="background-check">Background Check</li><li class="dir-item" id="bank-statement">Bank Statement</li><li class="dir-item" id="birth-certificate">Birth Certificate</li><li class="dir-item" id="brochure">Brochure</li><li class="dir-item" id="business-license">Business License</li></ul></div><div class="dir-group"><h3>C</h3><ul><li class="dir-item" id="change-of-name">Change of Name</li><li class="dir-item" id="course-guide">Course Guide</li><li class="dir-item" id="criminal-record">Criminal Record</li></ul></div><div class="dir-group"><h3>D</h3><ul><li class="dir-item" id="death-certificate">Death Certificate</li><li class="dir-item" id="deposition">Deposition</li><li class="dir-item" id="diploma">Diploma</li><li class="dir-item" id="divorce-documents">Divorce Documents</li><li class="dir-item" id="drivers-license">Driver&#x27;s License</li></ul></div><div class="dir-group"><h3>E</h3><ul><li class="dir-item" id="email">Email</li><li class="dir-item" id="employee-manual">Employee Manual</li></ul></div><div class="dir-group"><h3>F</h3><ul><li class="dir-item" id="financial-statement">Financial Statement</li></ul></div><div class="dir-group"><h3>H</h3><ul><li class="dir-item" id="handbook">Handbook</li></ul></div><div class="dir-group"><h3>L</h3><ul><li class="dir-item" id="legal-contract">Legal Contract</li></ul></div><div class="dir-group"><h3>M</h3><ul><li class="dir-item" id="marriage-certificate">Marriage Certificate</li><li class="dir-item" id="medical-records">Medical Records</li><li class="dir-item" id="meeting-minutes">Meeting Minutes</li><li class="dir-item" id="mortgage-application">Mortgage Application</li></ul></div><div class="dir-group"><h3>P</h3><ul><li class="dir-item" id="passport">Passport</li><li class="dir-item" id="patent-application">Patent Application</li><li class="dir-item" id="press-release">Press Release</li><li class="dir-item" id="product-manual">Product Manual</li><li class="dir-item" id="professional-license">Professional License</li></ul></div><div class="dir-group"><h3>R</h3><ul><li class="dir-item" id="rental-agreement">Rental Agreement</li><li class="dir-item" id="resume">Resume</li></ul></div><div class="dir-group"><h3>T</h3><ul><li class="dir-item" id="tax-returns">Tax Returns</li><li class="dir-item" id="text-message">Text Message</li></ul></div><div class="dir-group"><h3>U</h3><ul><li class="dir-item" id="university-application">University Application</li></ul></div><div class="dir-group"><h3>V</h3><ul><li class="dir-item" id="vaccination-record">Vaccination Record</li></ul></div></div></div>
       </div>
     </div>
   </section>
   <!-- CLOSING CTA -->
-  <section class="sec " aria-labelledby="vtw-cta">
+  <section class="sec sec-ice dx-cta" aria-labelledby="vtw-cta">
     <div class="w">
       <div class="cta" data-r>
         <div><h2 class="h2" id="vtw-cta">Get Started</h2><p>Upload a clear scan or photo of your documents, select your languages, and tell us about any deadline or submission requirements. We’ll review your request and send a quote with the estimated turnaround.</p></div>
@@ -1138,17 +1224,39 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
   </section>
 <script>
 (function(){
-  /* search box for the A-Z lists */
+  /* documents finder: search, categories and A-Z list */
   function init(){
-    document.querySelectorAll("[data-dir-search]").forEach(function(inp){
-      if(inp.dataset.ready) return; inp.dataset.ready="1";
-      var sec=inp.closest("section"), items=sec.querySelectorAll(".dir-item"), groups=sec.querySelectorAll(".dir-group"), empty=sec.querySelector(".dir-empty");
-      inp.addEventListener("input",function(){
+    document.querySelectorAll("[data-df2]").forEach(function(root){
+      if(root.dataset.ready) return; root.dataset.ready="1";
+      var inp=root.querySelector(".df2-search input"), pick=root.querySelector(".df2-pick"), res=root.querySelector(".df2-res"),
+          title=root.querySelector(".df2-res-title"), empty=root.querySelector(".df2-empty"),
+          items=[].slice.call(root.querySelectorAll(".df2-list li")), cat=null, catLabel="",
+          azBtn=root.querySelector(".df2-azbtn"), az=root.querySelector(".df2-az");
+      function show(){
         var q=inp.value.trim().toLowerCase(), n=0;
-        items.forEach(function(it){var ok=!q||it.textContent.toLowerCase().indexOf(q)>-1; it.hidden=!ok; if(ok)n++});
-        groups.forEach(function(g){g.hidden=!g.querySelector(".dir-item:not([hidden])")});
-        empty.hidden=n>0;
-      });
+        if(!q && !cat){res.hidden=true; pick.hidden=false; return;}
+        items.forEach(function(li){
+          var ok=(!cat||li.getAttribute("data-cat")===cat)&&(!q||li.textContent.toLowerCase().indexOf(q)>-1);
+          li.hidden=!ok; li.classList.remove("in");
+          if(ok){li.style.setProperty("--i",Math.min(n,14)*28+"ms"); n++;}
+        });
+        pick.hidden=true; res.hidden=false; empty.hidden=n>0;
+        void res.offsetWidth; items.forEach(function(li){if(!li.hidden)li.classList.add("in")});
+        var what=n+(n===1?" document":" documents");
+        title.innerHTML=(cat?"<b>"+catLabel+"</b>":"<b>Results for “"+inp.value.trim().replace(/[<&>]/g,"")+"”</b>")+"<span>"+what+(cat&&q?" matching “"+inp.value.trim().replace(/[<&>]/g,"")+"”":"")+"</span>";
+      }
+      root.querySelectorAll(".df2-cat").forEach(function(b){b.addEventListener("click",function(){cat=b.getAttribute("data-cat"); catLabel=b.getAttribute("data-label"); show();})});
+      root.querySelector(".df2-back").addEventListener("click",function(){cat=null; inp.value=""; show(); inp.focus();});
+      inp.addEventListener("input",show);
+      function openAz(open){az.hidden=!open; azBtn.setAttribute("aria-expanded",open); azBtn.classList.toggle("on",open);}
+      azBtn.addEventListener("click",function(){openAz(az.hidden);});
+      function hash(){
+        var id=decodeURIComponent(location.hash.slice(1)); if(!id) return;
+        var el=document.getElementById(id); if(!el||!az.contains(el)) return;
+        openAz(true); el.scrollIntoView({block:"center"});
+        el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit");
+      }
+      window.addEventListener("hashchange",hash); hash();
     });
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true}); else init();
