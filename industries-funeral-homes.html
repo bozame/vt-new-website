@@ -54,6 +54,7 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .head{margin-bottom:clamp(36px,4vw,56px)}
 .vtw .head-c{text-align:center}
 .vtw .head-c .lead{margin-inline:auto}
+.vtw .head-c.q-head .lead{max-width:760px}
 .vtw .head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
 
 /* --- buttons & links --- */
@@ -189,6 +190,8 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .doc:nth-child(2) .doc-ico{background:var(--cobalt);color:var(--white)}
 .vtw .doc:nth-child(3) .doc-ico{background:var(--sun);color:var(--night)}
 .vtw .doc:nth-child(4) .doc-ico{background:var(--ice);color:var(--cobalt)}
+.vtw .doc:nth-child(5) .doc-ico{background:var(--red);color:var(--white)}
+.vtw .docs-grid>.doc:last-child:nth-child(odd){grid-column:1/-1}
 .sec-ice .doc:nth-child(4) .doc-ico{background:var(--pale)}
 .vtw .doc-n{color:var(--mist);font-size:13px;font-weight:800;letter-spacing:.08em}
 .vtw .doc h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
@@ -217,6 +220,8 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .quad-item h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
 .vtw .quad-item p{margin-top:6px;color:var(--muted);font-size:15.5px}
 .vtw .quad-foot{margin-top:32px}
+.vtw .quad>.quad-item:last-child:nth-child(odd){grid-column:1/-1}
+.vtw .quad-item p a{color:var(--cobalt);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .vtw .need-more{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:18px;padding:28px 32px;border-radius:var(--r);background:var(--white);box-shadow:inset 4px 0 0 var(--sun)}
 .vtw .need-more .need-t{color:var(--night);font-size:18px;font-weight:800;line-height:1.4;max-width:720px}
 .vtw .need-more p:not(.need-t){margin-top:6px;color:var(--muted);font-size:15.5px}
@@ -297,6 +302,8 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 }
 .vtw .faq-list details[open] summary::after{transform:rotate(45deg);background:var(--cobalt);color:var(--white)}
 .vtw .ans{padding:0 24px 22px;color:var(--muted);font-size:15.5px;line-height:1.7}
+.vtw .ans p{margin:0}
+.vtw .ans p+p{margin-top:12px}
 
 /* --- CTA --- */
 .vtw .cta{
@@ -408,6 +415,9 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .b-ghost{border:1.5px solid rgba(255,255,255,.35);color:var(--white)!important;background:transparent}
 .vtw .b-ghost:hover{border-color:var(--sun);color:var(--sun)!important}
 .vtw .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.vtw .hero-pts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px}
+.vtw .hero-pts li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#fff}
+.vtw .hero-pts svg{flex:none;color:var(--sun)}
 .vtw .hero .hero-btns .b{margin-top:0}
 
 /* --- hero cards for the new pages --- */
@@ -430,6 +440,32 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .cf-head .h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:5px;border-radius:5px;background:var(--sun)}
 .vtw .cf-head .lead{max-width:none}
 .vtw .cf-head .lead:first-child{margin-top:4px}
+.vtw .cf-head .lead+.lead{margin-top:14px}
+.vtw .hs-btns{margin-top:24px}
+/* pricing & turnaround: photo + text */
+.vtw .pt{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,5vw,80px);align-items:center}
+.vtw .pt-photo{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;max-height:600px;background:var(--ice)}
+.vtw .pt-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.vtw .pt-photo:hover img{transform:scale(1.04)}
+.vtw .pt-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(10,20,48,.45))}
+.vtw .pt .h2{margin:0}
+.vtw .pt .lead{margin-top:18px;max-width:none}
+.vtw .pt-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.vtw .pt-list li{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--night)}
+.vtw .pt-list li span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ice);color:var(--cobalt)}
+.vtw .pt-dead{display:flex;align-items:flex-start;gap:16px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.vtw .pt-dead p{margin:0;color:var(--muted)}
+.vtw .pt-dead .pt-dead-t{color:var(--night);font-weight:800;font-size:18px;margin-bottom:2px}
+.vtw .pt-dead-ico{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(246,185,28,.18);color:#B8860B}
+.vtw .pt-dead-ico::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(246,185,28,.6);animation:ptping 2.6s ease-out infinite}
+.vtw .pt-dead-ico .pt-m,.vtw .pt-dead-ico .pt-h{transform-box:view-box;transform-origin:12px 12px}
+.vtw .pt-dead-ico .pt-m{animation:ptspin 4s linear infinite}
+.vtw .pt-dead-ico .pt-h{animation:ptspin 48s linear infinite}
+.vtw .pt-btns{margin-top:28px}
+@keyframes ptspin{to{transform:rotate(360deg)}}
+@keyframes ptping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.55);opacity:0}}
+@media(prefers-reduced-motion:reduce){.vtw .pt-dead-ico::after,.vtw .pt-dead-ico .pt-m,.vtw .pt-dead-ico .pt-h{animation:none}}
+@media(max-width:900px){.vtw .pt{grid-template-columns:minmax(0,1fr)}.vtw .pt-photo{aspect-ratio:16/10}}
 .vtw .cf-scroll{max-height:404px;overflow-y:auto;padding:3px 10px 3px 0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;border-radius:14px}
 .vtw .cf-scroll:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
 .vtw .cf-scroll::-webkit-scrollbar{width:8px}
@@ -1031,9 +1067,9 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
     <nav aria-label="Solutions">
       <h3>Solutions</h3>
       <ul>
-          <li><a href="documents.html">Documents</a></li>
-          <li><a href="languages.html">Languages</a></li>
-          <li><a href="industries.html">Industries</a></li>
+          <li><span class="vtw-nolink">Documents</span></li>
+          <li><span class="vtw-nolink">Languages</span></li>
+          <li><span class="vtw-nolink">Industries</span></li>
       </ul>
     </nav>
     <nav aria-label="Company">
@@ -1041,8 +1077,8 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
       <ul>
           <li><span class="vtw-nolink">About Us</span></li>
           <li><span class="vtw-nolink">Reviews</span></li>
-          <li><a href="#">FAQ / Help</a></li>  <!-- URL PENDING -->
-          <li><a href="#">Blog</a></li>  <!-- URL PENDING -->
+          <li><span class="vtw-nolink">FAQ / Help</span></li>
+          <li><span class="vtw-nolink">Blog</span></li>
           <li><a href="contact-us.html">Get a Quote</a></li>
       </ul>
     </nav>
@@ -1050,9 +1086,9 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
   <div class="w vtw-ft-bottom">
     <span>© <span data-vtw-year>2026</span> Visa Translators LLC</span>
     <nav class="vtw-ft-legal" aria-label="Legal">
-      <a href="#">Terms &amp; Conditions</a>  <!-- URL PENDING -->
-      <a href="#">Privacy Policy</a>  <!-- URL PENDING -->
-      <a href="#">Cookies</a>  <!-- URL PENDING -->
+      <span class="vtw-nolink">Terms &amp; Conditions</span>
+      <span class="vtw-nolink">Privacy Policy</span>
+      <span class="vtw-nolink">Cookies</span>
     </nav>
   </div>
 </footer>

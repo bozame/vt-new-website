@@ -293,7 +293,7 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
   Paste between the header section and the footer section.
 
   SEO (set these in the Elite 360 page settings):
-  Title:       Sworn Translation for Colombia | Visa Translators
+  Title:       Official and Sworn Translation for Colombia | Visa Translators
   Description: Sworn and official translations for documents you need to submit in Colombia. Tell us the receiving office and language pair to get a quote.
 ========================================================== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -338,6 +338,7 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .head{margin-bottom:clamp(36px,4vw,56px)}
 .vtw .head-c{text-align:center}
 .vtw .head-c .lead{margin-inline:auto}
+.vtw .head-c.q-head .lead{max-width:760px}
 .vtw .head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
 
 /* --- buttons & links --- */
@@ -473,6 +474,8 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .doc:nth-child(2) .doc-ico{background:var(--cobalt);color:var(--white)}
 .vtw .doc:nth-child(3) .doc-ico{background:var(--sun);color:var(--night)}
 .vtw .doc:nth-child(4) .doc-ico{background:var(--ice);color:var(--cobalt)}
+.vtw .doc:nth-child(5) .doc-ico{background:var(--red);color:var(--white)}
+.vtw .docs-grid>.doc:last-child:nth-child(odd){grid-column:1/-1}
 .sec-ice .doc:nth-child(4) .doc-ico{background:var(--pale)}
 .vtw .doc-n{color:var(--mist);font-size:13px;font-weight:800;letter-spacing:.08em}
 .vtw .doc h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
@@ -501,6 +504,8 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .quad-item h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
 .vtw .quad-item p{margin-top:6px;color:var(--muted);font-size:15.5px}
 .vtw .quad-foot{margin-top:32px}
+.vtw .quad>.quad-item:last-child:nth-child(odd){grid-column:1/-1}
+.vtw .quad-item p a{color:var(--cobalt);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .vtw .need-more{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:18px;padding:28px 32px;border-radius:var(--r);background:var(--white);box-shadow:inset 4px 0 0 var(--sun)}
 .vtw .need-more .need-t{color:var(--night);font-size:18px;font-weight:800;line-height:1.4;max-width:720px}
 .vtw .need-more p:not(.need-t){margin-top:6px;color:var(--muted);font-size:15.5px}
@@ -581,6 +586,8 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 }
 .vtw .faq-list details[open] summary::after{transform:rotate(45deg);background:var(--cobalt);color:var(--white)}
 .vtw .ans{padding:0 24px 22px;color:var(--muted);font-size:15.5px;line-height:1.7}
+.vtw .ans p{margin:0}
+.vtw .ans p+p{margin-top:12px}
 
 /* --- CTA --- */
 .vtw .cta{
@@ -692,6 +699,9 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .b-ghost{border:1.5px solid rgba(255,255,255,.35);color:var(--white)!important;background:transparent}
 .vtw .b-ghost:hover{border-color:var(--sun);color:var(--sun)!important}
 .vtw .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.vtw .hero-pts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px}
+.vtw .hero-pts li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#fff}
+.vtw .hero-pts svg{flex:none;color:var(--sun)}
 .vtw .hero .hero-btns .b{margin-top:0}
 
 /* --- hero cards for the new pages --- */
@@ -714,6 +724,32 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw .cf-head .h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:5px;border-radius:5px;background:var(--sun)}
 .vtw .cf-head .lead{max-width:none}
 .vtw .cf-head .lead:first-child{margin-top:4px}
+.vtw .cf-head .lead+.lead{margin-top:14px}
+.vtw .hs-btns{margin-top:24px}
+/* pricing & turnaround: photo + text */
+.vtw .pt{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,5vw,80px);align-items:center}
+.vtw .pt-photo{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;max-height:600px;background:var(--ice)}
+.vtw .pt-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.vtw .pt-photo:hover img{transform:scale(1.04)}
+.vtw .pt-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(10,20,48,.45))}
+.vtw .pt .h2{margin:0}
+.vtw .pt .lead{margin-top:18px;max-width:none}
+.vtw .pt-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.vtw .pt-list li{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--night)}
+.vtw .pt-list li span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ice);color:var(--cobalt)}
+.vtw .pt-dead{display:flex;align-items:flex-start;gap:16px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.vtw .pt-dead p{margin:0;color:var(--muted)}
+.vtw .pt-dead .pt-dead-t{color:var(--night);font-weight:800;font-size:18px;margin-bottom:2px}
+.vtw .pt-dead-ico{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(246,185,28,.18);color:#B8860B}
+.vtw .pt-dead-ico::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(246,185,28,.6);animation:ptping 2.6s ease-out infinite}
+.vtw .pt-dead-ico .pt-m,.vtw .pt-dead-ico .pt-h{transform-box:view-box;transform-origin:12px 12px}
+.vtw .pt-dead-ico .pt-m{animation:ptspin 4s linear infinite}
+.vtw .pt-dead-ico .pt-h{animation:ptspin 48s linear infinite}
+.vtw .pt-btns{margin-top:28px}
+@keyframes ptspin{to{transform:rotate(360deg)}}
+@keyframes ptping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.55);opacity:0}}
+@media(prefers-reduced-motion:reduce){.vtw .pt-dead-ico::after,.vtw .pt-dead-ico .pt-m,.vtw .pt-dead-ico .pt-h{animation:none}}
+@media(max-width:900px){.vtw .pt{grid-template-columns:minmax(0,1fr)}.vtw .pt-photo{aspect-ratio:16/10}}
 .vtw .cf-scroll{max-height:404px;overflow-y:auto;padding:3px 10px 3px 0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;border-radius:14px}
 .vtw .cf-scroll:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
 .vtw .cf-scroll::-webkit-scrollbar{width:8px}
@@ -1004,9 +1040,10 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
   <section class="hero hero-solo" aria-labelledby="vtw-h1">
     <div class="w hero-grid">
       <div>
-        <h1 id="vtw-h1">Sworn Translation for Colombia</h1>
-        <p class="hero-lead">Need to submit documents in Colombia? Tell us the receiving office, the language pair, and your deadline. We’ll confirm the translation format that office accepts and send you a quote before you proceed.</p>
+        <h1 id="vtw-h1">Official and Sworn Translation for Colombia</h1>
+        <p class="hero-lead">Get official Spanish translations for visas, civil registration, academic recognition, legal proceedings, and business matters in Colombia. Visa Translators works with Colombian official translators and guides you through the translation and certification requirements. Send your documents for a quote with clear pricing, turnaround, and delivery options.</p>
         <div class="hero-btns"><a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <ul class="hero-pts"><li><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Official Colombian translators</li><li><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Guidance on submission requirements</li><li><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Digital and printed copies</li></ul>
       </div>
       <figure class="pphoto">
         <!-- PHOTO: replace src with your own image when ready -->
@@ -1018,26 +1055,49 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
   <section class="sec " aria-labelledby="vtw-what">
     <div class="w split">
       <div class="prose" data-r>
-        <h2 class="h2" id="vtw-what">What Colombian Offices Usually Ask For</h2>
-        <p>Documents in a foreign language are usually submitted in Colombia with an official translation (<i>traducción oficial</i>) prepared by an official translator (<i>traductor oficial</i>) recognized under Colombian rules.</p><p>Public documents issued abroad may also need an apostille. Requirements vary by office, so share the instructions from the consulate, notary, civil registry, university, or court that will receive your documents. We’ll confirm what we can provide.</p>
+        <h2 class="h2" id="vtw-what">Official Translation Requirements in Colombia</h2>
+        <p>An official translation, known in Colombia as a <i>traducción oficial</i>, is prepared by a qualified <i>traductor oficial</i>. For procedures that require this service, the translation must meet the <a href='https://www.cancilleria.gov.co/normograma/compilacion/docs/circular_minrelaciones_0112_2021.htm' target='_blank' rel='noopener'>applicable Colombian requirements</a> and identify the translator’s credentials.</p><p>Foreign documents may also require an apostille or legalization from their country of origin. This is separate from the translation. Tell us where you’ll submit your documents, and we’ll guide you through the appropriate steps.</p>
       </div>
       <div class="note-card" data-r>
-        <h3>Depending on the office, you may need</h3>
-        <ul><li><span><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/></svg></span>An official translation</li><li><span><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 3h6l-1 7h-4z"/><path d="M5 14h14v4H5zM4 21h16"/></svg></span>An apostille on the original document</li><li><span><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg></span>Digital or printed delivery</li></ul>
+        <h3>What Your Translation Includes</h3>
+        <ul><li><span><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/></svg></span>Official Spanish translation</li><li><span><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h9l4 4v8"/><path d="M6 3v18h7"/><circle cx="17" cy="18" r="3"/><path d="m15.5 20.5-.8 2.5 2.3-1 2.3 1-.8-2.5"/></svg></span>Translator’s signature and credentials</li><li><span><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg></span>Digital files and paper originals when needed</li></ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec sec-ice" aria-labelledby="vtw-langs">
+    <div class="w cf-head">
+      <h2 class="h2" id="vtw-langs" data-r>Official Spanish Translations for Colombia</h2>
+      <div data-r><p class="lead">We handle documents in all languages and coordinate their official translation into Spanish for use in Colombia. From a single certificate to a complete application or business document set, we guide you through the requirements and manage the translation process.</p><div class="hero-btns hs-btns"><a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    </div>
+  </section>
+  <section class="sec " aria-labelledby="vtw-price">
+    <div class="w pt">
+      <!-- PHOTO: replace src with your own image when ready -->
+      <div class="pt-photo" data-r><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=75" alt="Person reviewing documents at a desk" width="1000" height="1250" loading="lazy"></div>
+      <div data-r>
+        <h2 class="h2" id="vtw-price">Colombia Translation Pricing and Turnaround</h2>
+        <p class="lead">The cost of your translation depends on the language pair, document length, and any additional certification or delivery services. Send your documents for a quote showing the total price and estimated completion time.</p>
+        <ul class="pt-list"><li><span><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Language pair</li><li><span><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Document length</li><li><span><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Certification and delivery</li></ul>
+        <div class="pt-dead">
+          <span class="pt-dead-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path class="pt-h" d="M12 12V8"/><path class="pt-m" d="M12 12h4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
+          <div><p class="pt-dead-t">Working toward a deadline?</p><p>Tell us when you need your documents so we can coordinate the translation and delivery.</p></div>
+        </div>
+        <div class="hero-btns pt-btns"><a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
     </div>
   </section>
   <section class="sec sec-ice" aria-labelledby="vtw-when">
     <div class="w">
-      <div class="head head-row" data-r>
-        <div><h2 class="h2" id="vtw-when">When You May Need a Sworn Translation for Colombia</h2></div>
+      <div class="head head-c q-head" data-r>
+        <div><h2 class="h2" id="vtw-when">When You May Need an Official Translation for Colombia</h2><p class="lead">We help individuals and businesses arrange translations for Colombian applications, registrations, and legal procedures. Common situations include:</p></div>
         
       </div>
       <div class="quad">
-        <article class="quad-item" data-r><span class="use-ico ic-passport"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><div><h3>Visas and residency</h3><p>Submit civil records, background checks, and supporting documents for a Colombian visa or residency application.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-heart"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><h3>Civil registration</h3><p>Register a birth, marriage, or divorce that took place abroad with a Colombian notary or civil registry.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-cap"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Studies and degree recognition</h3><p>Prepare diplomas and transcripts for a Colombian university or for degree recognition.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-court"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 10h18L12 4zM5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></span><div><h3>Courts, notaries, and inheritance</h3><p>Translate powers of attorney, wills, death certificates, and court records for proceedings in Colombia.</p></div></article>
+        <article class="quad-item" data-r><span class="use-ico ic-passport"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><div><h3>Visas and Residency</h3><p>We translate civil records, background checks, and supporting documents for <a href='https://www.cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5477_2022.htm' target='_blank' rel='noopener'>Colombian visa and residency applications</a>.</p></div></article>
+        <article class="quad-item" data-r><span class="use-ico ic-heart"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><h3>Marriage and Civil Registration</h3><p>We arrange translations for registering births, marriages, divorces, and other civil events involving documents issued abroad.</p></div></article>
+        <article class="quad-item" data-r><span class="use-ico ic-cap"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Studies and Qualification Recognition</h3><p>We translate diplomas, academic transcripts, and supporting records for university applications and recognition of foreign qualifications in Colombia.</p></div></article>
+        <article class="quad-item" data-r><span class="use-ico ic-court"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 10h18L12 4zM5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></span><div><h3>Legal Proceedings and Inheritance</h3><p>We translate powers of attorney, wills, death certificates, court records, and supporting documents for courts, notaries, and inheritance matters.</p></div></article>
+        <article class="quad-item" data-r><span class="use-ico ic-brief"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><div><h3>Business and Company Procedures</h3><p>We translate company certificates, contracts, corporate records, and other documents for business transactions, registrations, and legal procedures in Colombia.</p></div></article>
       </div>
     </div>
   </section>
@@ -1046,26 +1106,30 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
     <div class="w docs">
       <div class="docs-head" data-r>
         <h2 class="h2" id="vtw-docs">Documents We Translate</h2>
-        
-        <a class="b b-cobalt" href="documents.html">Browse Documents<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="lead">We translate all types of documents, including those listed below. Whatever you need translated, we’ll help arrange the appropriate translation and certification for use in Colombia.</p>
+        <a class="b b-cobalt" href="documents.html">View Document Examples<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         
       </div>
       <div class="docs-grid">
           <article class="doc" id="doc-civil-records-and-identification" data-r>
             <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><span class="doc-n">01</span></div>
-            <h3>Civil records and identification</h3><p>Birth, marriage, and death certificates, divorce decrees, adoption records, name change documents, and passports.</p>
+            <h3>Civil Records and Identification</h3><p>Birth, marriage, and death certificates; divorce decrees; adoption records; name change documents; and passports.</p>
           </article>
           <article class="doc" id="doc-legal-and-inheritance-documents" data-r>
             <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="doc-n">02</span></div>
-            <h3>Legal and inheritance documents</h3><p>Wills, powers of attorney, affidavits, court orders, probate records, and documents showing who is entitled to inherit.</p>
+            <h3>Legal and Inheritance Documents</h3><p>Wills, powers of attorney, affidavits, court orders, probate records, and certificates of inheritance.</p>
           </article>
-          <article class="doc" id="doc-background-checks-and-supporting-documents" data-r>
+          <article class="doc" id="doc-background-checks-and-apostilles" data-r>
             <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4h7l5 5v11H7z"/><path d="M14 4v5h5"/><path d="m10 14 2 2 4-4"/></svg></span><span class="doc-n">03</span></div>
-            <h3>Background checks and supporting documents</h3><p>Police clearance certificates, FBI background checks, apostilles, and supporting documents issued by public authorities.</p>
+            <h3>Background Checks and Apostilles</h3><p>FBI background checks, apostilles, police clearance certificates, and other supporting government documents.</p>
           </article>
           <article class="doc" id="doc-academic-and-professional-records" data-r>
             <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="doc-n">04</span></div>
-            <h3>Academic and professional records</h3><p>Diplomas, academic transcripts, professional licenses, and other credentials for recognition abroad.</p>
+            <h3>Academic and Professional Records</h3><p>Diplomas, degree certificates, academic transcripts, professional licenses, and qualification certificates for recognition in Colombia.</p>
+          </article>
+          <article class="doc" id="doc-business-and-financial-documents" data-r>
+            <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="doc-n">05</span></div>
+            <h3>Business and Financial Documents</h3><p>Company registration documents, articles of incorporation, contracts, financial statements, bank statements, and commercial records.</p>
           </article>
       </div>
     </div>
@@ -1075,9 +1139,9 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
     <div class="w">
       <div class="head head-c" data-r><h2 class="h2" id="vtw-how">How It Works</h2></div>
       <ol class="fh-tl fh-tl-3">
-        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div><span class="fh-tl-num">STEP 01</span><h3>Send your documents and destination</h3><p>Upload a clear scan or photo of every page. Include any apostille pages, the source and target languages, and the receiving office’s instructions.</p></li>
-        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4h7l5 5v11H7z"/><path d="M14 4v5h5"/><path d="m10 14 2 2 4-4"/></svg></div><span class="fh-tl-num">STEP 02</span><h3>Review your quote</h3><p>We confirm the available service, the delivery format, and the estimated turnaround before you proceed.</p></li>
-        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg></div><span class="fh-tl-num">STEP 03</span><h3>Receive your translation</h3><p>We arrange delivery in the agreed format. If you need a physical copy, let us know when requesting your quote.</p></li>
+        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div><span class="fh-tl-num">STEP 01</span><h3>Send Us Your Documents</h3><p>Upload clear scans or photos of every page, including any apostilles. Tell us the original language, your deadline, and the Colombian authority or institution receiving your documents. Include any instructions you already have—we’ll guide you through the requirements.</p></li>
+        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4h7l5 5v11H7z"/><path d="M14 4v5h5"/><path d="m10 14 2 2 4-4"/></svg></div><span class="fh-tl-num">STEP 02</span><h3>Review Your Quote</h3><p>Receive clear pricing, estimated turnaround, and delivery options for your official translation.</p></li>
+        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg></div><span class="fh-tl-num">STEP 03</span><h3>Receive Your Translation</h3><p>We deliver your translation in the required format, including digital copy or in print and shipping where needed.</p></li>
       </ol>
     </div>
   </section>
@@ -1089,10 +1153,13 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
         
       </div>
       <div class="faq-list" data-r>
-        <details><summary>How do I know which translation the Colombian office accepts?</summary><div class="ans">Check the instructions from the office receiving your documents. If they are unclear, share them with us along with the language pair and we’ll help you confirm the right option.</div></details>
-        <details><summary>Can you translate the apostille along with my document?</summary><div class="ans">Yes. Upload the apostille and the underlying document together, and tell us if the receiving office has given you specific instructions about what must be translated.</div></details>
-        <details><summary>What’s the difference between a sworn and a certified translation?</summary><div class="ans">A <a href="certified-translations.html">certified translation</a> includes a signed statement of accuracy. A sworn translation is prepared by a translator authorized under the relevant jurisdiction’s rules. The format you need depends on the receiving authority.</div></details>
-        <details><summary>Will I receive a digital or a printed copy?</summary><div class="ans">That depends on the receiving office’s requirements and the options available. Tell us if you need an ink signature, a stamp, or a physical copy so we can confirm delivery with your quote.</div></details>
+        <details><summary>Do I need an official translation for Colombia?</summary><div class="ans">Many Colombian procedures require an official Spanish translation of documents issued in another language. Tell us the document type and receiving authority, and we’ll help identify the requirements for your submission.</div></details>
+        <details><summary>What is the difference between an official and a certified translation?</summary><div class="ans">Terminology varies by country. In Colombia, an official translation is prepared by a qualified <i>traductor oficial</i>. A signed certificate of accuracy alone does not establish that the translator holds the <a href='https://www.cancilleria.gov.co/normograma/compilacion/docs/circular_minrelaciones_0112_2021.htm' target='_blank' rel='noopener'>credentials required for Colombian official translations</a>. We’ll help arrange the appropriate service.</div></details>
+        <details><summary>Do my documents or translations need an apostille?</summary><div class="ans"><p>The original document and its translation have separate requirements. When authentication is required, the foreign original must be apostilled or legalized in its country of origin. Official translations prepared in Colombia by authorized official translators for use in Colombia <a href='https://www.cancilleria.gov.co/normograma/compilacion/docs/circular_minrelaciones_0112_2021.htm' target='_blank' rel='noopener'>do not themselves require apostille or legalization</a>.</p><p>Translations prepared abroad follow different authentication requirements. We’ll guide you through the applicable process.</p></div></details>
+        <details><summary>Can you translate the apostille along with my document?</summary><div class="ans">Yes. We translate apostilles along with the documents they accompany. Upload all pages together, including the apostille.</div></details>
+        <details><summary>How much does an official translation for Colombia cost?</summary><div class="ans">Pricing depends on the language pair, document length, and required services. See our <a href='#vtw-price'>pricing information</a> above or send your documents for a personalized quote.</div></details>
+        <details><summary>How long does an official translation for Colombia take?</summary><div class="ans">See our <a href='#vtw-price'>standard turnaround</a> above. Your quote will confirm the estimated completion time for your documents. If you have a deadline, include it with your request.</div></details>
+        <details><summary>Will I receive a digital or printed copy?</summary><div class="ans">We deliver your translation according to your submission requirements, with digital files and printed originals when needed. Your quote will include the delivery details.</div></details>
       </div>
     </div>
   </section>
@@ -1100,7 +1167,7 @@ html:has(.vtw),body:has(.vtw){overflow-x:clip}
   <section class="sec sec-ice" aria-labelledby="vtw-cta">
     <div class="w">
       <div class="cta" data-r>
-        <div><h2 class="h2" id="vtw-cta">Get a Quote for Your Sworn Translation</h2><p>Upload your documents and tell us where you’ll submit them in Colombia. We’ll confirm availability for your language pair and send you a quote.</p></div>
+        <div><h2 class="h2" id="vtw-cta">Get Your Official Translation for Colombia</h2><p>Send your documents, receiving authority, and deadline. We’ll provide a quote with pricing, turnaround, and delivery options tailored to your requirements.</p></div>
         <a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -1224,9 +1291,9 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
     <nav aria-label="Solutions">
       <h3>Solutions</h3>
       <ul>
-          <li><a href="documents.html">Documents</a></li>
-          <li><a href="languages.html">Languages</a></li>
-          <li><a href="industries.html">Industries</a></li>
+          <li><span class="vtw-nolink">Documents</span></li>
+          <li><span class="vtw-nolink">Languages</span></li>
+          <li><span class="vtw-nolink">Industries</span></li>
       </ul>
     </nav>
     <nav aria-label="Company">
@@ -1234,8 +1301,8 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
       <ul>
           <li><span class="vtw-nolink">About Us</span></li>
           <li><span class="vtw-nolink">Reviews</span></li>
-          <li><a href="#">FAQ / Help</a></li>  <!-- URL PENDING -->
-          <li><a href="#">Blog</a></li>  <!-- URL PENDING -->
+          <li><span class="vtw-nolink">FAQ / Help</span></li>
+          <li><span class="vtw-nolink">Blog</span></li>
           <li><a href="contact-us.html">Get a Quote</a></li>
       </ul>
     </nav>
@@ -1243,9 +1310,9 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
   <div class="w vtw-ft-bottom">
     <span>© <span data-vtw-year>2026</span> Visa Translators LLC</span>
     <nav class="vtw-ft-legal" aria-label="Legal">
-      <a href="#">Terms &amp; Conditions</a>  <!-- URL PENDING -->
-      <a href="#">Privacy Policy</a>  <!-- URL PENDING -->
-      <a href="#">Cookies</a>  <!-- URL PENDING -->
+      <span class="vtw-nolink">Terms &amp; Conditions</span>
+      <span class="vtw-nolink">Privacy Policy</span>
+      <span class="vtw-nolink">Cookies</span>
     </nav>
   </div>
 </footer>
