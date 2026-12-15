@@ -301,1080 +301,433 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 
 <style>
-:is([id^="section-"],[id^="row-"],[id^="col-"],.c-custom-code,.custom-code-container):has(.vtw){
-  padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;
-  border-top:0!important;border-bottom:0!important;
+
+/* Sworn Colombia page (prefix .cx) */
+.cx{--deep:#0A1430;--night:#0B1A3F;--cobalt:#1F4FE0;--sun:#F6B91C;--red:#EF2B2D;--ice:#EEF3FB;--ink:#1B2440;--muted:#5A6482;--line:#E3E9F4;--white:#fff;
+  --r:22px;--r-lg:32px;--ease:cubic-bezier(.2,.8,.2,1);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.cx *,.cx *::before,.cx *::after{box-sizing:border-box}
+.cx h1,.cx h2,.cx h3,.cx p,.cx ul,.cx ol{margin:0;padding:0}
+.cx ul,.cx ol{list-style:none}
+.cx a{color:inherit;text-decoration:none}
+.cx img{display:block;max-width:100%}
+.cx .w{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+.cx .sec{padding-block:clamp(80px,9vw,130px)}
+.cx .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt)}
+.cx .eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.cx .h2{font-size:clamp(32px,4.2vw,54px);line-height:1.05;letter-spacing:-.035em;font-weight:800;color:var(--night);margin-top:14px}
+.cx .lead{margin-top:18px;font-size:clamp(16px,1.25vw,18px);color:var(--muted);line-height:1.7}
+.cx .b{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.cx .b svg{transition:transform .25s var(--ease)}
+.cx .b:hover{transform:translateY(-2px)}
+.cx .b:hover svg{transform:translateX(4px)}
+.cx .b-sun{background:var(--sun);color:var(--night);box-shadow:0 18px 40px -18px rgba(246,185,28,.9)}
+.cx .b-glass{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.3);backdrop-filter:blur(10px)}
+.cx .b-cobalt{background:var(--cobalt);color:#fff;box-shadow:0 18px 40px -18px rgba(31,79,224,.9)}
+.cx .i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cx .grad{background:linear-gradient(90deg,var(--sun),#FF8A3D 55%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* reveal on scroll */
+.cx .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.cx .rv.in{opacity:1;transform:none}
+.cx .rv.d1{transition-delay:.1s}.cx .rv.d2{transition-delay:.2s}.cx .rv.d3{transition-delay:.3s}.cx .rv.d4{transition-delay:.4s}
+
+/* ---------- HERO ---------- */
+.cx .hero{position:relative;min-height:min(860px,100svh);display:flex;align-items:center;color:#fff;overflow:hidden;isolation:isolate;background:var(--deep)}
+.cx .hero-bg{position:absolute;inset:0;z-index:-2}
+.cx .hero-bg img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+.cx .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(10,20,48,.96) 0%,rgba(10,20,48,.82) 42%,rgba(10,20,48,.35) 75%,rgba(10,20,48,.55) 100%)}
+.cx .hero::after{content:"";position:absolute;z-index:-1;width:700px;height:700px;left:-200px;bottom:-380px;border-radius:50%;background:radial-gradient(circle,rgba(31,79,224,.55),transparent 65%);filter:blur(10px)}
+.cx .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center;padding-block:120px 140px}
+.cx .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);font-size:14px;font-weight:700}
+.cx .flag{width:30px;height:20px;border-radius:4px;overflow:hidden;display:grid;grid-template-rows:2fr 1fr 1fr;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.cx .flag i{display:block}.cx .flag i:nth-child(1){background:#FCD116}.cx .flag i:nth-child(2){background:#003893}.cx .flag i:nth-child(3){background:#CE1126}
+.cx .hero h1{margin-top:26px;font-size:clamp(42px,6.2vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.cx .hero h1 .grad{display:inline-block;position:relative}
+.cx .hero-lead{margin-top:26px;max-width:600px;font-size:clamp(16px,1.3vw,19px);color:rgba(255,255,255,.82);line-height:1.7}
+.cx .hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.cx .float{display:grid;gap:14px;justify-items:end}
+.cx .fcard{display:flex;align-items:center;gap:14px;padding:16px 22px 16px 16px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);font-weight:700;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
+.cx .fcard:nth-child(2){animation-delay:-2s;margin-right:40px}.cx .fcard:nth-child(3){animation-delay:-4s}
+.cx .fcard span{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--sun);color:var(--night)}
+.cx .scroll{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);width:26px;height:42px;border-radius:20px;border:2px solid rgba(255,255,255,.4)}
+.cx .scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:#fff;animation:wheel 1.8s ease-in-out infinite}
+
+/* ---------- MARQUEE ---------- */
+@media (max-width:900px){.cx .scroll{display:none}}
+.cx .hero-fade{position:absolute;left:0;right:0;bottom:-1px;height:clamp(56px,7vw,96px);background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.7) 65%,#fff);pointer-events:none;z-index:0}
+
+/* ---------- REQUIREMENTS ---------- */
+.cx .req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.cx .collage{position:relative;padding:0 0 70px 0}
+.cx .collage .c1{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;width:82%}
+.cx .collage .c1 img,.cx .collage .c2 img{width:100%;height:100%;object-fit:cover}
+.cx .collage .c2{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:1;border-radius:var(--r);overflow:hidden;border:8px solid #fff;box-shadow:0 30px 60px -30px rgba(10,20,48,.5)}
+.cx .collage .tag{position:absolute;left:24px;bottom:110px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:0 24px 50px -24px rgba(10,20,48,.45);font-weight:800;color:var(--night);display:flex;align-items:center;gap:10px;animation:bob 6s ease-in-out infinite}
+.cx .collage .tag em{font-style:italic;color:var(--cobalt)}
+.cx .req p+p{margin-top:16px}
+.cx .req .prose{margin-top:20px;color:var(--muted);font-size:17px}
+.cx .req .prose a{color:var(--cobalt);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cx .incl{margin-top:32px;border-radius:var(--r);background:var(--ice);padding:26px}
+.cx .incl h3{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+.cx .incl ul{margin-top:16px;display:grid;gap:12px}
+.cx .incl li{display:flex;align-items:center;gap:14px;font-weight:700;color:var(--night)}
+.cx .incl li span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--cobalt);box-shadow:0 8px 20px -12px rgba(31,79,224,.6)}
+
+/* ---------- LANGUAGES (dark) ---------- */
+.cx .langs{position:relative;color:#fff;background:var(--deep);overflow:hidden;isolation:isolate}
+.cx .langs-bg{position:absolute;inset:0;z-index:-2;opacity:.22}
+.cx .langs-bg img{width:100%;height:100%;object-fit:cover}
+.cx .langs::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 20%,rgba(31,79,224,.6),transparent 50%),linear-gradient(180deg,rgba(10,20,48,.4),var(--deep))}
+.cx .langs .eyebrow{color:var(--sun)}
+.cx .langs .h2{color:#fff}
+.cx .langs .lead{color:rgba(255,255,255,.75);max-width:640px}
+.cx .langs-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.cx .flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px}
+.cx .flow-in{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.cx .flow-in span{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-weight:700;font-size:14px;animation:glow 4s ease-in-out infinite}
+.cx .flow-in span:nth-child(2n){animation-delay:-1s}.cx .flow-in span:nth-child(3n){animation-delay:-2s}.cx .flow-in span:nth-child(5n){animation-delay:-3s}
+.cx .flow-arrow{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--night);box-shadow:0 0 0 10px rgba(246,185,28,.12),0 0 0 22px rgba(246,185,28,.06);animation:pulse 2.4s ease-in-out infinite}
+.cx .flow-out{padding:26px;border-radius:var(--r);background:linear-gradient(135deg,var(--cobalt),#0E2E9A);box-shadow:0 30px 60px -30px rgba(31,79,224,.9)}
+.cx .flow-out small{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
+.cx .flow-out strong{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:24px;letter-spacing:-.02em}
+
+/* ---------- PRICING (photo) ---------- */
+.cx .pt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.cx .pt-photo{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:5/6}
+.cx .pt-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.cx .pt-photo:hover img{transform:scale(1.05)}
+.cx .pt-clock{position:absolute;left:24px;right:24px;bottom:24px;display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 24px 50px -24px rgba(10,20,48,.5)}
+.cx .pt-clock p{color:var(--muted);font-size:14.5px;line-height:1.5}
+.cx .pt-clock b{display:block;color:var(--night);font-size:17px}
+.cx .clock{position:relative;flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--night);color:var(--sun)}
+.cx .clock::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(246,185,28,.6);animation:ping 2.6s ease-out infinite}
+.cx .clock .m,.cx .clock .h{transform-box:view-box;transform-origin:12px 12px}
+.cx .clock .m{animation:spin 4s linear infinite}.cx .clock .h{animation:spin 48s linear infinite}
+.cx .factors{margin-top:30px;display:grid;gap:12px}
+.cx .factors li{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;background:var(--ice);font-weight:700;color:var(--night);transition:transform .3s var(--ease),background .3s}
+.cx .factors li:hover{transform:translateX(8px);background:#E2EAF8}
+.cx .factors li em{font-style:normal;font-size:13px;font-weight:800;color:var(--cobalt);letter-spacing:.08em}
+.cx .pt .b{margin-top:30px}
+
+/* ---------- WHEN (photo cards) ---------- */
+.cx .when{background:var(--ice)}
+.cx .head-c{text-align:center;max-width:800px;margin:0 auto}
+.cx .head-c .eyebrow::after{content:"";width:28px;height:2px;background:currentColor}
+.cx .bento{margin-top:clamp(44px,5vw,64px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:300px;gap:18px}
+.cx .pc{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;isolation:isolate;grid-column:span 2;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+.cx .pc.big{grid-column:span 3}
+.cx .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.cx .pc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,20,48,.05) 20%,rgba(10,20,48,.92) 100%);transition:background .4s}
+.cx .pc:hover img{transform:scale(1.08)}
+.cx .pc:hover::before{background:linear-gradient(180deg,rgba(10,20,48,.35) 0%,rgba(10,20,48,.95) 100%)}
+.cx .pc .n{position:absolute;top:22px;left:22px;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25)}
+.cx .pc h3{font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.cx .pc p{margin-top:8px;font-size:15px;color:rgba(255,255,255,.82);line-height:1.55;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s}
+.cx .pc:hover p,.cx .pc:focus-within p{max-height:140px;opacity:1}
+.cx .pc p a{color:var(--sun);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cx .pc .bar{width:44px;height:4px;border-radius:4px;background:var(--sun);margin-bottom:14px;transition:width .4s var(--ease)}
+.cx .pc:hover .bar{width:90px}
+
+/* ---------- DOCUMENTS (bento tiles) ---------- */
+.cx .docs-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:24px 60px}
+.cx .cta .eyebrow::after{content:"";width:28px;height:2px;background:currentColor}
+.cx .docs-top .lead{max-width:560px}
+.cx .tiles{margin-top:clamp(40px,5vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cx .tile{position:relative;padding:30px;border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.cx .tile:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--line),0 30px 50px -30px rgba(10,20,48,.45)}
+.cx .tile .num{position:absolute;right:20px;top:6px;font-size:84px;font-weight:800;letter-spacing:-.05em;color:var(--ice);line-height:1;transition:color .35s}
+.cx .tile:hover .num{color:#DCE6F8}
+.cx .tile .ic{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:16px}
+.cx .tile h3{position:relative;margin-top:22px;font-size:20px;line-height:1.25;color:var(--night);letter-spacing:-.015em}
+.cx .tile p{position:relative;margin-top:10px;color:var(--muted);font-size:15.5px}
+.cx .tile.t1 .ic{background:var(--night);color:var(--sun)}
+.cx .tile.t2 .ic{background:var(--cobalt);color:#fff}
+.cx .tile.t3 .ic{background:var(--sun);color:var(--night)}
+.cx .tile.t4 .ic{background:var(--red);color:#fff}
+.cx .tile.t5 .ic{background:var(--ice);color:var(--cobalt)}
+.cx .tile.dark{background:var(--night);box-shadow:none}
+.cx .tile.dark h3{color:#fff}.cx .tile.dark p{color:rgba(255,255,255,.75)}.cx .tile.dark .num{color:rgba(255,255,255,.06)}
+.cx .tile.span2{grid-column:span 2}
+
+/* ---------- HOW IT WORKS ---------- */
+.cx .how{background:var(--deep);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.cx .how::before{content:"";position:absolute;z-index:-1;width:900px;height:900px;right:-300px;top:-400px;border-radius:50%;background:radial-gradient(circle,rgba(31,79,224,.45),transparent 62%)}
+.cx .how .h2{color:#fff}.cx .how .eyebrow{color:var(--sun)}
+.cx .steps{position:relative;margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cx .steps .line{position:absolute;left:0;right:0;top:44px;height:2px;background:rgba(255,255,255,.12)}
+.cx .steps .line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cobalt),var(--sun),var(--red));transition:width 1.8s var(--ease)}
+.cx .steps.in .line i{width:100%}
+.cx .step{position:relative}
+.cx .step .dot{position:relative;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--night);border:2px solid rgba(255,255,255,.16);font-size:28px;font-weight:800;color:var(--sun);transition:border-color .4s,box-shadow .4s}
+.cx .step:hover .dot{border-color:var(--sun);box-shadow:0 0 0 10px rgba(246,185,28,.1)}
+.cx .step h3{margin-top:26px;font-size:22px;letter-spacing:-.02em}
+.cx .step p{margin-top:10px;color:rgba(255,255,255,.72);font-size:15.5px}
+
+/* ---------- FAQ ---------- */
+.cx .faq{max-width:860px;margin:clamp(40px,5vw,56px) auto 0;display:grid;gap:12px}
+.cx details{border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:box-shadow .3s}
+.cx details[open]{box-shadow:0 0 0 2px var(--cobalt),0 24px 50px -32px rgba(31,79,224,.6)}
+.cx summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;font-weight:800;color:var(--night);font-size:17px}
+.cx summary::-webkit-details-marker{display:none}
+.cx summary::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ice);color:var(--cobalt);font-size:22px;font-weight:700;transition:transform .3s var(--ease),background .3s,color .3s}
+.cx details[open] summary::after{transform:rotate(45deg);background:var(--cobalt);color:#fff}
+.cx .ans{padding:0 24px 22px;color:var(--muted);line-height:1.7}
+.cx .ans p+p{margin-top:12px}
+.cx .ans a{color:var(--cobalt);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- CTA ---------- */
+.cx .cta{position:relative;color:#fff;text-align:center;overflow:hidden;isolation:isolate;padding-block:clamp(100px,12vw,170px)}
+.cx .cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:kb 26s ease-in-out infinite alternate}
+.cx .cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,20,48,.75),rgba(10,20,48,.9)),radial-gradient(circle at 50% 100%,rgba(31,79,224,.5),transparent 60%)}
+.cx .cta .h2{color:#fff;max-width:900px;margin-inline:auto;font-size:clamp(36px,5vw,66px)}
+.cx .cta p{margin:22px auto 0;max-width:640px;color:rgba(255,255,255,.8);font-size:18px}
+.cx .cta .b{margin-top:36px}
+
+/* ---------- motion ---------- */
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{background:rgba(255,255,255,.08)}50%{background:rgba(246,185,28,.22);border-color:rgba(246,185,28,.5)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.55);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cx *{animation:none!important;transition:none!important}.cx .rv{opacity:1;transform:none}.cx .steps .line i{width:100%}}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+  .cx .hero-grid,.cx .req,.cx .langs-grid,.cx .pt,.cx .docs-top{grid-template-columns:minmax(0,1fr)}
+  .cx .float{justify-items:start}.cx .fcard:nth-child(2){margin-right:0}
+  .cx .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:280px}
+  .cx .pc,.cx .pc.big{grid-column:span 1}.cx .pc:last-child{grid-column:span 2}
+  .cx .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cx .tile.span2{grid-column:span 2}
+  .cx .steps{grid-template-columns:minmax(0,1fr);gap:40px}.cx .steps .line{display:none}
+  .cx .pc p{max-height:none;opacity:1}
 }
-html:has(.vtw),body:has(.vtw){overflow-x:clip}
-.vtw{
-  --deep:#0A1430;--night:#0B1A3F;--cobalt:#1F4FE0;--cobalt-d:#1A40B8;--sun:#F6B91C;--red:#EF2B2D;
-  --ice:#EEF3FB;--pale:#DCE7FA;--mist:#9FB1D4;--ink:#0F1A33;--muted:#4D5B78;--line:#DCE3EF;--white:#FFFFFF;
-  --font:"Plus Jakarta Sans",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
-  --r-lg:28px;--r:20px;--r-sm:14px;--pad:clamp(20px,5vw,72px);
-
-  position:relative!important;display:block!important;
-  width:100vw!important;max-width:none!important;min-width:0!important;
-  margin:0!important;margin-inline:calc(50% - 50vw)!important;padding:0!important;
-  background:var(--white);color:var(--ink);font-family:var(--font)!important;
-  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-align:left;
-}
-.vtw *,.vtw *::before,.vtw *::after{box-sizing:border-box}
-.vtw h1,.vtw h2,.vtw h3,.vtw p,.vtw ul,.vtw ol,.vtw figure,.vtw blockquote{margin:0;padding:0}
-.vtw ul,.vtw ol{list-style:none}
-.vtw h1,.vtw h2,.vtw h3{font-family:var(--font)!important;font-weight:800!important;letter-spacing:-.025em;text-transform:none;color:inherit}
-.vtw a{color:inherit;text-decoration:none!important}
-.vtw img{display:block;max-width:100%}
-.vtw svg.i{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.vtw :is(a,button,summary):focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
-.vtw .w{width:100%;max-width:1280px;margin-inline:auto;padding-inline:var(--pad)}
-
-/* --- type --- */
-.vtw .sec{padding-block:clamp(72px,8vw,120px)}
-.vtw .sec-ice{background:var(--ice)}
-.vtw .sec-deep{background:var(--deep);color:var(--white)}
-.vtw .h2{font-size:clamp(30px,3.4vw,46px)!important;line-height:1.1!important}
-.vtw .lead{margin-top:16px;color:var(--muted);font-size:clamp(16px,1.3vw,18px);line-height:1.65;max-width:620px}
-.vtw .sec-deep .lead{color:var(--pale)}
-.vtw .head{margin-bottom:clamp(36px,4vw,56px)}
-.vtw .head-c{text-align:center}
-.vtw .head-c .lead{margin-inline:auto}
-.vtw .head-c.q-head .lead{max-width:760px}
-.vtw .head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
-
-/* --- buttons & links --- */
-.vtw .b{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;
-  font-size:16px;font-weight:800;transition:transform .2s var(--ease),box-shadow .2s,background .2s;
-}
-.vtw .b svg{width:18px;height:18px;transition:transform .2s var(--ease)}
-.vtw .b:hover{transform:translateY(-2px)}
-.vtw .b:hover svg{transform:translateX(3px)}
-.vtw .b-sun{background:var(--sun);color:var(--night)!important}
-.vtw .b-sun:hover{box-shadow:0 16px 30px -12px rgba(246,185,28,.75)}
-.vtw .b-cobalt{background:var(--cobalt);color:var(--white)!important}
-.vtw .b-cobalt:hover{background:var(--cobalt-d);box-shadow:0 16px 30px -12px rgba(31,79,224,.6)}
-.vtw .b-line{border:1.5px solid var(--line);color:var(--night)!important;background:var(--white)}
-.vtw .b-line:hover{border-color:var(--cobalt);color:var(--cobalt)!important}
-.vtw .tl{display:inline-flex;align-items:center;gap:8px;color:var(--cobalt)!important;font-weight:800;font-size:15.5px}
-.vtw .tl svg{width:18px;height:18px;transition:transform .2s var(--ease)}
-.vtw .tl:hover svg{transform:translateX(4px)}
-.vtw .sec-deep .tl{color:var(--sun)!important}
-.vtw .lead a,.vtw .ans a,.vtw .prose a{color:var(--cobalt)!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
-
-/* --- HERO --- */
-.vtw .hero{
-  position:relative;overflow:hidden;color:var(--white);
-  background:
-    radial-gradient(42% 65% at 92% 20%,rgba(31,79,224,.55),transparent 70%),
-    radial-gradient(30% 40% at 70% 105%,rgba(246,185,28,.14),transparent 70%),
-    var(--deep);
-}
-.vtw .hero-grid{
-  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(36px,4vw,64px);
-  padding-block:clamp(40px,4.5vw,64px) clamp(100px,8.5vw,120px);
-}
-.vtw .hero h1{font-size:clamp(38px,4.3vw,60px)!important;line-height:1.05!important;letter-spacing:-.035em!important;max-width:640px}
-.vtw .hero h1 em{font-style:normal;color:var(--sun)}
-.vtw .hero p.hero-lead{margin-top:18px;max-width:560px;color:var(--pale);font-size:clamp(16px,1.35vw,18.5px);line-height:1.7}
-.vtw .hero .b{margin-top:28px}
-.vtw .hero-media{position:relative;height:clamp(320px,30vw,420px)}
-.vtw .hero-photo{position:absolute;inset:0 0 0 14%;border-radius:var(--r-lg);overflow:hidden;background:var(--night)}
-.vtw .hero-photo img{width:100%;height:100%;object-fit:cover}
-.vtw .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 40%,rgba(10,20,48,.55))}
-.vtw .float{
-  position:absolute;left:0;bottom:8%;z-index:2;width:min(320px,78%);padding:22px;border-radius:var(--r);
-  background:var(--white);color:var(--ink);box-shadow:0 40px 70px -24px rgba(0,0,0,.6);
-  animation:vtwFloatIn .8s .3s var(--ease) both;
-}
-.vtw .float-t{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.vtw .float-list{margin-top:12px}
-.vtw .float-list a,.vtw .float-list li{
-  display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-weight:700;font-size:15px;color:var(--night);
-  transition:background .15s;
-}
-.vtw .float-list a+a,.vtw .float-list li+li{margin-top:4px}
-.vtw .float-list a:hover{background:var(--ice)}
-.vtw .float-list a>svg:last-child{margin-left:auto;width:16px;height:16px;color:var(--cobalt)}
-.vtw .float-ico{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--ice);color:var(--cobalt)}
-.vtw .float-ico svg{width:18px;height:18px}
-.vtw .float-ico.s{background:#FEF3D6;color:#9A6B00}
-.vtw .float-ico.d{background:var(--deep);color:var(--white)}
-@keyframes vtwFloatIn{from{opacity:0;transform:translateY(24px)}}
-.vtw .hero-solo .hero-grid{padding-bottom:clamp(48px,5vw,72px)}
-
-/* --- TRUST BAR (overlaps hero bottom) --- */
-.vtw .trust-wrap{position:relative;z-index:3;margin-top:calc(-1 * clamp(56px,5vw,64px))}
-.vtw .trust{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:var(--r);background:var(--white);
-  box-shadow:0 0 0 1px var(--line),0 30px 50px -30px rgba(10,20,48,.35);
-}
-.vtw .trust>*{display:flex;align-items:center;justify-content:center;gap:14px;min-height:96px;padding:18px 22px;color:var(--night);font-weight:800;font-size:15.5px;line-height:1.3}
-.vtw .trust>*+*{border-left:1px solid var(--line)}
-.vtw .trust a:hover{color:var(--cobalt)}
-.vtw .trust img{width:52px;height:auto}
-.vtw .trust .ata-no{display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.02em}
-.vtw .trust .t-logos{display:flex;align-items:center;gap:8px;flex:none}
-.vtw .trust .t-logos img{width:auto;height:52px}
-.vtw .trust-4{grid-template-columns:1.3fr 1.3fr 1.15fr .8fr 1fr}
-.vtw .trust-4>*{gap:12px;padding:16px 14px;font-size:14.5px}
-.vtw .trust-4 .ata-no{font-size:12.5px}
-.vtw .trust-4 img[width="119"]{width:46px}
-.vtw .trust .ti{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:var(--ice);color:var(--cobalt)}
-
-/* --- SERVICES (bento) --- */
-.vtw .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.vtw .svc-card{
-  position:relative;display:flex;flex-direction:column;padding:clamp(26px,3vw,40px);border-radius:var(--r);background:var(--white);
-  box-shadow:0 0 0 1px var(--line);transition:transform .25s var(--ease),box-shadow .25s;
-}
-.vtw .svc-card{overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,background-color .3s,color .3s}
-.vtw .svc-card::after{content:"";position:absolute;right:-120px;bottom:-150px;width:260px;height:260px;border-radius:50%;border:36px solid rgba(246,185,28,.22);opacity:0;transition:opacity .3s;pointer-events:none}
-.vtw .svc-card h3{font-size:clamp(22px,2vw,28px)!important;line-height:1.2!important;color:var(--night);transition:color .3s}
-.vtw .svc-card h3 a:hover{color:inherit}
-.vtw .svc-card p{margin-top:12px;color:var(--muted);transition:color .3s}
-.vtw .svc-card .tl{margin-top:auto;padding-top:22px;position:relative;z-index:1;transition:color .3s}
-.vtw .svc-card .tl{align-self:flex-start;font-size:14.5px}
-.vtw .svc-card .tl svg{flex:none}
-.vtw .svc-ico{display:grid;place-items:center;width:52px;height:52px;margin-bottom:22px;border-radius:16px;background:var(--ice);color:var(--cobalt)}
-.vtw .svc .svc-ico{transition:background-color .3s,color .3s}
-.vtw.js .svc .svc-card[data-r]{transition:opacity .7s var(--ease),transform .3s var(--ease),box-shadow .3s,background-color .3s,color .3s}
-/* highlighted card: Certified by default, or whichever card the mouse is over.
-   Each card takes its own service color (same as the hero list): certified = light blue, standard = light yellow, sworn = navy */
-.vtw .svc .svc-card:hover{transform:translateY(-4px)}
-.vtw .svc:not(:has(.svc-card:hover)) .svc-feature::after,.vtw .svc .svc-card:hover::after{opacity:1}
-/* certified */
-.vtw .svc:not(:has(.svc-card:hover)) .svc-c,.vtw .svc .svc-c:hover{background-color:#D6E3FB;box-shadow:0 0 0 1px #B7CCF4,0 30px 50px -28px rgba(31,79,224,.45)}
-.vtw .svc-c::after{border-color:rgba(31,79,224,.12)}
-.vtw .svc:not(:has(.svc-card:hover)) .svc-c .svc-ico,.vtw .svc .svc-c:hover .svc-ico{background:var(--cobalt);color:var(--white)}
-.vtw .svc:not(:has(.svc-card:hover)) .svc-c .tl,.vtw .svc .svc-c:hover .tl{color:var(--cobalt)!important}
-/* standard */
-.vtw .svc .svc-s:hover{background-color:#FEF3D6;box-shadow:0 0 0 1px #F6DE9E,0 30px 50px -28px rgba(154,107,0,.4)}
-.vtw .svc-s::after{border-color:rgba(246,185,28,.3)}
-.vtw .svc .svc-s:hover p{color:#5E5236}
-.vtw .svc .svc-s:hover .svc-ico{background:var(--sun);color:var(--night)}
-.vtw .svc .svc-s:hover .tl{color:#9A6B00!important}
-/* sworn */
-.vtw .svc .svc-d:hover{background-color:var(--deep);color:var(--white);box-shadow:0 0 0 1px var(--deep),0 30px 50px -28px rgba(10,20,48,.7)}
-.vtw .svc-d::after{border-color:rgba(246,185,28,.22)}
-.vtw .svc .svc-d:hover h3{color:var(--white)}
-.vtw .svc .svc-d:hover p{color:var(--pale)}
-.vtw .svc .svc-d:hover .svc-ico{background:rgba(255,255,255,.12);color:var(--sun)}
-.vtw .svc .svc-d:hover .tl{color:var(--sun)!important}
-
-/* --- DOCUMENT CATEGORIES --- */
-.vtw .docs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,5vw,80px);align-items:start}
-.vtw .docs-head{position:sticky;top:112px}
-.vtw .docs-head .b{margin-top:30px}
-.vtw .docs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.vtw .doc{padding:28px;border-radius:var(--r);background:var(--white);box-shadow:0 0 0 1px var(--line);transition:box-shadow .25s,transform .25s var(--ease)}
-.sec-ice .doc{box-shadow:none}
-.vtw .doc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--pale),0 24px 40px -28px rgba(10,20,48,.4)}
-.vtw .doc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.vtw .doc-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--deep);color:var(--sun)}
-.vtw .doc:nth-child(2) .doc-ico{background:var(--cobalt);color:var(--white)}
-.vtw .doc:nth-child(3) .doc-ico{background:var(--sun);color:var(--night)}
-.vtw .doc:nth-child(4) .doc-ico{background:var(--ice);color:var(--cobalt)}
-.vtw .doc:nth-child(5) .doc-ico{background:var(--red);color:var(--white)}
-.vtw .docs-grid>.doc:last-child:nth-child(odd){grid-column:1/-1}
-.sec-ice .doc:nth-child(4) .doc-ico{background:var(--pale)}
-.vtw .doc-n{color:var(--mist);font-size:13px;font-weight:800;letter-spacing:.08em}
-.vtw .doc h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
-.vtw .doc p{margin-top:8px;color:var(--muted);font-size:15.5px}
-
-/* --- USE CASES (dark, with photo) --- */
-.vtw .use{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,5vw,80px);align-items:center}
-.vtw .use-photo{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;max-height:620px}
-.vtw .use-photo img{width:100%;height:100%;object-fit:cover}
-.vtw .use-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,48,.5),transparent 50%)}
-.vtw .use-list{margin-top:36px;border-top:1px solid rgba(255,255,255,.14)}
-.vtw .use-item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.14)}
-.vtw .use-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.08);color:var(--sun)}
-.vtw .use-item h3{font-size:19px!important;line-height:1.3!important;color:var(--white)}
-.vtw .use-item p{margin-top:6px;color:var(--pale);font-size:15.5px}
-.vtw .use-light .use-list{border-color:var(--line)}
-.vtw .use-light .use-item{border-color:var(--line)}
-.vtw .use-light .use-item h3{color:var(--night)}
-.vtw .use-light .use-item p{color:var(--muted)}
-.vtw .use-light .use-ico{background:var(--white);color:var(--cobalt);box-shadow:0 0 0 1px var(--line)}
-
-/* --- GRID OF 4 (use cases without photo) --- */
-.vtw .quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.vtw .quad-item{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding:30px;border-radius:var(--r);background:var(--white)}
-.vtw .quad-item .use-ico{background:var(--ice);color:var(--cobalt)}
-.vtw .quad-item h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
-.vtw .quad-item p{margin-top:6px;color:var(--muted);font-size:15.5px}
-.vtw .quad-foot{margin-top:32px}
-.vtw .quad:not(.quad-3)>.quad-item:last-child:nth-child(odd){grid-column:1/-1}
-.vtw .quad-item p a{color:var(--cobalt);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.vtw .need-more{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:18px;padding:28px 32px;border-radius:var(--r);background:var(--white);box-shadow:inset 4px 0 0 var(--sun)}
-.vtw .need-more .need-t{color:var(--night);font-size:18px;font-weight:800;line-height:1.4;max-width:720px}
-.vtw .need-more p:not(.need-t){margin-top:6px;color:var(--muted);font-size:15.5px}
-.vtw .need-more .b{flex:none}
-@media(max-width:760px){.vtw .need-more{flex-direction:column;align-items:flex-start;padding:24px}}
-.vtw .sec:not(.sec-ice):not(.sec-deep) .quad-item{box-shadow:0 0 0 1px var(--line)}
-
-/* --- INDUSTRIES --- */
-.vtw .ind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.vtw .ind-card{position:relative;overflow:hidden;padding:34px 30px 32px;border-radius:var(--r);background:var(--white);transition:transform .25s var(--ease),box-shadow .25s}
-.vtw .ind-card:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(10,20,48,.4)}
-.vtw .ind-card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--cobalt)}
-.vtw .ind-card:nth-child(2)::before{background:var(--sun)}
-.vtw .ind-card:nth-child(3)::before{background:var(--deep)}
-.vtw .ind-card .svc-ico{margin-bottom:20px}
-.vtw .ind-card h3{font-size:20px!important;line-height:1.3!important;color:var(--night)}
-.vtw .ind-card p{margin-top:10px;color:var(--muted);font-size:15.5px}
-.vtw .center-foot{margin-top:40px;text-align:center}
-.vtw .ind-card .tl{margin-top:18px}
-
-/* --- LANGUAGES --- */
-.vtw .lang{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;
-  padding:clamp(32px,5vw,64px);border-radius:var(--r-lg);background:var(--ice);
-}
-.sec-ice .lang{background:var(--white)}
-.vtw .lang-num{display:block;color:var(--cobalt);font-size:clamp(64px,8vw,112px);font-weight:800;line-height:.9;letter-spacing:-.05em}
-.vtw .lang-num i{font-style:normal;color:var(--sun)}
-.vtw .lang h2{margin-top:14px}
-.vtw .lang .tl{margin-top:24px}
-.vtw .chips{display:flex;flex-wrap:wrap;gap:10px}
-.vtw .chip{
-  display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:var(--white);
-  color:var(--night);font-size:15px;font-weight:700;box-shadow:0 0 0 1px var(--line);
-}
-.sec-ice .lang .chip{background:var(--ice);box-shadow:none}
-.vtw .chip:nth-child(3n+1){background:var(--deep);color:var(--white);box-shadow:none}
-.vtw .chip.more{background:transparent!important;color:var(--cobalt)!important;box-shadow:0 0 0 1.5px var(--cobalt)!important}
-
-/* --- TESTIMONIAL --- */
-.vtw .quote{max-width:900px;margin-inline:auto;text-align:center}
-.vtw .quote-mark{display:block;height:70px;color:var(--sun);font-size:140px;font-weight:800;line-height:1}
-.vtw .quote blockquote p{margin-top:8px;color:var(--night);font-size:clamp(24px,2.8vw,38px);font-weight:700;line-height:1.3;letter-spacing:-.02em}
-.vtw .quote figcaption{display:inline-flex;align-items:center;gap:12px;margin-top:30px;color:var(--muted);font-weight:600}
-.vtw .quote figcaption b{color:var(--night)}
-.vtw .quote-av{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--pale);color:var(--cobalt);font-weight:800}
-.vtw .quote .tl{display:flex;justify-content:center;margin-top:24px}
-
-/* --- STEPS --- */
-.vtw .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
-.vtw .step{position:relative;padding:30px;border-radius:var(--r);background:var(--white);box-shadow:0 0 0 1px var(--line)}
-.sec-ice .step{box-shadow:none}
-.vtw .step-n{display:grid;place-items:center;width:52px;height:52px;margin-bottom:22px;border-radius:16px;background:var(--cobalt);color:var(--white);font-size:20px;font-weight:800}
-.vtw .step:nth-child(2) .step-n{background:var(--sun);color:var(--night)}
-.vtw .step:nth-child(3) .step-n{background:var(--deep)}
-.vtw .step:not(:last-child)::after{
-  content:"";position:absolute;top:56px;left:calc(30px + 52px + 14px);right:-20px;height:2px;
-  background:repeating-linear-gradient(90deg,var(--mist) 0 6px,transparent 6px 12px);opacity:.6;
-}
-.vtw .step h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
-.vtw .step p{margin-top:8px;color:var(--muted);font-size:15.5px}
-
-/* --- FAQ --- */
-.vtw .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
-.vtw .faq-head{position:sticky;top:112px}
-.vtw .faq-list{display:grid;gap:12px}
-.vtw .faq-list details{border-radius:var(--r-sm);background:var(--white);box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s}
-.sec-ice .faq-list details{box-shadow:none}
-.vtw .faq-list details[open]{box-shadow:0 0 0 1.5px var(--cobalt)}
-.vtw .faq-list summary{
-  position:relative;display:block;padding:22px 64px 22px 24px;cursor:pointer;list-style:none;
-  color:var(--night);font-size:17px;font-weight:700;line-height:1.45;
-}
-.vtw .faq-list summary::-webkit-details-marker{display:none}
-.vtw .faq-list summary::after{
-  content:"+";position:absolute;right:20px;top:50%;display:grid;place-items:center;width:30px;height:30px;margin-top:-15px;
-  border-radius:50%;background:var(--ice);color:var(--cobalt);font-size:20px;font-weight:600;line-height:1;transition:transform .25s var(--ease),background .2s;
-}
-.vtw .faq-list details[open] summary::after{transform:rotate(45deg);background:var(--cobalt);color:var(--white)}
-.vtw .ans{padding:0 24px 22px;color:var(--muted);font-size:15.5px;line-height:1.7}
-.vtw .ans p{margin:0}
-.vtw .ans p+p{margin-top:12px}
-
-/* --- CTA --- */
-.vtw .cta{
-  position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) auto;align-items:center;gap:28px 48px;
-  padding:clamp(36px,5vw,72px);border-radius:var(--r-lg);color:var(--white);
-  background:radial-gradient(50% 90% at 100% 0%,rgba(31,79,224,.7),transparent 70%),radial-gradient(40% 70% at 0% 100%,rgba(246,185,28,.16),transparent 70%),var(--deep);
-}
-.vtw .cta h2{color:var(--white)}
-.vtw .cta p{margin-top:14px;max-width:640px;color:var(--pale);font-size:17px}
-.vtw .cta .b{position:relative;z-index:1}
-.vtw .cta::after{content:"";position:absolute;right:-60px;bottom:-120px;width:280px;height:280px;border-radius:50%;border:40px solid rgba(255,255,255,.05)}
-
-/* --- SPLIT (text + visual) --- */
-.vtw .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
-.vtw .prose p{color:var(--muted);font-size:17px;line-height:1.75}
-.vtw .prose p+p{margin-top:16px}
-.vtw .prose h2+p{margin-top:18px}
-.vtw .prose .b{margin-top:28px}
-
-/* certificate illustration */
-.vtw .paper{position:relative;width:100%;max-width:460px;margin-inline:auto;aspect-ratio:1/1.05}
-.vtw .paper-sheet{
-  position:absolute;width:74%;height:86%;padding:26px 24px;border-radius:18px;background:var(--white);
-  box-shadow:0 0 0 1px var(--line),0 40px 60px -30px rgba(10,20,48,.35);
-}
-.vtw .paper-a{left:0;top:0;transform:rotate(-4deg)}
-.vtw .paper-b{right:0;bottom:0;border-top:6px solid var(--cobalt)}
-.vtw .paper-tag{display:inline-block;padding:6px 10px;border-radius:8px;background:var(--ice);color:var(--cobalt);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.vtw .paper-b .paper-tag{background:var(--deep);color:var(--white)}
-.vtw .ln{display:block;height:8px;margin-top:14px;border-radius:4px;background:var(--ice)}
-.vtw .paper-b .ln{background:#E4EAF5}
-.vtw .ln.t{height:12px;width:70%;margin-top:22px;background:var(--pale)}
-.vtw .sign{position:absolute;left:24px;right:24px;bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.vtw .sign-line{flex:1;border-top:1.5px solid var(--night);padding-top:6px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.vtw .sign svg.sig{display:block;width:120px;height:34px;margin-bottom:4px;stroke:var(--cobalt);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;animation:vtwSign 1.6s 1s var(--ease) forwards}
-.vtw .seal{display:grid;place-items:center;flex:0 0 64px;width:64px;height:64px;border-radius:50%;background:var(--sun);color:var(--night);box-shadow:0 0 0 5px rgba(246,185,28,.25)}
-.vtw .pdf{position:absolute;left:0;top:60%;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:var(--deep);color:var(--white);font-weight:800;font-size:14px;box-shadow:0 20px 40px -16px rgba(10,20,48,.6)}
-.vtw .pdf span{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--sun);color:var(--night);font-size:11px}
-@keyframes vtwSign{to{stroke-dashoffset:0}}
-
-/* turnaround scale */
-.vtw .turn{padding:clamp(28px,4vw,44px);border-radius:var(--r-lg);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.vtw .turn-bar{position:relative;height:14px;margin-block:28px 18px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
-.vtw .turn-bar::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sun),var(--cobalt));transform-origin:left;animation:vtwBar 1.6s .4s var(--ease) both}
-@keyframes vtwBar{from{transform:scaleX(0)}}
-.vtw .turn-ends{display:flex;justify-content:space-between;gap:20px}
-.vtw .turn-ends b{display:block;color:var(--white);font-size:clamp(26px,2.8vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.vtw .turn-ends small{display:block;margin-top:6px;color:var(--mist);font-size:14px;font-weight:600}
-.vtw .turn-ends>div:last-child{text-align:right}
-.vtw .turn-ends>div:first-child b{color:var(--sun)}
-
-/* sworn: country grid */
-.vtw .countries{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
-.vtw .country{display:flex;align-items:center;gap:10px;min-width:0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:var(--white);font-size:14.5px;font-weight:600;line-height:1.3}
-.vtw .country img{flex:0 0 24px;width:24px;height:16px;object-fit:cover;border-radius:3px}
-.vtw .note-card{padding:clamp(24px,3vw,36px);border-radius:var(--r);background:var(--ice)}
-.vtw .note-card h3{font-size:18px!important;color:var(--night)}
-.vtw .note-card ul{margin-top:16px;display:grid;gap:12px}
-.vtw .note-card li{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--night)}
-.vtw .note-card li span{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--white);color:var(--cobalt)}
-
-/* --- PAGE HERO (general pages: text + card) --- */
-.vtw .pcard{
-  position:relative;justify-self:end;width:100%;max-width:460px;padding:clamp(22px,2.4vw,30px);border-radius:var(--r-lg);
-  background:var(--white);color:var(--ink);box-shadow:0 40px 70px -24px rgba(0,0,0,.6);animation:vtwFloatIn .8s .2s var(--ease) both;
-}
-.vtw .pcard .float-list{margin-top:14px}
-.vtw .pcard .lang-num{font-size:clamp(64px,7vw,96px)}
-.vtw .pcard-sub{margin-top:8px;color:var(--muted);font-weight:700}
-.vtw .pcard .chips{margin-top:20px}
-.vtw .pcard .chip{padding:10px 15px;font-size:14px}
-
-/* --- DIRECTORY (A-Z list with search) --- */
-.vtw .dir-search{
-  display:flex;align-items:center;gap:10px;width:min(380px,100%);height:56px;padding:0 20px;border-radius:999px;
-  background:var(--white);box-shadow:0 0 0 1.5px var(--line);color:var(--muted);transition:box-shadow .2s;
-}
-.vtw .dir-search:focus-within{box-shadow:0 0 0 2px var(--cobalt)}
-.vtw .dir-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-family:var(--font)!important;font-size:16px;color:var(--ink)}
-.vtw .dir{columns:4 230px;column-gap:18px}
-.vtw .dir-group{break-inside:avoid;margin-bottom:18px;padding:22px 24px;border-radius:var(--r);background:var(--white);box-shadow:0 0 0 1px var(--line)}
-.sec-ice .dir-group{box-shadow:none}
-.vtw .dir-group h3{display:flex;align-items:center;gap:12px;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--night);font-size:22px!important;line-height:1.2!important}
-.vtw .dir-item{scroll-margin-top:140px;margin-inline:-10px;padding:7px 10px;border-radius:10px;color:var(--night);font-size:15.5px;font-weight:600;transition:background .4s,box-shadow .4s}
-.vtw .dir-item:target{background:#FEF3D6;box-shadow:inset 3px 0 0 var(--sun)}
-.vtw .dir-flat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.vtw .dir-flat .dir-item{display:flex;align-items:center;gap:12px;margin:0;padding:16px 18px;border-radius:14px;background:var(--white);box-shadow:0 0 0 1px var(--line)}
-.sec-ice .dir-flat .dir-item{box-shadow:none}
-.vtw .dir-flat .dir-item::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--cobalt)}
-.vtw .dir-flat .dir-item:target{background:#FEF3D6;box-shadow:inset 0 0 0 1.5px var(--sun)}
-.vtw .dir-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:28px;padding:24px 28px;border-radius:var(--r);background:var(--deep);color:var(--pale)}
-.vtw .dir-note p{max-width:720px;font-size:16px}
-.vtw .dir-note b{color:var(--white)}
-.vtw .dir-note .b{min-height:48px;padding:0 22px;font-size:15px}
-.vtw .dir-empty{padding:26px 0 6px;color:var(--muted);font-weight:600}
-.vtw [hidden]{display:none!important}
-.vtw .quad-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.vtw .quad-3 .quad-item{grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
-.vtw .sec-deep .quad-item{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.vtw .sec-deep .quad-item .use-ico{background:rgba(255,255,255,.08);color:var(--sun)}
-.vtw .sec-deep .quad-item h3{color:var(--white)}
-.vtw .sec-deep .quad-item p{color:var(--pale)}
-.vtw .chips a.chip{transition:transform .2s var(--ease),box-shadow .2s}
-.vtw .chips a.chip:hover{transform:translateY(-2px);box-shadow:0 12px 20px -12px rgba(10,20,48,.5)}
-.vtw [id^="doc-"],.vtw [id^="ind-"]{scroll-margin-top:120px}
-.vtw section[id],.vtw h2[id]{scroll-margin-top:100px}
-
-/* --- buttons on dark backgrounds --- */
-.vtw .b-ghost{border:1.5px solid rgba(255,255,255,.35);color:var(--white)!important;background:transparent}
-.vtw .b-ghost:hover{border-color:var(--sun);color:var(--sun)!important}
-.vtw .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.vtw .hero-pts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px}
-.vtw .hero-pts li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#fff}
-.vtw .hero-pts svg{flex:none;color:var(--sun)}
-.vtw .hero .hero-btns .b{margin-top:0}
-
-/* --- hero cards for the new pages --- */
-.vtw .pair{display:flex;align-items:center;gap:14px;color:var(--cobalt)}
-.vtw .pair span{display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:var(--deep);color:var(--white);font-size:26px;font-weight:800;letter-spacing:-.02em}
-.vtw .pair span:last-child{background:var(--sun);color:var(--night)}
-.vtw .pcard-flag{display:flex;align-items:center;gap:16px}
-.vtw .pcard-flag img{width:64px;height:43px;border-radius:8px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
-.vtw .pcard-flag b{display:block;color:var(--night);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.vtw .case-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.vtw .case-pair{padding:6px 12px;border-radius:999px;background:var(--sun);color:var(--night);font-size:13px;font-weight:800}
-.vtw .ct .float-list a{align-items:center}
-.vtw .ct-t{display:block;min-width:0;overflow-wrap:anywhere}
-.vtw .ct-t small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
-
-/* --- sworn: country finder --- */
-.vtw .cf{margin-top:8px}
-.vtw .cf-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(32px,5vw,80px);align-items:start}
-.vtw .cf-head .h2{position:relative;padding-bottom:22px;margin:0}
-.vtw .cf-head .h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:5px;border-radius:5px;background:var(--sun)}
-.vtw .cf-head .lead{max-width:none}
-.vtw .cf-head .lead:first-child{margin-top:4px}
-.vtw .cf-head .lead+.lead{margin-top:14px}
-.vtw .hs-btns{margin-top:24px}
-/* pricing & turnaround: photo + text */
-.vtw .pt{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,5vw,80px);align-items:center}
-.vtw .pt-photo{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;max-height:600px;background:var(--ice)}
-.vtw .pt-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.vtw .pt-photo:hover img{transform:scale(1.04)}
-.vtw .pt-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(10,20,48,.45))}
-.vtw .pt .h2{margin:0}
-.vtw .pt .lead{margin-top:18px;max-width:none}
-.vtw .pt-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
-.vtw .pt-list li{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--night)}
-.vtw .pt-list li span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ice);color:var(--cobalt)}
-.vtw .pt-dead{display:flex;align-items:flex-start;gap:16px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
-.vtw .pt-dead p{margin:0;color:var(--muted)}
-.vtw .pt-dead .pt-dead-t{color:var(--night);font-weight:800;font-size:18px;margin-bottom:2px}
-.vtw .pt-dead-ico{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(246,185,28,.18);color:#B8860B}
-.vtw .pt-dead-ico::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(246,185,28,.6);animation:ptping 2.6s ease-out infinite}
-.vtw .pt-dead-ico .pt-m,.vtw .pt-dead-ico .pt-h{transform-box:view-box;transform-origin:12px 12px}
-.vtw .pt-dead-ico .pt-m{animation:ptspin 4s linear infinite}
-.vtw .pt-dead-ico .pt-h{animation:ptspin 48s linear infinite}
-.vtw .pt-btns{margin-top:28px}
-@keyframes ptspin{to{transform:rotate(360deg)}}
-@keyframes ptping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.55);opacity:0}}
-@media(prefers-reduced-motion:reduce){.vtw .pt-dead-ico::after,.vtw .pt-dead-ico .pt-m,.vtw .pt-dead-ico .pt-h{animation:none}}
-@media(max-width:900px){.vtw .pt{grid-template-columns:minmax(0,1fr)}.vtw .pt-photo{aspect-ratio:16/10}}
-.vtw .cf-scroll{max-height:404px;overflow-y:auto;padding:3px 10px 3px 0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;border-radius:14px}
-.vtw .cf-scroll:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
-.vtw .cf-scroll::-webkit-scrollbar{width:8px}
-.vtw .cf-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:8px}
-.vtw .cf-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:8px}
-.vtw .cf-note{flex:none;margin-left:auto;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12px;font-weight:700;color:var(--pale);white-space:nowrap}
-.vtw .cf-note+.i{margin-left:0}
-.vtw a.cf-card:hover .cf-note,.vtw a.cf-card:focus-visible .cf-note{background:rgba(11,26,63,.12);color:var(--night)}
-@media(max-width:900px){.vtw .cf-head{grid-template-columns:minmax(0,1fr)}}
-.vtw .cf-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-bottom:18px}
-.vtw .cf-lbl{font-weight:800;font-size:16px}
-.vtw .cf-chips{display:flex;flex-wrap:wrap;gap:10px}
-.vtw .cf-chip{font:inherit;font-size:15px;font-weight:600;padding:9px 20px;border-radius:999px;border:0;cursor:pointer;background:transparent;color:var(--white);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);transition:background .2s,color .2s,box-shadow .2s}
-.vtw .cf-chip:hover{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
-.vtw .cf-chip[aria-pressed="true"]{background:var(--sun);color:var(--night);box-shadow:none;font-weight:800}
-.vtw .cf-search{display:flex;align-items:center;gap:12px;padding:0 18px;margin-bottom:22px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);color:var(--pale)}
-.vtw .cf-search:focus-within{box-shadow:inset 0 0 0 2px var(--sun)}
-.vtw .cf-search input{flex:1;min-width:0;height:54px;border:0;outline:0;background:transparent;color:var(--white);font:inherit;font-size:16px}
-.vtw .cf-search input::placeholder{color:rgba(255,255,255,.6)}
-.vtw .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.vtw .cf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:58px;gap:12px;list-style:none;margin:0;padding:0}
-.vtw .cf-grid li[hidden]{display:none}
-.vtw .cf-card{display:flex;align-items:center;gap:14px;height:100%;min-width:0;padding:0 18px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:var(--white);font-size:17px;font-weight:700;line-height:1.25;text-decoration:none;transition:background .2s,color .2s,transform .2s var(--ease)}
-.vtw .cf-card img{flex:0 0 32px;width:32px;height:22px;object-fit:cover;border-radius:4px}
-.vtw .cf-card .i{margin-left:auto;flex:none;transition:transform .2s var(--ease)}
-.vtw .cf-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vtw a.cf-card:hover,.vtw a.cf-card:focus-visible{background:var(--sun);color:var(--night);transform:translateY(-2px)}
-.vtw a.cf-card:hover .i{transform:translateX(3px)}
-.vtw .cf-empty{margin:6px 0 0;color:var(--pale)}
-.vtw .cf-empty a,.vtw .cf-foot a{color:var(--sun);font-weight:800}
-.vtw .cf-foot{margin:28px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.15);text-align:center;font-weight:600}
-.vtw .cf-foot a{display:inline-flex;align-items:center;gap:6px;margin-left:4px}
-@media(max-width:1000px){.vtw .cf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.vtw .cf-grid{grid-template-columns:minmax(0,1fr)}.vtw .cf-chip{padding:8px 14px;font-size:14px}}
-/* --- How It Works timeline (same design as the apostille pages) --- */
-.vtw .fh-tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin:0;padding:0;list-style:none}
-.vtw .fh-tl::before,.vtw .fh-tl::after{content:"";position:absolute;top:31px;left:12.5%;right:12.5%;height:2px;background:#C9D8F7}
-.vtw .fh-tl::after{background:linear-gradient(90deg,#1F4FE0,#F6B91C 35%,#EF2B2D 70%,#0B1A3F);transform-origin:left;animation:fh-line 6s cubic-bezier(.2,.7,.2,1) infinite}
-@keyframes fh-line{0%{transform:scaleX(0)}60%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
-.vtw .fh-tl-step{position:relative;z-index:1;text-align:center}
-.vtw .fh-tl-node{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 22px;border-radius:50%;border:2px solid #1F4FE0;background:#EEF3FB;color:#1F4FE0;box-shadow:0 0 0 8px var(--white);transition:background .3s,color .3s}
-.vtw .fh-tl-step:nth-child(2) .fh-tl-node{border-color:#F6B91C;background:#FEF6DD;color:#B07F00}
-.vtw .fh-tl-step:nth-child(3) .fh-tl-node{border-color:#EF2B2D;background:#FDE9E9;color:#EF2B2D}
-.vtw .fh-tl-step:nth-child(4) .fh-tl-node{border-color:#0B1A3F;background:#E6EAF2;color:#0B1A3F}
-.vtw .fh-tl-step:nth-child(1):hover .fh-tl-node{background:#1F4FE0;color:#fff}
-.vtw .fh-tl-step:nth-child(2):hover .fh-tl-node{background:#F6B91C;color:#0B1A3F}
-.vtw .fh-tl-step:nth-child(3):hover .fh-tl-node{background:#EF2B2D;color:#fff}
-.vtw .fh-tl-step:nth-child(4):hover .fh-tl-node{background:#0B1A3F;color:#fff}
-.vtw .fh-tl-num{display:block;margin-bottom:6px;color:#1F4FE0;font-size:11px;font-weight:800;letter-spacing:.14em}
-.vtw .fh-tl-step:nth-child(2) .fh-tl-num{color:#B07F00}
-.vtw .fh-tl-step:nth-child(3) .fh-tl-num{color:#EF2B2D}
-.vtw .fh-tl-step:nth-child(4) .fh-tl-num{color:#0B1A3F}
-.vtw .fh-tl-step h3{font-size:19px!important;line-height:1.3!important;color:var(--night)}
-.vtw .fh-tl-step p{max-width:280px;margin:10px auto 0;color:var(--muted);font-size:15.5px;line-height:1.65}
-@media (max-width:960px){
-  .vtw .fh-tl{grid-template-columns:minmax(0,1fr);gap:34px}
-  .vtw .fh-tl::before{top:32px;bottom:32px;left:50%;right:auto;width:2px;height:auto}
-  .vtw .fh-tl::after{display:none}
-}
-@media (prefers-reduced-motion:reduce){.vtw .fh-tl::after{animation:none}}
-/* 3-step version of the timeline (shared "How It Works" design) */
-.vtw .fh-tl-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.vtw .fh-tl-3::before,.vtw .fh-tl-3::after{left:16.67%;right:16.67%}
-.vtw .fh-tl-3::after{background:linear-gradient(90deg,#1F4FE0,#F6B91C 50%,#EF2B2D)}
-.vtw .sec-ice .fh-tl-node{box-shadow:0 0 0 8px var(--ice)}
-@media (max-width:960px){.vtw .fh-tl-3{grid-template-columns:minmax(0,1fr)}}
-/* --- linked countries & list items --- */
-.vtw .countries-5{grid-template-columns:repeat(5,minmax(0,1fr))}
-/* documents page: "Next Step" cards */
-.vtw [aria-labelledby="vtw-next"] .quad-item{transition:transform .25s var(--ease),box-shadow .25s}
-.vtw [aria-labelledby="vtw-next"] .quad-item:hover{transform:translateY(-4px);box-shadow:0 0 0 1px #C6D4EF,0 24px 40px -24px rgba(11,26,63,.4)}
-.vtw [aria-labelledby="vtw-next"] .quad-item .use-ico{transition:transform .3s var(--ease)}
-.vtw [aria-labelledby="vtw-next"] .quad-item:hover .use-ico{transform:rotate(-6deg) scale(1.06)}
-.vtw [aria-labelledby="vtw-next"] .quad-item:nth-child(1) .use-ico{background:#E2EAFC;color:var(--cobalt)}
-.vtw [aria-labelledby="vtw-next"] .quad-item:nth-child(2) .use-ico{background:#FEF1CF;color:#B57A00}
-.vtw [aria-labelledby="vtw-next"] .quad-item:nth-child(3) .use-ico{background:#FDE6E6;color:var(--red)}
-/* apostille page hero: illustrated apostille certificate */
-.vtw .apo{position:relative;justify-self:end;width:100%;max-width:470px;margin:0;aspect-ratio:4/5}
-.vtw .apo::before{content:"";position:absolute;inset:6% 0 0 6%;border-radius:50%;background:radial-gradient(closest-side,rgba(246,185,28,.32),rgba(31,79,224,.25) 60%,transparent);filter:blur(30px)}
-.vtw .apo-back{position:absolute;left:2%;top:6%;width:82%;height:88%;padding:30px 28px;border-radius:6px;background:#E9EEF8;transform:rotate(-7deg);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-.vtw .apo-back i{display:block;height:7px;margin-top:16px;border-radius:4px;background:#C9D3E8;width:82%}.vtw .apo-back i:nth-child(2n){width:60%}
-.vtw .apo-paper{position:absolute;right:0;top:0;width:86%;height:94%;display:flex;flex-direction:column;padding:28px 26px 22px;border-radius:4px;background:linear-gradient(160deg,#FFFDF5,#F6F0DC);color:#1F2A44;font-family:Georgia,"Times New Roman",serif;transform:rotate(3deg);box-shadow:inset 0 0 0 7px #FFFDF5,inset 0 0 0 8.5px #9C8B5E,inset 0 0 0 11px #FFFDF5,inset 0 0 0 12px #9C8B5E,0 40px 80px -30px rgba(0,0,0,.8);transition:transform .6s var(--ease)}
-.vtw .apo:hover .apo-paper{transform:rotate(1deg) translateY(-4px)}
-.vtw .apo-t{margin:6px 0 0;text-align:center;font-size:clamp(20px,2.1vw,26px);font-weight:700;letter-spacing:.18em}
-.vtw .apo-s{margin:4px 0 14px;text-align:center;font-size:11.5px;font-style:italic;color:#4A5570}
-.vtw .apo-f{margin:0;padding:0 6px;list-style:none;font-size:12.5px;line-height:1.2}
-.vtw .apo-f li{display:flex;align-items:flex-end;gap:6px;margin-top:9px}
-.vtw .apo-n{flex:none;min-width:16px;font-weight:700}
-.vtw .apo-l{flex:none}
-.vtw .apo-v{flex:1;min-width:20px;height:1px;margin-bottom:3px;background:#9AA3B8}
-.vtw .apo-f li.apo-c{display:block;padding-left:22px;font-style:italic;color:#4A5570}
-.vtw .apo-f li.apo-cert{text-align:center;padding:0;font-style:normal;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:11.5px;margin-top:12px}
-.vtw .apo-f li.apo-two{gap:14px}.vtw .apo-f li.apo-two>li{flex:1;margin:0;display:flex;align-items:flex-end;gap:6px}
-.vtw .apo-foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto;padding:0 6px;font-size:12.5px}
-.vtw .apo-foot>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.vtw .apo-fl{white-space:nowrap}
-.vtw .apo-seal{position:relative;display:grid;place-items:center;width:clamp(64px,7vw,86px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E5484A,#B3191B 70%);box-shadow:0 6px 14px -6px rgba(120,10,10,.7),inset 0 0 0 5px rgba(255,255,255,.12);transform:rotate(-12deg)}
-.vtw .apo-seal::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,#B3191B 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);opacity:.9}
-.vtw .apo-seal span{width:58%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.55)}
-.vtw .apo-sig{width:100%;max-width:150px;height:auto;fill:none;stroke:#1F3FA8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:vtwApoSig 2.4s .6s var(--ease) forwards}
-@keyframes vtwApoSig{to{stroke-dashoffset:0}}
-@media (max-width:980px){.vtw .apo{justify-self:start;max-width:400px;margin-top:10px}}
-@media (max-width:520px){.vtw .apo-paper{padding:22px 18px 16px}.vtw .apo-f,.vtw .apo-foot{font-size:11px}.vtw .apo-s{font-size:10px}}
-@media (prefers-reduced-motion:reduce){.vtw .apo-sig{animation:none;stroke-dashoffset:0}}
-/* apostille page polish */
-.vtw .apo-note{position:relative;overflow:hidden;background:var(--night);color:var(--white);box-shadow:0 30px 60px -30px rgba(11,26,63,.7)}
-.vtw .apo-note::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,79,224,.55),transparent)}
-.vtw .apo-note h3{position:relative;color:var(--sun)!important}
-.vtw .apo-note ul{position:relative;counter-reset:apo}
-.vtw .apo-note li{color:var(--white)!important;font-weight:700}
-.vtw .apo-note li>span{background:rgba(246,185,28,.16)!important;color:var(--sun)!important}
-.vtw .apo-note li+li{border-color:rgba(255,255,255,.12)!important}
-.vtw [data-apo-when] .quad-item{background:var(--white);box-shadow:0 0 0 1px rgba(11,26,63,.06),0 18px 36px -28px rgba(11,26,63,.4);transition:transform .3s var(--ease),box-shadow .3s}
-.vtw [data-apo-when] .quad-item:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(11,26,63,.06),0 28px 48px -26px rgba(11,26,63,.5)}
-.vtw [data-apo-when] .quad-item .use-ico{transition:transform .3s var(--ease)}
-.vtw [data-apo-when] .quad-item:hover .use-ico{transform:rotate(-6deg) scale(1.06)}
-.vtw [data-apo-when] .quad-item:nth-child(1) .use-ico{background:var(--cobalt);color:var(--white)}
-.vtw [data-apo-when] .quad-item:nth-child(2) .use-ico{background:var(--red);color:var(--white)}
-.vtw [data-apo-when] .quad-item:nth-child(3) .use-ico{background:var(--sun);color:var(--night)}
-.vtw [data-apo-when] .quad-item:nth-child(4) .use-ico{background:var(--night);color:var(--white)}
-/* documents page: one flowing ice background with rounded dark panels */
-.vtw .hero-docs{position:relative;z-index:1;overflow:hidden;border-radius:0 0 44px 44px}
-.vtw .hero-docs .hero-grid{align-items:center}
-.vtw .dxh-photo{position:relative;justify-self:end;width:100%;max-width:470px;margin:0;aspect-ratio:4/5}
-.vtw .dxh-photo::before{content:"";position:absolute;inset:-18px -18px 18px 18px;border-radius:32px;background:linear-gradient(140deg,var(--sun),#FFD966 45%,rgba(246,185,28,0) 80%);opacity:.9}
-.vtw .dxh-photo::after{content:"";position:absolute;inset:0;border-radius:28px;background:linear-gradient(200deg,transparent 55%,rgba(11,26,63,.45));pointer-events:none}
-.vtw .dxh-photo img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.75)}
-.vtw .dx-next{position:relative;margin-top:-44px;padding-top:calc(clamp(72px,8vw,120px) + 44px)}
-.vtw .dx-next .quad-item.dx-card{padding:0;overflow:hidden;gap:0;background:var(--white);box-shadow:0 0 0 1px rgba(11,26,63,.06),0 24px 48px -32px rgba(11,26,63,.45);transition:transform .35s var(--ease),box-shadow .35s}
-.vtw .dx-next .quad-item.dx-card:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(11,26,63,.06),0 34px 60px -30px rgba(11,26,63,.55)}
-.vtw .dx-ph{margin:0;aspect-ratio:16/10;overflow:hidden}
-.vtw .dx-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.vtw .dx-card:hover .dx-ph img{transform:scale(1.06)}
-.vtw .dx-card .use-ico{position:relative;margin:-28px 0 0 26px;width:56px;height:56px;box-shadow:0 0 0 5px var(--white),0 12px 24px -12px rgba(11,26,63,.5)}
-.vtw .dx-card>div{padding:16px 26px 28px}
-.vtw .dx-next .quad-item:nth-child(1) .use-ico{background:var(--cobalt);color:var(--white)}
-.vtw .dx-next .quad-item:nth-child(2) .use-ico{background:var(--sun);color:var(--night)}
-.vtw .dx-next .quad-item:nth-child(3) .use-ico{background:var(--red);color:var(--white)}
-.vtw .df2.dx-panel{padding:0 clamp(12px,2.4vw,32px) clamp(56px,6vw,88px)}
-.vtw .dx-panel .df2-top{max-width:1340px;margin:0 auto;border-radius:40px;background-color:var(--night);background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.6px),radial-gradient(60% 80% at 85% 0%,rgba(31,79,224,.45),transparent 70%),radial-gradient(40% 60% at 5% 100%,rgba(246,185,28,.14),transparent 70%);background-size:22px 22px,100% 100%,100% 100%}
-.vtw .dx-panel .df2-top::after{display:none}
-.vtw .dx-cta{padding-top:0}
-.vtw .dx-cta .cta{border-radius:40px}
-@media (max-width:980px){.vtw .dxh-photo{justify-self:start;max-width:380px;margin:14px 0 10px 18px}}
-@media (max-width:620px){.vtw .hero-docs{border-radius:0 0 28px 28px}.vtw .dx-panel .df2-top,.vtw .dx-cta .cta{border-radius:28px}}
-/* documents finder (team mockup) */
-.vtw .df2{position:relative;background:var(--ice);padding-bottom:clamp(64px,7vw,104px)}
-.vtw .df2-top{position:relative;overflow:hidden;background:var(--night);background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.6px);background-size:22px 22px;padding:clamp(72px,8vw,112px) 0 clamp(170px,15vw,210px);color:var(--white)}
-.vtw .df2-top::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(31,79,224,.14));pointer-events:none}
-.vtw .df2-head{position:relative;z-index:1;text-align:center}
-.vtw .df2-head .h2{margin:0 auto;color:var(--white);font-size:clamp(38px,5.4vw,68px);line-height:1.02}
-.vtw .df2-head .h2 span{display:block;color:var(--sun)}
-.vtw .df2-head .lead{margin:16px auto 0;color:rgba(255,255,255,.72)}
-.vtw .df2-doc{position:absolute;z-index:0;width:168px;height:100px;padding:14px 16px;border-radius:14px;background:var(--white);box-shadow:0 24px 40px -18px rgba(0,0,0,.55);animation:vtwDocFloat 7s ease-in-out infinite alternate}
-.vtw .df2-doc b{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt)}
-.vtw .df2-doc i{display:block;height:6px;margin-top:9px;border-radius:4px;background:#DCE4F5;width:78%}
-.vtw .df2-doc i+i{width:62%;margin-top:7px}.vtw .df2-doc i+i+i{width:44%}
-.vtw .df2-doc span{position:absolute;right:16px;bottom:14px;width:26px;height:26px;border-radius:50%;border:2px solid var(--sun)}
-.vtw .df2-doc1{left:4%;top:14%;--r:-8deg}
-.vtw .df2-doc2{left:9%;top:50%;--r:5deg;background:var(--sun);animation-delay:-2s}
-.vtw .df2-doc2 b{color:var(--night)}.vtw .df2-doc2 i{background:rgba(11,26,63,.18)}.vtw .df2-doc2 span{border-color:var(--night)}
-.vtw .df2-doc3{right:5%;top:12%;--r:7deg;background:var(--cobalt);animation-delay:-4s}
-.vtw .df2-doc3 b{color:var(--white)}.vtw .df2-doc3 i{background:rgba(255,255,255,.28)}.vtw .df2-doc3 span{border-color:rgba(255,255,255,.7);left:16px;right:auto;top:36px;bottom:auto;width:30px;height:30px}.vtw .df2-doc3 i{margin-left:42px;width:60%}
-.vtw .df2-doc4{right:8%;top:47%;--r:-5deg;animation-delay:-1s}
-@keyframes vtwDocFloat{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(-14px) rotate(calc(var(--r) * -.4))}}
-.vtw .df2-card{position:relative;z-index:2;max-width:880px;margin:calc(-1 * clamp(130px,12vw,160px)) auto 0;padding:clamp(18px,2.4vw,28px);border-radius:24px;background:var(--white);box-shadow:0 0 0 1px rgba(11,26,63,.06),0 40px 80px -40px rgba(11,26,63,.55)}
-.vtw .df2-search{position:relative;display:block}
-.vtw .df2-search .i{position:absolute;left:20px;top:50%;transform:translateY(-50%);color:var(--cobalt);pointer-events:none}
-.vtw .df2-search input{width:100%;height:58px;padding:0 20px 0 52px;border:0;border-radius:14px;background:#F3F6FC;color:var(--night);font:inherit;font-size:16px;box-shadow:inset 0 0 0 1.5px #D5DFF2;outline:none;transition:box-shadow .2s,background .2s}
-.vtw .df2-search input::placeholder{color:#8A94AD}
-.vtw .df2-search input:focus{background:var(--white);box-shadow:inset 0 0 0 2px var(--cobalt),0 0 0 5px rgba(31,79,224,.12)}
-.vtw .df2-label{margin:22px 0 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.vtw .df2-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.vtw .df2-cat{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border:0;border-radius:16px;background:var(--white);color:var(--night);font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s var(--ease),box-shadow .25s}
-.vtw .df2-cat:hover,.vtw .df2-cat:focus-visible{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--cc),0 18px 30px -20px rgba(11,26,63,.45);outline:none}
-.vtw .df2-ci{display:grid;place-items:center;width:40px;height:40px;margin-bottom:8px;border-radius:12px;background:var(--cb);color:var(--cc);transition:transform .3s var(--ease)}
-.vtw .df2-cat:hover .df2-ci{transform:rotate(-6deg) scale(1.08)}
-.vtw .df2-cat b{font-size:16px;font-weight:800}
-.vtw .df2-cat small{font-size:13px;color:var(--muted)}
-.vtw [data-cat="personal"]{--cc:var(--cobalt);--cb:#E2EAFC}
-.vtw [data-cat="academic"]{--cc:#B57A00;--cb:#FEF1CF}
-.vtw [data-cat="legal"]{--cc:#6D4BD8;--cb:#ECE6FD}
-.vtw [data-cat="financial"]{--cc:#0F8A5F;--cb:#DDF5EA}
-.vtw [data-cat="business"]{--cc:var(--night);--cb:#E3E8F2}
-.vtw [data-cat="medical"]{--cc:var(--red);--cb:#FDE6E6}
-.vtw .df2-res[hidden],.vtw .df2-pick[hidden],.vtw .df2-list li[hidden],.vtw .df2-empty[hidden],.vtw .df2-az[hidden]{display:none}
-.vtw .df2-res-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 14px}
-.vtw .df2-back{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border:0;border-radius:999px;background:var(--ice);color:var(--night);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}
-.vtw .df2-back:hover{background:#DFE7F7}
-.vtw .df2-back .i{transform:rotate(180deg)}
-.vtw .df2-res-title{margin:0;display:flex;align-items:baseline;gap:10px;color:var(--night)}
-.vtw .df2-res-title b{font-size:17px}
-.vtw .df2-res-title span{font-size:13px;color:var(--muted)}
-.vtw .df2-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
-.vtw .df2-list li.in{animation:vtwDfIn .4s var(--ease) both;animation-delay:var(--i,0ms)}
-@keyframes vtwDfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.vtw .df2-it{display:flex;align-items:center;gap:10px;height:100%;padding:11px 12px;border-radius:12px;background:#F6F8FD;color:var(--night);font-size:15px;font-weight:700;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}
-.vtw .df2-ii{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--cb);color:var(--cc)}
-.vtw .df2-link{box-shadow:inset 0 0 0 1.5px var(--cobalt);background:var(--white)}
-.vtw .df2-link>.i:last-child{margin-left:auto;color:var(--cobalt);transition:transform .25s var(--ease)}
-.vtw .df2-link:hover>.i:last-child{transform:translateX(3px)}
-.vtw .df2-empty{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:14px;background:var(--ice)}
-.vtw .df2-empty p{margin:0;color:var(--muted)}.vtw .df2-empty b{color:var(--night)}
-.vtw .df2-azwrap{margin-top:28px;text-align:center}
-.vtw .df2-azbtn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:0;border-radius:999px;background:var(--white);color:var(--cobalt);font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 0 0 1px var(--line),0 12px 24px -16px rgba(11,26,63,.4);transition:transform .2s var(--ease),box-shadow .2s}
-.vtw .df2-azbtn:hover{transform:translateY(-2px)}
-.vtw .df2-azbtn .i{transition:transform .3s var(--ease)}
-.vtw .df2-azbtn.on .i{transform:rotate(180deg)}
-.vtw .df2-az{margin:24px auto 0;text-align:left;animation:vtwDfIn .4s var(--ease)}
-.vtw .df2-az .dir-item.hit{background:#FEF3D6;box-shadow:inset 3px 0 0 var(--sun)}
-@media (max-width:1100px){.vtw .df2-doc{width:130px;height:84px}.vtw .df2-doc1,.vtw .df2-doc2{left:2%}.vtw .df2-doc3,.vtw .df2-doc4{right:2%}}
-@media (max-width:900px){.vtw .df2-doc{display:none}.vtw .df2-cats,.vtw .df2-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.vtw .df2-cat{padding:13px}.vtw .df2-cat small{display:none}.vtw .df2-list{grid-template-columns:1fr}.vtw .df2-ci{width:34px;height:34px}}
-@media (prefers-reduced-motion:reduce){.vtw .df2-doc,.vtw .df2-list li.in,.vtw .df2-az{animation:none}}
-/* world map: Spanish-speaking countries */
-.vtw .wmap{position:relative;margin:clamp(28px,4vw,52px) auto clamp(28px,3.5vw,44px);max-width:1080px}
-.vtw .wmap svg{display:block;width:100%;height:auto;overflow:visible}
-.vtw .wm-base,.vtw .wm-hi{fill:none;stroke-linecap:round;stroke-width:3}
-.vtw .wm-base{stroke:rgba(255,255,255,.2)}
-.vtw .wm-hi{stroke:var(--sun);filter:drop-shadow(0 0 4px rgba(246,185,28,.45))}
-.vtw .wm-pin{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px var(--night),0 0 18px rgba(246,185,28,.6);cursor:pointer;outline:none;transition:background .25s,transform .25s var(--ease);z-index:1}
-.vtw .wm-pin::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--sun);opacity:0;animation:vtwWmPing 2.6s var(--d,0s) infinite}
-.vtw .wm-pin::after{content:"";position:absolute;inset:-10px;border-radius:50%}
-@keyframes vtwWmPing{0%{transform:scale(.4);opacity:.85}80%,100%{transform:scale(2);opacity:0}}
-.vtw .wm-pin.on,.vtw .wm-pin:hover,.vtw .wm-pin:focus-visible{background:var(--white);transform:scale(1.25);z-index:3}
-.vtw .wm-tag{position:absolute;bottom:calc(100% + 12px);left:50%;width:max-content;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;background:var(--white);color:var(--night);font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);opacity:0;transform:translate(-50%,6px) scale(.8);transform-origin:50% 100%;pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
-.vtw .wm-tag img{border-radius:3px;display:block}
-.vtw .wm-tag::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--white)}
-.vtw .wm-pin.on .wm-tag,.vtw .wm-pin:hover .wm-tag,.vtw .wm-pin:focus-visible .wm-tag{opacity:1;transform:translate(-50%,0) scale(.8)}
-.vtw .wm-list .country{transition:background .25s,box-shadow .25s,transform .25s var(--ease)}
-.vtw .wm-list li.country.on{background:rgba(246,185,28,.16);box-shadow:inset 0 0 0 1px var(--sun);transform:translateY(-2px)}
-.vtw .wm-list li.on a.country{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(246,185,28,.7)}
-@media (min-width:700px){.vtw .wm-pin.on .wm-tag,.vtw .wm-pin:hover .wm-tag,.vtw .wm-pin:focus-visible .wm-tag{transform:translate(-50%,0) scale(1)}}
-@media (max-width:699px){.vtw .wm-pin{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;box-shadow:0 0 0 2px var(--night)}.vtw .wm-pin::before{inset:-5px}.vtw .wm-base,.vtw .wm-hi{stroke-width:3.4}}
-.vtw a.country{height:100%;background:var(--sun);color:var(--night);box-shadow:none;font-weight:800;transition:transform .2s var(--ease)}
-.vtw a.country:hover{transform:translateY(-2px)}
-.vtw a.country svg{margin-left:auto;flex:0 0 14px}
-.vtw .dir-link a{display:flex;align-items:center;gap:8px;color:var(--cobalt);font-weight:800}
-.vtw .dir-link a svg{flex:0 0 16px}
-.vtw .dir-flat .dir-link a{width:100%}
-.vtw .dir-flat .dir-link{box-shadow:0 0 0 1.5px var(--cobalt)}
-
-/* --- partner band (apostille) --- */
-.vtw .biz{
-  display:grid;grid-template-columns:minmax(0,1.4fr) auto;align-items:center;gap:28px 56px;
-  padding:clamp(32px,4.5vw,60px);border-radius:var(--r-lg);background:var(--sun);color:var(--night);
-}
-/* full-width bands (no rounded card) */
-.vtw .sec-flat-sun{background:var(--sun);color:var(--night)}
-.vtw .sec-flat-sun .biz{padding:0;border-radius:0;background:none}
-.vtw .sec-flat-gray{background:#F5F6F8}  /* same as the pricing table section */
-.vtw .sec-flat-gray .biz .b-sun{background:var(--sun);color:var(--night)!important}
-.vtw .sec-flat-deep{position:relative;overflow:hidden;background:radial-gradient(50% 90% at 100% 0%,rgba(31,79,224,.7),transparent 70%),radial-gradient(40% 70% at 0% 100%,rgba(239,43,45,.2),transparent 70%),var(--deep)}
-.vtw .sec-flat-deep .cta{padding:0;border-radius:0;background:none;overflow:visible}
-.vtw .sec-flat-deep .cta::after{display:none}
-.vtw .biz-tag{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.vtw .biz h2{margin-top:10px}
-.vtw .biz p{margin-top:14px;max-width:620px;font-size:17px}
-.vtw .biz-list{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px;font-weight:800}
-.vtw .biz-list li{display:flex;align-items:center;gap:8px}
-.vtw .biz-btns{display:flex;flex-direction:column;gap:12px}
-.vtw .biz .b-sun{background:var(--deep);color:var(--white)!important}
-.vtw .biz .b-ghost{border-color:rgba(11,26,63,.35);color:var(--night)!important}
-.vtw .biz .b-ghost:hover{border-color:var(--night)}
-
-/* --- video testimonials --- */
-.vtw .vids{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.vtw .vid{margin:0;border-radius:var(--r);overflow:hidden;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.vtw .vid video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#000}
-.vtw .vid figcaption{padding:14px 16px}
-.vtw .vid b{display:block;color:var(--white);font-size:15px}
-.vtw .vid small{display:block;color:var(--mist);font-size:13px}
-.vtw .vids-light{margin-top:clamp(40px,5vw,64px)}
-.vtw .vids-light.vids-top{margin-top:0}
-.vtw .vids-light .vid{background:var(--white);box-shadow:0 0 0 1px var(--line),0 24px 40px -30px rgba(10,20,48,.35)}
-.sec-ice .vids-light .vid{box-shadow:0 24px 40px -30px rgba(10,20,48,.35)}
-.vtw .vids-light .vid b{color:var(--night)}
-.vtw .vids-light .vid small{color:var(--muted)}
-.vtw .legal-note{padding-block:0 40px;color:var(--muted);font-size:13.5px;text-align:center}
-
-/* --- hero photo (general pages) --- */
-.vtw .pphoto{position:relative;justify-self:end;width:100%;max-width:520px;margin:0;aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden;background:var(--night);box-shadow:0 40px 70px -24px rgba(0,0,0,.6);animation:vtwFloatIn .8s .2s var(--ease) both}
-.vtw .pphoto img{width:100%;height:100%;object-fit:cover}
-.vtw .pphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(10,20,48,.5))}
-.vtw .pphoto-tag{position:absolute;left:18px;bottom:18px;z-index:1;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--white);color:var(--night);font-weight:800;font-size:15px}
-.vtw .pphoto-tag img{width:30px;height:20px;border-radius:4px;object-fit:cover}
-.vtw .docs-photo{margin-top:32px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
-.vtw .docs-photo img{width:100%;height:100%;object-fit:cover}
-
-/* --- perks grid (title-only cards) --- */
-.vtw .perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
-.vtw .perk{display:flex;align-items:center;gap:16px;padding:8px 0}
-.vtw .perk .use-ico{flex:0 0 52px;background:var(--ice);color:var(--cobalt)}
-.vtw .perk h3{font-size:17px!important;line-height:1.3!important;color:var(--night)}
-@media(max-width:1024px){.vtw .perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.vtw .perks{grid-template-columns:minmax(0,1fr)}}
-
-/* --- free page mention --- */
-.vtw .free-note{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:10px 18px;border-radius:16px;border:1.5px dashed rgba(246,185,28,.55);color:var(--sun);font-size:14.5px;font-weight:700;line-height:1.4;max-width:420px}
-.vtw .free-note svg{flex:0 0 18px}
-.vtw .biz .free-note{border-color:rgba(11,26,63,.35);color:var(--night);min-height:0}
-
-/* --- apostille businesses --- */
-.vtw .big-stat{display:flex;align-items:baseline;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.vtw .big-stat b{color:var(--cobalt);font-size:clamp(52px,5.5vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.95}
-.vtw .big-stat span{color:var(--muted);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.vtw .cta-btns{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px}
-
-/* --- pricing --- */
-.vtw .scopes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
-.vtw .scope{display:flex;flex-direction:column;gap:18px;padding:26px;border-radius:var(--r);background:var(--white);box-shadow:0 0 0 1px var(--line)}
-.vtw .scope{transition:box-shadow .25s,transform .25s var(--ease)}
-.vtw .scope:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--cobalt),0 30px 50px -32px rgba(31,79,224,.55)}
-.vtw .scope-n{color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.vtw .scope-n b{display:inline-grid;place-items:center;width:30px;height:30px;margin-left:6px;border-radius:9px;background:var(--deep);color:var(--sun);font-size:15px;letter-spacing:0}
-.vtw .scope-prices{display:grid;gap:12px}
-.vtw .scope-prices>div{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
-.vtw .scope-l{display:block;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.4}
-.vtw .scope-p{color:var(--night);font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.vtw .scope-turn{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:600}
-.vtw .scope-turn svg{flex:0 0 18px;color:var(--red)}
-.vtw .scope-turn b{color:var(--night)}
-.vtw .scope-langs{color:var(--ink);font-size:14.5px;line-height:1.6}
-.vtw .scope-langs .scope-l{margin-bottom:4px;font-weight:800;color:var(--night)}
-.vtw .scope-langs em{color:var(--muted)}
-.vtw .fine{display:grid;gap:6px;margin-top:24px;padding-left:18px;list-style:disc;color:var(--muted);font-size:14.5px}
-.vtw .rush{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:20px 32px;padding:clamp(26px,3.5vw,40px);border-radius:var(--r-lg);background:var(--deep);color:var(--pale)}
-.vtw .rush .h2{color:var(--white)}
-.vtw .rush p{font-size:17px}
-.vtw .rush p b{color:var(--white)}
-.vtw .rush-ico{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--red);color:var(--white)}
-.vtw .rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.vtw .rate{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--r-sm);background:var(--white)}
-.vtw .rate-h{display:flex;align-items:center;gap:10px}
-.vtw .rate-h img{flex:0 0 26px;width:26px;height:18px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
-.vtw .rate h3{font-size:16px!important;line-height:1.3!important;color:var(--night)}
-.vtw .rate h3 a{display:inline-flex;align-items:center;gap:6px;color:var(--cobalt)}
-.vtw .rate-p{color:var(--night);font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.vtw .rate-t{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13.5px;font-weight:600}
-.vtw .rate-t svg{flex:0 0 16px;color:var(--red)}
-.vtw .ind-line .ind-card{box-shadow:0 0 0 1px var(--line)}
-
-/* --- contact form --- */
-/* contact / get a quote page: form in the dark top section, contact options below */
-.vtw .ct-quote .form-wrap{padding-block:clamp(40px,4.5vw,64px) clamp(64px,7vw,100px)}
-.vtw .ct-quote .help-card{color:var(--ink)}
-.vtw .ct-quote .help-card h3{color:var(--night)}
-.vtw .ct-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,72px)}
-@media(max-width:900px){.vtw .ct-split{grid-template-columns:minmax(0,1fr)}.vtw .ct-split .pcard{justify-self:start}}
-.vtw .form-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
-.vtw .form-side{position:sticky;top:112px}
-.vtw .help-card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;margin-top:30px;padding:24px;border-radius:var(--r);background:var(--white)}
-.vtw .help-card .use-ico{background:var(--ice);color:var(--cobalt)}
-.vtw .help-card h3{font-size:17px!important;color:var(--night)}
-.vtw .help-card p{margin-top:6px;color:var(--muted);font-size:15px}
-.vtw .form-alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:24px;color:var(--muted);font-weight:600}
-.vtw .form-card{padding:clamp(12px,2vw,24px);border-radius:var(--r-lg);background:var(--white);box-shadow:0 30px 60px -36px rgba(10,20,48,.4)}
-.vtw .form-card iframe{display:block;min-height:640px}
-.vtw .form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 8px 4px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-.vtw .form-foot svg{color:var(--cobalt)}
-.vtw .form-foot a{color:var(--cobalt)!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
-#vtw-form,#vtw-order{scroll-margin-top:110px}
-
-/* ================= RED ACCENT =================
-   Red from the logo, used as the "speed and urgency" color (rush, 3 hours, deadlines)
-   plus a few small details. To remove it, delete this whole block. */
-.vtw .hero{background:
-    radial-gradient(42% 65% at 92% 20%,rgba(31,79,224,.55),transparent 70%),
-    radial-gradient(30% 40% at 70% 105%,rgba(246,185,28,.14),transparent 70%),
-    radial-gradient(26% 38% at 2% 0%,rgba(239,43,45,.16),transparent 70%),
-    var(--deep)}
-/* speed & urgency */
-.vtw .ic-bolt,.vtw .ic-clock,.vtw .trust .ti-bolt,.vtw .trust .ti-clock{background:#FDE9E9!important;color:var(--red)!important}
-.vtw .sec-deep .ic-bolt,.vtw .sec-deep .ic-clock{background:rgba(239,43,45,.16)!important;color:#FF7072!important}
-.vtw .float-ico.ic-bolt{background:#FDE9E9;color:var(--red)}
-.vtw .turn-bar::before{background:linear-gradient(90deg,var(--red),var(--sun) 50%,var(--cobalt))}
-/* small details */
-.vtw .step:nth-child(3) .step-n{background:var(--red)}
-.vtw .faq-list details[open]{box-shadow:0 0 0 1.5px #8DB2F5;background:#F3F7FE}
-.vtw .faq-list details[open] summary::after{background:#6E9CF2}
-.vtw .case-pair{background:var(--red);color:var(--white)}
-.vtw .cta{background:radial-gradient(50% 90% at 100% 0%,rgba(31,79,224,.7),transparent 70%),radial-gradient(40% 70% at 0% 100%,rgba(239,43,45,.2),transparent 70%),var(--deep)}
-/* ================= END RED ACCENT ================= */
-
-/* reveal (only when JS runs) */
-.vtw.js [data-r]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.vtw.js [data-r].in{opacity:1;transform:none}
-
-/* --- RESPONSIVE --- */
-@media(max-width:1024px){
-  .vtw .hero-grid{grid-template-columns:minmax(0,1fr);padding-bottom:110px}
-  .vtw .hero-media{height:clamp(280px,55vw,400px)}
-  .vtw .hero-photo{left:8%}
-  .vtw .docs,.vtw .use,.vtw .faq,.vtw .split,.vtw .lang{grid-template-columns:minmax(0,1fr)}
-  .vtw .docs-head,.vtw .faq-head{position:static}
-  .vtw .use-photo{aspect-ratio:16/10}
-  .vtw .ind{grid-template-columns:minmax(0,1fr)}
-  .vtw .svc{grid-template-columns:minmax(0,1fr)}
-  .vtw .countries{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .vtw .pcard,.vtw .pphoto{justify-self:start}
-  .vtw .docs-photo{display:none}
-  .vtw .scopes{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .vtw .rates{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .vtw .rush{grid-template-columns:auto minmax(0,1fr)}
-  .vtw .rush p{grid-column:1 / -1}
-  .vtw .vids{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .vtw .countries-5{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .vtw .biz,.vtw .form-wrap{grid-template-columns:minmax(0,1fr)}
-  .vtw .biz-btns{flex-direction:row;flex-wrap:wrap}
-  .vtw .form-side{position:static}
-  .vtw .dir-flat{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .vtw .quad-3{grid-template-columns:minmax(0,1fr)}
-  .vtw .cta{grid-template-columns:minmax(0,1fr)}
-  .vtw .cta .b{justify-self:start}
-}
-@media(max-width:1100px) and (min-width:761px){
-  .vtw .trust-4{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .vtw .trust-4>*{grid-column:span 2}
-  .vtw .trust-4>:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}
-  .vtw .trust-4>:nth-child(4){border-left:0}
-}
-@media(max-width:760px){
-  .vtw .trust{grid-template-columns:minmax(0,1fr)}
-  .vtw .trust>*{justify-content:flex-start;min-height:72px}
-  .vtw .trust>*+*{border-left:0;border-top:1px solid var(--line)}
-  .vtw .svc{grid-template-columns:minmax(0,1fr)}
-  .vtw .docs-grid,.vtw .quad,.vtw .steps{grid-template-columns:minmax(0,1fr)}
-  .vtw .step:not(:last-child)::after{display:none}
-  .vtw .countries{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .vtw .dir-flat{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .vtw .dir-flat .dir-item{padding:14px}
-  .vtw .vids{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .vtw .scopes{grid-template-columns:minmax(0,1fr)}
-  .vtw .rates{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .vtw .countries-5{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .vtw .help-card{grid-template-columns:minmax(0,1fr)}
-  .vtw .quad-item{grid-template-columns:minmax(0,1fr);gap:14px}
-}
-@media(max-width:480px){
-  .vtw .hero .b,.vtw .cta .b{width:100%}
-  .vtw .float{width:86%}
-  .vtw .doc,.vtw .step,.vtw .quad-item{padding:24px}
-}
-@media(prefers-reduced-motion:reduce){
-  .vtw *,.vtw *::before,.vtw *::after{animation:none!important;transition:none!important}
-  .vtw .sign svg.sig{stroke-dashoffset:0}
+@media(max-width:640px){
+  .cx .bento{grid-template-columns:minmax(0,1fr)}.cx .pc:last-child{grid-column:span 1}
+  .cx .tiles{grid-template-columns:minmax(0,1fr)}.cx .tile.span2{grid-column:span 1}
+  .cx .flow{grid-template-columns:minmax(0,1fr);justify-items:start}.cx .flow-in{justify-content:flex-start}
+  .cx .collage .tag{left:12px}
 }
 
 </style>
 
-<main class="vtw">
+<div class="cx">
 
-  <!-- HERO -->
-  <section class="hero hero-solo" aria-labelledby="vtw-h1">
-    <div class="w hero-grid">
-      <div>
-        <h1 id="vtw-h1">Official and Sworn Translation for Colombia</h1>
-        <p class="hero-lead">Get official Spanish translations for visas, civil registration, academic recognition, legal proceedings, and business matters in Colombia. Visa Translators works with Colombian official translators and guides you through the translation and certification requirements. Send your documents for a quote with clear pricing, turnaround, and delivery options.</p>
-        <div class="hero-btns"><a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <ul class="hero-pts"><li><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Official Colombian translators</li><li><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Guidance on submission requirements</li><li><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Digital and printed copies</li></ul>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1568632234157-ce7aecd03d0d?auto=format&fit=crop&w=2000&q=75" alt="Bogotá skyline with the Andes mountains"></div>
+  <div class="w hero-grid">
+    <div>
+      <span class="pill rv"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>Traducción oficial · Colombia</span>
+      <h1 class="rv d1">Official and Sworn Translation for <span class="grad">Colombia</span></h1>
+      <p class="hero-lead rv d2">Get official Spanish translations for visas, civil registration, academic recognition, legal proceedings, and business matters in Colombia. Visa Translators works with Colombian official translators and guides you through the translation and certification requirements. Send your documents for a quote with clear pricing, turnaround, and delivery options.</p>
+      <div class="hero-btns rv d3">
+        <a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="b b-glass" href="#req">See the Requirements</a>
       </div>
-      <figure class="pphoto">
-        <!-- PHOTO: replace src with your own image when ready -->
-        <img src="https://images.unsplash.com/photo-1583531352515-8884af319dc1?auto=format&fit=crop&w=1100&q=75" alt="Colorful colonial street in Cartagena, Colombia" width="1100" height="820" fetchpriority="high">
-        <figcaption class="pphoto-tag"><img src="https://flagcdn.com/w40/co.png" alt="" width="30" height="20" loading="lazy">Colombia</figcaption>
-      </figure>
     </div>
-  </section>
-  <section class="sec " aria-labelledby="vtw-what">
-    <div class="w split">
-      <div class="prose" data-r>
-        <h2 class="h2" id="vtw-what">Official Translation Requirements in Colombia</h2>
-        <p>An official translation, known in Colombia as a <i>traducción oficial</i>, is prepared by a qualified <i>traductor oficial</i>. For procedures that require this service, the translation must meet the <a href='https://www.cancilleria.gov.co/normograma/compilacion/docs/circular_minrelaciones_0112_2021.htm' target='_blank' rel='noopener'>applicable Colombian requirements</a> and identify the translator’s credentials.</p><p>Foreign documents may also require an apostille or legalization from their country of origin. This is separate from the translation. Tell us where you’ll submit your documents, and we’ll guide you through the appropriate steps.</p>
+    <div class="float rv d4">
+      <div class="fcard"><span><svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/></svg></span>Official Colombian translators</div>
+      <div class="fcard"><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>Guidance on submission requirements</div>
+      <div class="fcard"><span><svg class="i" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></svg></span>Digital and printed copies</div>
+    </div>
+  </div>
+  <span class="scroll" aria-hidden="true"></span>
+  <span class="hero-fade" aria-hidden="true"></span>
+</section>
+
+<!-- REQUIREMENTS -->
+<section class="sec" id="req" style="padding-top:clamp(56px,6vw,90px)">
+  <div class="w req">
+    <div class="collage rv">
+      <div class="c1"><img src="https://images.unsplash.com/photo-1583531352515-8884af319dc1?auto=format&fit=crop&w=1000&q=75" alt="Colorful colonial street in Cartagena, Colombia" loading="lazy"></div>
+      <div class="c2"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=700&q=75" alt="Professional signing a document at a desk" loading="lazy"></div>
+      <div class="tag"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span><em>traducción oficial</em></div>
+    </div>
+    <div class="rv d1">
+      <h2 class="h2">Official Translation Requirements in Colombia</h2>
+      <div class="prose">
+        <p>An official translation, known in Colombia as a <i>traducción oficial</i>, is prepared by a qualified <i>traductor oficial</i>. For procedures that require this service, the translation must meet the <a href="https://www.cancilleria.gov.co/normograma/compilacion/docs/circular_minrelaciones_0112_2021.htm" target="_blank" rel="noopener">applicable Colombian requirements</a> and identify the translator’s credentials.</p>
+        <p>Foreign documents may also require an apostille or legalization from their country of origin. This is separate from the translation. Tell us where you’ll submit your documents, and we’ll guide you through the appropriate steps.</p>
       </div>
-      <div class="note-card" data-r>
+      <div class="incl">
         <h3>What Your Translation Includes</h3>
-        <ul><li><span><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/></svg></span>Official Spanish translation</li><li><span><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h9l4 4v8"/><path d="M6 3v18h7"/><circle cx="17" cy="18" r="3"/><path d="m15.5 20.5-.8 2.5 2.3-1 2.3 1-.8-2.5"/></svg></span>Translator’s signature and credentials</li><li><span><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg></span>Digital files and paper originals when needed</li></ul>
+        <ul>
+          <li><span><svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/></svg></span>Official Spanish translation</li>
+          <li><span><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v8"/><path d="M6 3v18h7"/><circle cx="17" cy="18" r="3"/></svg></span>Translator’s signature and credentials</li>
+          <li><span><svg class="i" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></svg></span>Digital files and paper originals when needed</li>
+        </ul>
       </div>
     </div>
-  </section>
-  <section class="sec sec-ice" aria-labelledby="vtw-langs">
-    <div class="w cf-head">
-      <h2 class="h2" id="vtw-langs" data-r>Official Spanish Translations for Colombia</h2>
-      <div data-r><p class="lead">We handle documents in all languages and coordinate their official translation into Spanish for use in Colombia. From a single certificate to a complete application or business document set, we guide you through the requirements and manage the translation process.</p><div class="hero-btns hs-btns"><a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
-    </div>
-  </section>
-  <section class="sec " aria-labelledby="vtw-price">
-    <div class="w pt">
-      <!-- PHOTO: replace src with your own image when ready -->
-      <div class="pt-photo" data-r><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=75" alt="Person reviewing documents at a desk" width="1000" height="1250" loading="lazy"></div>
-      <div data-r>
-        <h2 class="h2" id="vtw-price">Colombia Translation Pricing and Turnaround</h2>
-        <p class="lead">The cost of your translation depends on the language pair, document length, and any additional certification or delivery services. Send your documents for a quote showing the total price and estimated completion time.</p>
-        <ul class="pt-list"><li><span><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Language pair</li><li><span><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Document length</li><li><span><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Certification and delivery</li></ul>
-        <div class="pt-dead">
-          <span class="pt-dead-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path class="pt-h" d="M12 12V8"/><path class="pt-m" d="M12 12h4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
-          <div><p class="pt-dead-t">Working toward a deadline?</p><p>Tell us when you need your documents so we can coordinate the translation and delivery.</p></div>
-        </div>
-        <div class="hero-btns pt-btns"><a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      </div>
-    </div>
-  </section>
-  <section class="sec sec-ice" aria-labelledby="vtw-when">
-    <div class="w">
-      <div class="head head-c q-head" data-r>
-        <div><h2 class="h2" id="vtw-when">When You May Need an Official Translation for Colombia</h2><p class="lead">We help individuals and businesses arrange translations for Colombian applications, registrations, and legal procedures. Common situations include:</p></div>
-        
-      </div>
-      <div class="quad">
-        <article class="quad-item" data-r><span class="use-ico ic-passport"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><div><h3>Visas and Residency</h3><p>We translate civil records, background checks, and supporting documents for <a href='https://www.cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5477_2022.htm' target='_blank' rel='noopener'>Colombian visa and residency applications</a>.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-heart"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><h3>Marriage and Civil Registration</h3><p>We arrange translations for registering births, marriages, divorces, and other civil events involving documents issued abroad.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-cap"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Studies and Qualification Recognition</h3><p>We translate diplomas, academic transcripts, and supporting records for university applications and recognition of foreign qualifications in Colombia.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-court"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 10h18L12 4zM5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></span><div><h3>Legal Proceedings and Inheritance</h3><p>We translate powers of attorney, wills, death certificates, court records, and supporting documents for courts, notaries, and inheritance matters.</p></div></article>
-        <article class="quad-item" data-r><span class="use-ico ic-brief"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><div><h3>Business and Company Procedures</h3><p>We translate company certificates, contracts, corporate records, and other documents for business transactions, registrations, and legal procedures in Colombia.</p></div></article>
-      </div>
-    </div>
-  </section>
-  <!-- DOCUMENTS -->
-  <section class="sec " aria-labelledby="vtw-docs">
-    <div class="w docs">
-      <div class="docs-head" data-r>
-        <h2 class="h2" id="vtw-docs">Documents We Translate</h2>
-        <p class="lead">We translate all types of documents, including those listed below. Whatever you need translated, we’ll help arrange the appropriate translation and certification for use in Colombia.</p>
-        <a class="b b-cobalt" href="documents.html">View Document Examples<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        
-      </div>
-      <div class="docs-grid">
-          <article class="doc" id="doc-civil-records-and-identification" data-r>
-            <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><span class="doc-n">01</span></div>
-            <h3>Civil Records and Identification</h3><p>Birth, marriage, and death certificates; divorce decrees; adoption records; name change documents; and passports.</p>
-          </article>
-          <article class="doc" id="doc-legal-and-inheritance-documents" data-r>
-            <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="doc-n">02</span></div>
-            <h3>Legal and Inheritance Documents</h3><p>Wills, powers of attorney, affidavits, court orders, probate records, and certificates of inheritance.</p>
-          </article>
-          <article class="doc" id="doc-background-checks-and-apostilles" data-r>
-            <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4h7l5 5v11H7z"/><path d="M14 4v5h5"/><path d="m10 14 2 2 4-4"/></svg></span><span class="doc-n">03</span></div>
-            <h3>Background Checks and Apostilles</h3><p>FBI background checks, apostilles, police clearance certificates, and other supporting government documents.</p>
-          </article>
-          <article class="doc" id="doc-academic-and-professional-records" data-r>
-            <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="doc-n">04</span></div>
-            <h3>Academic and Professional Records</h3><p>Diplomas, degree certificates, academic transcripts, professional licenses, and qualification certificates for recognition in Colombia.</p>
-          </article>
-          <article class="doc" id="doc-business-and-financial-documents" data-r>
-            <div class="doc-top"><span class="doc-ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="doc-n">05</span></div>
-            <h3>Business and Financial Documents</h3><p>Company registration documents, articles of incorporation, contracts, financial statements, bank statements, and commercial records.</p>
-          </article>
-      </div>
-    </div>
-  </section>
-  <!-- HOW IT WORKS -->
-  <section class="sec sec-ice" aria-labelledby="vtw-how">
-    <div class="w">
-      <div class="head head-c" data-r><h2 class="h2" id="vtw-how">How It Works</h2></div>
-      <ol class="fh-tl fh-tl-3">
-        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div><span class="fh-tl-num">STEP 01</span><h3>Send Us Your Documents</h3><p>Upload clear scans or photos of every page, including any apostilles. Tell us the original language, your deadline, and the Colombian authority or institution receiving your documents. Include any instructions you already have—we’ll guide you through the requirements.</p></li>
-        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4h7l5 5v11H7z"/><path d="M14 4v5h5"/><path d="m10 14 2 2 4-4"/></svg></div><span class="fh-tl-num">STEP 02</span><h3>Review Your Quote</h3><p>Receive clear pricing, estimated turnaround, and delivery options for your official translation.</p></li>
-        <li class="fh-tl-step" data-r><div class="fh-tl-node"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg></div><span class="fh-tl-num">STEP 03</span><h3>Receive Your Translation</h3><p>We deliver your translation in the required format, including digital copy or in print and shipping where needed.</p></li>
-      </ol>
-    </div>
-  </section>
-  <!-- FAQ -->
-  <section class="sec " aria-labelledby="vtw-faq">
-    <div class="w faq">
-      <div class="faq-head" data-r>
-        <h2 class="h2" id="vtw-faq">Frequently Asked Questions</h2>
-        
-      </div>
-      <div class="faq-list" data-r>
-        <details><summary>Do I need an official translation for Colombia?</summary><div class="ans">Many Colombian procedures require an official Spanish translation of documents issued in another language. Tell us the document type and receiving authority, and we’ll help identify the requirements for your submission.</div></details>
-        <details><summary>What is the difference between an official and a certified translation?</summary><div class="ans">Terminology varies by country. In Colombia, an official translation is prepared by a qualified <i>traductor oficial</i>. A signed certificate of accuracy alone does not establish that the translator holds the <a href='https://www.cancilleria.gov.co/normograma/compilacion/docs/circular_minrelaciones_0112_2021.htm' target='_blank' rel='noopener'>credentials required for Colombian official translations</a>. We’ll help arrange the appropriate service.</div></details>
-        <details><summary>Do my documents or translations need an apostille?</summary><div class="ans"><p>The original document and its translation have separate requirements. When authentication is required, the foreign original must be apostilled or legalized in its country of origin. Official translations prepared in Colombia by authorized official translators for use in Colombia <a href='https://www.cancilleria.gov.co/normograma/compilacion/docs/circular_minrelaciones_0112_2021.htm' target='_blank' rel='noopener'>do not themselves require apostille or legalization</a>.</p><p>Translations prepared abroad follow different authentication requirements. We’ll guide you through the applicable process.</p></div></details>
-        <details><summary>Can you translate the apostille along with my document?</summary><div class="ans">Yes. We translate apostilles along with the documents they accompany. Upload all pages together, including the apostille.</div></details>
-        <details><summary>How much does an official translation for Colombia cost?</summary><div class="ans">Pricing depends on the language pair, document length, and required services. See our <a href='#vtw-price'>pricing information</a> above or send your documents for a personalized quote.</div></details>
-        <details><summary>How long does an official translation for Colombia take?</summary><div class="ans">See our <a href='#vtw-price'>standard turnaround</a> above. Your quote will confirm the estimated completion time for your documents. If you have a deadline, include it with your request.</div></details>
-        <details><summary>Will I receive a digital or printed copy?</summary><div class="ans">We deliver your translation according to your submission requirements, with digital files and printed originals when needed. Your quote will include the delivery details.</div></details>
-      </div>
-    </div>
-  </section>
-  <!-- CLOSING CTA -->
-  <section class="sec sec-ice" aria-labelledby="vtw-cta">
-    <div class="w">
-      <div class="cta" data-r>
-        <div><h2 class="h2" id="vtw-cta">Get Your Official Translation for Colombia</h2><p>Send your documents, receiving authority, and deadline. We’ll provide a quote with pricing, turnaround, and delivery options tailored to your requirements.</p></div>
-        <a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </section>
-</main>
+  </div>
+</section>
 
+<!-- LANGUAGES -->
+<section class="sec langs" style="padding-block:clamp(56px,6.5vw,92px)">
+  <div class="langs-bg"><img src="https://images.unsplash.com/photo-1589262804704-c5aa9e6def89?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy"></div>
+  <div class="w langs-grid">
+    <div class="rv">
+      <h2 class="h2">Official Spanish Translations for Colombia</h2>
+      <p class="lead">We handle documents in all languages and coordinate their official translation into Spanish for use in Colombia. From a single certificate to a complete application or business document set, we guide you through the requirements and manage the translation process.</p>
+    </div>
+    <div class="flow rv d2" aria-hidden="true">
+      <div class="flow-in"><span>English</span><span>Arabic</span><span>Portuguese</span><span>Croatian</span><span>German</span><span>Greek</span><span>Italian</span><span>Turkish</span><span>+ all languages</span></div>
+      <div class="flow-arrow"><svg class="i" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="flow-out"><small>Into</small><strong><span class="flag"><i></i><i></i><i></i></span>Spanish</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING & TURNAROUND -->
+<section class="sec" id="pricing">
+  <div class="w pt">
+    <div class="pt-photo rv">
+      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=75" alt="Person reviewing documents at a desk" loading="lazy">
+      <div class="pt-clock">
+        <span class="clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path class="h" d="M12 12V8"/><path class="m" d="M12 12h4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
+        <p><b>Working toward a deadline?</b>Tell us when you need your documents so we can coordinate the translation and delivery.</p>
+      </div>
+    </div>
+    <div class="rv d1">
+      <h2 class="h2">Colombia Translation Pricing and Turnaround</h2>
+      <p class="lead">The cost of your translation depends on the language pair, document length, and any additional certification or delivery services. Send your documents for a quote showing the total price and estimated completion time.</p>
+      <ul class="factors">
+        <li><em>01</em>Language pair</li>
+        <li><em>02</em>Document length</li>
+        <li><em>03</em>Certification and delivery</li>
+      </ul>
+      <a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- WHEN -->
+<section class="sec when">
+  <div class="w">
+    <div class="head-c rv">
+      <h2 class="h2">When You May Need an Official Translation for Colombia</h2>
+      <p class="lead">We help individuals and businesses arrange translations for Colombian applications, registrations, and legal procedures. Common situations include:</p>
+    </div>
+    <div class="bento">
+      <article class="pc big rv" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy">
+        <span class="n"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span>
+        <span class="bar"></span><h3>Visas and Residency</h3>
+        <p>We translate civil records, background checks, and supporting documents for <a href="https://www.cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5477_2022.htm" target="_blank" rel="noopener">Colombian visa and residency applications</a>.</p>
+      </article>
+      <article class="pc big rv d1" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy">
+        <span class="n"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>
+        <span class="bar"></span><h3>Marriage and Civil Registration</h3>
+        <p>We arrange translations for registering births, marriages, divorces, and other civil events involving documents issued abroad.</p>
+      </article>
+      <article class="pc rv" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy">
+        <span class="n"><svg class="i" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>
+        <span class="bar"></span><h3>Studies and Qualification Recognition</h3>
+        <p>We translate diplomas, academic transcripts, and supporting records for university applications and recognition of foreign qualifications in Colombia.</p>
+      </article>
+      <article class="pc rv d1" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy">
+        <span class="n"><svg class="i" viewBox="0 0 24 24"><path d="M3 10h18L12 4zM5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></span>
+        <span class="bar"></span><h3>Legal Proceedings and Inheritance</h3>
+        <p>We translate powers of attorney, wills, death certificates, court records, and supporting documents for courts, notaries, and inheritance matters.</p>
+      </article>
+      <article class="pc rv d2" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy">
+        <span class="n"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+        <span class="bar"></span><h3>Business and Company Procedures</h3>
+        <p>We translate company certificates, contracts, corporate records, and other documents for business transactions, registrations, and legal procedures in Colombia.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DOCUMENTS -->
+<section class="sec">
+  <div class="w">
+    <div class="docs-top rv">
+      <div><h2 class="h2" style="margin-top:0">Documents We Translate</h2></div>
+      <div>
+        <p class="lead">We translate all types of documents, including those listed below. Whatever you need translated, we’ll help arrange the appropriate translation and certification for use in Colombia.</p>
+        <div class="hero-btns" style="margin-top:22px"><a class="b b-cobalt" href="documents.html">View Document Examples<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+    <div class="tiles">
+      <article class="tile t1 span2 rv"><span class="num">01</span><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><h3>Civil Records and Identification</h3><p>Birth, marriage, and death certificates; divorce decrees; adoption records; name change documents; and passports.</p></article>
+      <article class="tile t2 dark rv d1"><span class="num">02</span><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><h3>Legal and Inheritance Documents</h3><p>Wills, powers of attorney, affidavits, court orders, probate records, and certificates of inheritance.</p></article>
+      <article class="tile t3 rv"><span class="num">03</span><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M7 4h7l5 5v11H7z"/><path d="M14 4v5h5"/><path d="m10 14 2 2 4-4"/></svg></span><h3>Background Checks and Apostilles</h3><p>FBI background checks, apostilles, police clearance certificates, and other supporting government documents.</p></article>
+      <article class="tile t4 rv d1"><span class="num">04</span><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Academic and Professional Records</h3><p>Diplomas, degree certificates, academic transcripts, professional licenses, and qualification certificates for recognition in Colombia.</p></article>
+      <article class="tile t5 rv d2"><span class="num">05</span><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Business and Financial Documents</h3><p>Company registration documents, articles of incorporation, contracts, financial statements, bank statements, and commercial records.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec how">
+  <div class="w">
+    <div class="head-c rv"><h2 class="h2">How It Works</h2></div>
+    <div class="steps rv">
+      <span class="line"><i></i></span>
+      <div class="step"><span class="dot">01</span><h3>Send Us Your Documents</h3><p>Upload clear scans or photos of every page, including any apostilles. Tell us the original language, your deadline, and the Colombian authority or institution receiving your documents. Include any instructions you already have—we’ll guide you through the requirements.</p></div>
+      <div class="step"><span class="dot">02</span><h3>Review Your Quote</h3><p>Receive clear pricing, estimated turnaround, and delivery options for your official translation.</p></div>
+      <div class="step"><span class="dot">03</span><h3>Receive Your Translation</h3><p>We deliver your translation in the required format, including digital copy or in print and shipping where needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec">
+  <div class="w">
+    <div class="head-c rv"><h2 class="h2">Frequently Asked Questions</h2></div>
+    <div class="faq rv">
+      <details><summary>Do I need an official translation for Colombia?</summary><div class="ans">Many Colombian procedures require an official Spanish translation of documents issued in another language. Tell us the document type and receiving authority, and we’ll help identify the requirements for your submission.</div></details>
+      <details><summary>What is the difference between an official and a certified translation?</summary><div class="ans">Terminology varies by country. In Colombia, an official translation is prepared by a qualified <i>traductor oficial</i>. A signed certificate of accuracy alone does not establish that the translator holds the <a href="https://www.cancilleria.gov.co/normograma/compilacion/docs/circular_minrelaciones_0112_2021.htm" target="_blank" rel="noopener">credentials required for Colombian official translations</a>. We’ll help arrange the appropriate service.</div></details>
+      <details><summary>Do my documents or translations need an apostille?</summary><div class="ans"><p>The original document and its translation have separate requirements. When authentication is required, the foreign original must be apostilled or legalized in its country of origin. Official translations prepared in Colombia by authorized official translators for use in Colombia <a href="https://www.cancilleria.gov.co/normograma/compilacion/docs/circular_minrelaciones_0112_2021.htm" target="_blank" rel="noopener">do not themselves require apostille or legalization</a>.</p><p>Translations prepared abroad follow different authentication requirements. We’ll guide you through the applicable process.</p></div></details>
+      <details><summary>Can you translate the apostille along with my document?</summary><div class="ans">Yes. We translate apostilles along with the documents they accompany. Upload all pages together, including the apostille.</div></details>
+      <details><summary>How much does an official translation for Colombia cost?</summary><div class="ans">Pricing depends on the language pair, document length, and required services. See our <a href="#pricing">pricing information</a> above or send your documents for a personalized quote.</div></details>
+      <details><summary>How long does an official translation for Colombia take?</summary><div class="ans">See our <a href="#pricing">standard turnaround</a> above. Your quote will confirm the estimated completion time for your documents. If you have a deadline, include it with your request.</div></details>
+      <details><summary>Will I receive a digital or printed copy?</summary><div class="ans">We deliver your translation according to your submission requirements, with digital files and printed originals when needed. Your quote will include the delivery details.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <img src="https://images.unsplash.com/photo-1583531352515-8884af319dc1?auto=format&fit=crop&w=2000&q=70" alt="" loading="lazy">
+  <div class="w rv">
+    <h2 class="h2">Get Your Official Translation for Colombia</h2>
+    <p>Send your documents, receiving authority, and deadline. We’ll provide a quote with pricing, turnaround, and delivery options tailored to your requirements.</p>
+    <a class="b b-sun" href="contact-us.html">Get a Quote<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+</div>
 <script>
 (function(){
-  function init(){
-    document.querySelectorAll(".vtw").forEach(function(root){
-      if(root.dataset.ready) return; root.dataset.ready="1";
-      if(!("IntersectionObserver" in window)) return;
-      root.classList.add("js");
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
-      root.querySelectorAll("[data-r]").forEach(function(el){io.observe(el)});
-    });
-  }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true}); else init();
-  window.addEventListener("load",init,{once:true});
-  document.addEventListener("hydrationDone",init);
-
-  /* smooth scroll for links to a section of the same page (e.g. "Try One Page Free" -> form) */
-  if(!window.__vtwSmooth){
-    window.__vtwSmooth=true;
-    document.addEventListener("click",function(e){
-      var a=e.target.closest&&e.target.closest('.vtw a[href^="#"]');
-      if(!a) return;
-      var id=a.getAttribute("href").slice(1); if(!id) return;
-      var t=document.getElementById(id); if(!t) return;
-      e.preventDefault();
-      var hd=document.querySelector("header.vtw-hd"), off=(hd&&getComputedStyle(hd).position==="fixed"?hd.offsetHeight:0)+16;
-      var start=window.pageYOffset, end=t.getBoundingClientRect().top+start-off, dist=end-start;
-      if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){window.scrollTo(0,end);return;}
-      var dur=Math.min(1400,Math.max(600,Math.abs(dist)*.35)), t0=null;
-      function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
-      function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);window.scrollTo(0,start+dist*ease(p));if(p<1)requestAnimationFrame(step);}
-      requestAnimationFrame(step);
-      if(history.replaceState) history.replaceState(null,"","#"+id);
-    });
-  }
+  var els=document.querySelectorAll(".cx .rv");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+  els.forEach(function(e){io.observe(e)});
 })();
+/* smooth scroll for links to a section of the same page */
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('.cx a[href^="#"]');
+  if(!a) return;
+  var id=a.getAttribute("href").slice(1); if(!id) return;
+  var t=document.getElementById(id); if(!t) return;
+  e.preventDefault();
+  var start=window.pageYOffset, hd=document.querySelector(".vtw-hd"), end=t.getBoundingClientRect().top+start-(hd?hd.offsetHeight:0)-16, dist=end-start;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){window.scrollTo(0,end);return;}
+  var dur=Math.min(1400,Math.max(600,Math.abs(dist)*.35)), t0=null;
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);window.scrollTo(0,start+dist*ease(p));if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+  if(history.replaceState) history.replaceState(null,"","#"+id);
+});
 </script>
 
 <!-- =========================================================
