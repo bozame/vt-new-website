@@ -186,6 +186,34 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
   .vtw-hd .vtw-hd-cta svg{display:none}
 }
 
+/* ================= NAVBAR: floating island over the hero ================= */
+html body .vtw-hd-space{height:104px}
+@media(max-width:1024px){html body .vtw-hd-space{height:84px}}
+html body .vtw-hd{top:16px!important;left:50%!important;right:auto!important;width:min(1240px,calc(100% - 40px))!important;transform:translateX(-50%);
+  border-radius:22px;background:rgba(10,26,63,.93);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px -24px rgba(0,0,0,.55);transition:box-shadow .3s}
+html body .vtw-hd.is-scrolled{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 26px 56px -22px rgba(0,0,0,.6)}
+html body .vtw-hd .w{padding-inline:18px 14px}
+html body .vtw-hd .vtw-hd-in{min-height:72px}
+html body .vtw-hd .vtw-hd-nav{flex:0 0 auto;margin-inline:auto}
+html body .vtw-hd .vtw-hd-logo{min-width:170px}
+html body .vtw-hd .vtw-hd-logo img{width:118px}
+html body .vtw-hd .vtw-hd-top{position:relative;height:44px;padding:0 14px;color:rgba(255,255,255,.8);background:transparent!important}
+html body .vtw-hd .vtw-hd-top::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,#5B95F5,#F6B91C);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+html body .vtw-hd .vtw-hd-item:hover .vtw-hd-top,html body .vtw-hd .vtw-hd-item:focus-within .vtw-hd-top{color:#fff}
+html body .vtw-hd .vtw-hd-item:hover .vtw-hd-top::after,html body .vtw-hd .vtw-hd-item:focus-within .vtw-hd-top::after{transform:scaleX(1)}
+html body .vtw-hd .vtw-hd-cta{height:46px;padding:0 22px;border-radius:14px;background:#F6B91C;color:#0B1A3F!important;font-weight:800}
+html body .vtw-hd .vtw-hd-cta:hover{background:#FFC93D;box-shadow:0 12px 24px -10px rgba(246,185,28,.6)}
+html body .vtw-hd .vtw-hd-cta svg{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
+@media(max-width:1024px){
+  html body .vtw-hd{top:10px!important;width:calc(100% - 20px)!important;border-radius:18px}
+  html body .vtw-hd .vtw-hd-in{min-height:64px}
+  html body .vtw-hd .vtw-hd-logo{min-width:0}
+  html body .vtw-hd .vtw-hd-cta{height:42px;border-radius:12px}
+  html body .vtw-hd .vtw-hd-drawer{top:calc(100% + 8px);border-radius:18px;border-top:0}
+}
+
 </style>
 
 <div class="vtw-hd-space" aria-hidden="true"></div>

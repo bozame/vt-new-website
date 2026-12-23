@@ -186,6 +186,34 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
   .vtw-hd .vtw-hd-cta svg{display:none}
 }
 
+/* ================= NAVBAR: floating island over the hero ================= */
+html body .vtw-hd-space{height:104px}
+@media(max-width:1024px){html body .vtw-hd-space{height:84px}}
+html body .vtw-hd{top:16px!important;left:50%!important;right:auto!important;width:min(1240px,calc(100% - 40px))!important;transform:translateX(-50%);
+  border-radius:22px;background:rgba(10,26,63,.93);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px -24px rgba(0,0,0,.55);transition:box-shadow .3s}
+html body .vtw-hd.is-scrolled{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 26px 56px -22px rgba(0,0,0,.6)}
+html body .vtw-hd .w{padding-inline:18px 14px}
+html body .vtw-hd .vtw-hd-in{min-height:72px}
+html body .vtw-hd .vtw-hd-nav{flex:0 0 auto;margin-inline:auto}
+html body .vtw-hd .vtw-hd-logo{min-width:170px}
+html body .vtw-hd .vtw-hd-logo img{width:118px}
+html body .vtw-hd .vtw-hd-top{position:relative;height:44px;padding:0 14px;color:rgba(255,255,255,.8);background:transparent!important}
+html body .vtw-hd .vtw-hd-top::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,#5B95F5,#F6B91C);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+html body .vtw-hd .vtw-hd-item:hover .vtw-hd-top,html body .vtw-hd .vtw-hd-item:focus-within .vtw-hd-top{color:#fff}
+html body .vtw-hd .vtw-hd-item:hover .vtw-hd-top::after,html body .vtw-hd .vtw-hd-item:focus-within .vtw-hd-top::after{transform:scaleX(1)}
+html body .vtw-hd .vtw-hd-cta{height:46px;padding:0 22px;border-radius:14px;background:#F6B91C;color:#0B1A3F!important;font-weight:800}
+html body .vtw-hd .vtw-hd-cta:hover{background:#FFC93D;box-shadow:0 12px 24px -10px rgba(246,185,28,.6)}
+html body .vtw-hd .vtw-hd-cta svg{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
+@media(max-width:1024px){
+  html body .vtw-hd{top:10px!important;width:calc(100% - 20px)!important;border-radius:18px}
+  html body .vtw-hd .vtw-hd-in{min-height:64px}
+  html body .vtw-hd .vtw-hd-logo{min-width:0}
+  html body .vtw-hd .vtw-hd-cta{height:42px;border-radius:12px}
+  html body .vtw-hd .vtw-hd-drawer{top:calc(100% + 8px);border-radius:18px;border-top:0}
+}
+
 </style>
 
 <div class="vtw-hd-space" aria-hidden="true"></div>
@@ -299,10 +327,10 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-
 <style>
-
-/* Sworn Colombia page (prefix .cx) */
+/* =========================================================
+   VISA TRANSLATORS - Colombia page, v3 design. Photos: Unsplash.
+   ========================================================= */
 .cx{--deep:#0A1430;--night:#0B1A3F;--cobalt:#1F4FE0;--sun:#F6B91C;--red:#EF2B2D;--ice:#EEF3FB;--ink:#1B2440;--muted:#5A6482;--line:#E3E9F4;--white:#fff;
   --r:22px;--r-lg:32px;--ease:cubic-bezier(.2,.8,.2,1);
   font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -512,16 +540,112 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
   .cx .collage .tag{left:12px}
 }
 
+/* =========== v3 LOOK - layout of the approved Colombia page =========== */
+.cx .hero-grid{padding-block:calc(104px + 70px) 140px}
+@media(max-width:1024px){.cx .hero-grid{padding-top:calc(84px + 50px)}}
+.cx{--deep:#0A1A3F;--night:#0A1A3F;--cobalt:#1F4FE0}
+.cx .b{border-radius:14px;min-height:54px;padding:0 26px}
+.cx .b-glass{border-radius:14px}
+.cx .grad{background:linear-gradient(90deg,#8FB4FF,#5B95F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* hero: navy veil + dotted world map */
+.cx .hero::before{background:linear-gradient(100deg,rgba(10,26,63,.97) 0%,rgba(10,26,63,.86) 45%,rgba(10,26,63,.45) 78%,rgba(10,26,63,.6) 100%)}
+.cx .hero::after{display:none}
+.cx .cmap{position:absolute;z-index:-1;right:max(3%,calc(50% - 640px));top:calc(50% + 30px);height:calc(100% - 120px);opacity:.9;aspect-ratio:0.7269;transform:translateY(-50%);pointer-events:none}
+.cx .cmap img{width:100%;height:100%}
+.cx .cmap i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#F6B91C;box-shadow:0 0 16px 3px rgba(246,185,28,.6)}
+.cx .cmap i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid rgba(246,185,28,.8);animation:cping 2.8s ease-out infinite}
+.cx .cmap em{position:absolute;transform:translate(calc(-100% - 14px),-50%);font-style:normal;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F6B91C;white-space:nowrap}
+@keyframes cping{0%{transform:scale(.4);opacity:1}80%,100%{transform:scale(2.2);opacity:0}}
+@media(max-width:900px){.cx .cmap{opacity:.4;right:-10%}}
+.cx .fcard{background:#fff;border:0;color:#0B1A3F;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.cx .fcard span{background:#EAF1FD;color:#1F4FE0;border-radius:12px}
+.cx .fcard:nth-child(2) span{background:#FFF4D6;color:#A26C00}
+.cx .fcard:nth-child(3) span{background:#FDE8E8;color:#D42527}
+/* requirements */
+.cx .incl{background:#F3F6FA}
+.cx .incl li span{background:#fff;box-shadow:0 0 0 1px #E3E8F0}
+.cx .collage .c2{border-color:#fff}
+/* languages: navy band with the dotted map instead of the photo */
+.cx .langs{background:#0A1A3F}
+.cx .langs-bg{opacity:0}
+.cx .langs::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48.00 66.03'%3E%3Cpath d='M28.5 0.50h2M27.5 1.50h3M26.5 2.50h3M24.5 3.50h3M19.5 4.50h0M23.5 4.50h3M16.5 5.50h0M19.5 5.50h6M15.5 6.50h9M14.5 7.50h9M14.5 8.50h9M14.5 9.50h9M13.5 10.50h10M14.5 11.50h8M11.5 12.50h11M11.5 13.50h13M10.5 14.50h14M6.5 15.50h0M8.5 15.50h17M7.5 16.50h0M9.5 16.50h16M7.5 17.50h0M9.5 17.50h16M7.5 18.50h18M5.5 19.50h20M4.5 20.50h22M5.5 21.50h22M29.5 21.50h0M32.5 21.50h1M6.5 22.50h29M7.5 23.50h29M6.5 24.50h30M44.5 24.50h0M7.5 25.50h38M7.5 26.50h37M6.5 27.50h38M7.5 28.50h36M7.5 29.50h36M7.5 30.50h36M7.5 31.50h36M6.5 32.50h37M7.5 33.50h37M7.5 34.50h37M7.5 35.50h38M6.5 36.50h39M5.5 37.50h39M5.5 38.50h39M2.5 39.50h43M2.5 40.50h44M2.5 41.50h42M46.5 41.50h0M0.5 42.50h35M47.5 42.50h0M1.5 43.50h34M47.5 43.50h0M2.5 44.50h33M47.5 44.50h0M4.5 45.50h34M6.5 46.50h30M38.5 46.50h0M6.5 47.50h28M12.5 48.50h22M14.5 49.50h20M17.5 50.50h18M18.5 51.50h18M19.5 52.50h17M20.5 53.50h17M21.5 54.50h16M22.5 55.50h15M23.5 56.50h14M23.5 57.50h13M24.5 58.50h2M33.5 58.50h3M35.5 59.50h1M35.5 60.50h1M34.5 61.50h2M34.5 62.50h1M33.5 63.50h2M33.5 64.50h0M35.5 64.50h0M35.5 65.50h0' fill='none' stroke='rgba(150,185,255,0.16)' stroke-width='0.72' stroke-linecap='round' stroke-dasharray='0 1'/%3E%3C/svg%3E") 4% 50%/auto 125% no-repeat,radial-gradient(circle at 85% 15%,rgba(31,79,224,.5),transparent 50%);opacity:.9}
+.cx .flow-in span{border-radius:10px}
+.cx .flow-out{border-radius:18px;background:linear-gradient(135deg,#1F4FE0,#173FB8)}
+/* pricing */
+.cx .pt-photo{border-radius:22px;padding:6px;background:linear-gradient(140deg,rgba(91,149,245,.9),rgba(31,79,224,.25) 40%,rgba(246,185,28,.55))}
+.cx .pt-photo img{border-radius:17px}
+.cx .factors li{background:#F3F6FA;border-radius:14px}
+/* when */
+.cx .when{background:#F3F6FA}
+.cx .pc{border-radius:22px}
+/* documents: light-blue card bodies */
+.cx .tile{border-radius:20px;background:linear-gradient(180deg,#EEF4FE,#F7FAFF);box-shadow:0 0 0 1px #E3E8F0}
+.cx .tile .num{color:#DCE6F8}
+.cx .tile .ic{border-radius:14px}
+.cx .tile.t1 .ic{background:#0A1A3F;color:#fff}
+.cx .tile.t3 .ic{background:#F6B91C}
+.cx .tile.t5 .ic{background:#fff;color:#1F4FE0;box-shadow:0 0 0 1px #DCE5F8}
+.cx .tile.dark{background:radial-gradient(90% 120% at 100% 0%,rgba(31,79,224,.55),transparent 60%),#0A1A3F}
+/* how it works: light, approved colours */
+.cx .how{background:#fff;color:#0B1A3F}
+.cx .how::before{display:none}
+.cx .how .h2{color:#0B1A3F}
+.cx .steps .line{background:#E1E8F6}
+.cx .steps .line i{background:linear-gradient(90deg,#1F4FE0,#6E9CF2 45%,#9B8CF5 70%,#F6CF6A)}
+.cx .step .dot{background:linear-gradient(145deg,#fff,#E4ECFF);border:0;color:#1F4FE0;box-shadow:0 0 0 10px #fff,inset 0 0 0 1.5px #BFD0F6,0 18px 34px -18px rgba(31,79,224,.55)}
+.cx .step:nth-child(3) .dot{background:linear-gradient(145deg,#fff,#E6E7FF);color:#4B4FD6;box-shadow:0 0 0 10px #fff,inset 0 0 0 1.5px #CACCF7,0 18px 34px -18px rgba(75,79,214,.5)}
+.cx .step:nth-child(4) .dot{background:linear-gradient(145deg,#fff,#FFEFC7);color:#A86F00;box-shadow:0 0 0 10px #fff,inset 0 0 0 1.5px #F5DB9A,0 18px 34px -18px rgba(200,140,0,.5)}
+.cx .step:hover .dot{border:0;box-shadow:0 0 0 10px #fff,inset 0 0 0 1.5px #9DB9F7,0 0 0 16px rgba(110,156,242,.14)}
+.cx .step p{color:#4B5874}
+/* faq */
+.cx .faq{max-width:860px}
+.cx details{border-radius:16px}
+.cx details[open]{box-shadow:0 0 0 1.5px #8DB2F5;background:#F6F9FF}
+.cx details[open] summary::after{background:#6E9CF2}
+.cx summary::after{border-radius:9px}
+/* cta: navy veil + map */
+.cx .cta::before{background:linear-gradient(180deg,rgba(10,26,63,.82),rgba(10,26,63,.94)),radial-gradient(circle at 50% 100%,rgba(31,79,224,.5),transparent 60%)}
+/* dotted connectors */
+.cx .link{position:relative;height:0;z-index:6}
+.cx .link::before{content:"";position:absolute;left:50%;top:-34px;width:4px;height:52px;margin-left:-2px;background:radial-gradient(circle,#5B95F5 1.6px,transparent 2px) 0 0/4px 8px repeat-y;animation:drip 1.4s linear infinite}
+.cx .link::after{content:"";position:absolute;left:50%;top:14px;width:10px;height:10px;margin-left:-5px;border-right:2px solid #5B95F5;border-bottom:2px solid #5B95F5;transform:rotate(45deg)}
+@keyframes drip{to{background-position:0 8px}}
+.cx{--royal:#1F4FE0;--ink:#0B1A3F;--ease:cubic-bezier(.2,.7,.2,1)}
+/* timeline (how it works) - approved */
+.cx .tl3{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.cx .tl3::before,.cx .tl3::after{content:"";position:absolute;top:35px;left:16.67%;right:16.67%;height:2px;border-radius:2px;background:#E1E8F6}
+.cx .tl3::after{background:linear-gradient(90deg,#1F4FE0,#6E9CF2 45%,#9B8CF5 70%,#F6CF6A);transform-origin:left;transform:scaleX(0)}
+.cx .tl3.in::after{animation:tlgrow 6s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes tlgrow{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}85%,100%{transform:scaleX(1);opacity:0}}
+.cx .tl3 li{position:relative;z-index:1;text-align:center}
+.cx .tl3 .node{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 24px;border-radius:50%;color:var(--royal);background:linear-gradient(145deg,#fff,#E4ECFF);box-shadow:0 0 0 10px #fff,inset 0 0 0 1.5px #BFD0F6,0 18px 34px -18px rgba(31,79,224,.6);transition:transform .4s var(--ease),background .4s,color .4s}
+.cx .tl3 .node .i{width:26px;height:26px}
+.cx .tl3 li:nth-child(2) .node{color:#4B4FD6;background:linear-gradient(145deg,#fff,#E6E7FF);box-shadow:0 0 0 10px #fff,inset 0 0 0 1.5px #CACCF7,0 18px 34px -18px rgba(75,79,214,.55)}
+.cx .tl3 li:nth-child(3) .node{color:#A86F00;background:linear-gradient(145deg,#fff,#FFEFC7);box-shadow:0 0 0 10px #fff,inset 0 0 0 1.5px #F5DB9A,0 18px 34px -18px rgba(200,140,0,.55)}
+.cx .tl3 li:hover .node{transform:translateY(-6px) scale(1.05);color:#fff;background:linear-gradient(135deg,#1F4FE0,#6E9CF2)}
+.cx .tl3 li:nth-child(2):hover .node{background:linear-gradient(135deg,#4B4FD6,#9B8CF5)}
+.cx .tl3 li:nth-child(3):hover .node{background:linear-gradient(135deg,#E0A100,#F6CF6A)}
+.cx .tl3 .stp{display:inline-block;margin-bottom:10px;padding:4px 12px;border-radius:999px;background:#EEF3FF;color:var(--royal);font-size:11px;font-weight:800;letter-spacing:.14em}
+.cx .tl3 li:nth-child(2) .stp{background:#EEEFFF;color:#4B4FD6}
+.cx .tl3 li:nth-child(3) .stp{background:#FFF5DC;color:#A86F00}
+.cx .tl3 h3{font-size:20px;line-height:1.3;color:var(--ink);letter-spacing:-.015em}
+.cx .tl3 p{max-width:300px;margin:10px auto 0;font-size:15.5px;line-height:1.65}
+
+@media(max-width:960px){.cx .tl3{grid-template-columns:minmax(0,1fr);gap:40px}.cx .tl3::before{top:36px;bottom:36px;left:50%;right:auto;width:2px;height:auto}.cx .tl3::after{display:none}}
+.cx .how .tl3{margin-top:clamp(40px,5vw,60px)}.cx .tl3 p{color:#4B5874}
+
+/* this page's hero runs under the floating navbar */
+.vtw-hd-space{display:none!important}
 </style>
 
 <div class="cx">
 
 <!-- HERO -->
 <section class="hero">
+  <div class="cmap" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48.00 66.03'%3E%3Cpath d='M28.5 0.50h2M27.5 1.50h3M26.5 2.50h3M24.5 3.50h3M19.5 4.50h0M23.5 4.50h3M16.5 5.50h0M19.5 5.50h6M15.5 6.50h9M14.5 7.50h9M14.5 8.50h9M14.5 9.50h9M13.5 10.50h10M14.5 11.50h8M11.5 12.50h11M11.5 13.50h13M10.5 14.50h14M6.5 15.50h0M8.5 15.50h17M7.5 16.50h0M9.5 16.50h16M7.5 17.50h0M9.5 17.50h16M7.5 18.50h18M5.5 19.50h20M4.5 20.50h22M5.5 21.50h22M29.5 21.50h0M32.5 21.50h1M6.5 22.50h29M7.5 23.50h29M6.5 24.50h30M44.5 24.50h0M7.5 25.50h38M7.5 26.50h37M6.5 27.50h38M7.5 28.50h36M7.5 29.50h36M7.5 30.50h36M7.5 31.50h36M6.5 32.50h37M7.5 33.50h37M7.5 34.50h37M7.5 35.50h38M6.5 36.50h39M5.5 37.50h39M5.5 38.50h39M2.5 39.50h43M2.5 40.50h44M2.5 41.50h42M46.5 41.50h0M0.5 42.50h35M47.5 42.50h0M1.5 43.50h34M47.5 43.50h0M2.5 44.50h33M47.5 44.50h0M4.5 45.50h34M6.5 46.50h30M38.5 46.50h0M6.5 47.50h28M12.5 48.50h22M14.5 49.50h20M17.5 50.50h18M18.5 51.50h18M19.5 52.50h17M20.5 53.50h17M21.5 54.50h16M22.5 55.50h15M23.5 56.50h14M23.5 57.50h13M24.5 58.50h2M33.5 58.50h3M35.5 59.50h1M35.5 60.50h1M34.5 61.50h2M34.5 62.50h1M33.5 63.50h2M33.5 64.50h0M35.5 64.50h0M35.5 65.50h0' fill='none' stroke='rgba(150,185,255,0.42)' stroke-width='0.72' stroke-linecap='round' stroke-dasharray='0 1'/%3E%3C/svg%3E" alt=""></div>
   <div class="hero-bg"><img src="https://images.unsplash.com/photo-1568632234157-ce7aecd03d0d?auto=format&fit=crop&w=2000&q=75" alt="Bogotá skyline with the Andes mountains"></div>
   <div class="w hero-grid">
     <div>
-      <span class="pill rv"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>Traducción oficial · Colombia</span>
       <h1 class="rv d1">Official and Sworn Translation for <span class="grad">Colombia</span></h1>
       <p class="hero-lead rv d2">Get official Spanish translations for visas, civil registration, academic recognition, legal proceedings, and business matters in Colombia. Visa Translators works with Colombian official translators and guides you through the translation and certification requirements. Send your documents for a quote with clear pricing, turnaround, and delivery options.</p>
       <div class="hero-btns rv d3">
@@ -565,6 +689,7 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
   </div>
 </section>
 
+<div class="link" aria-hidden="true"></div>
 <!-- LANGUAGES -->
 <section class="sec langs" style="padding-block:clamp(56px,6.5vw,92px)">
   <div class="langs-bg"><img src="https://images.unsplash.com/photo-1589262804704-c5aa9e6def89?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy"></div>
@@ -604,6 +729,7 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
   </div>
 </section>
 
+<div class="link" aria-hidden="true"></div>
 <!-- WHEN -->
 <section class="sec when">
   <div class="w">
@@ -666,16 +792,12 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
   </div>
 </section>
 
+<div class="link" aria-hidden="true"></div>
 <!-- HOW IT WORKS -->
 <section class="sec how">
   <div class="w">
     <div class="head-c rv"><h2 class="h2">How It Works</h2></div>
-    <div class="steps rv">
-      <span class="line"><i></i></span>
-      <div class="step"><span class="dot">01</span><h3>Send Us Your Documents</h3><p>Upload clear scans or photos of every page, including any apostilles. Tell us the original language, your deadline, and the Colombian authority or institution receiving your documents. Include any instructions you already have—we’ll guide you through the requirements.</p></div>
-      <div class="step"><span class="dot">02</span><h3>Review Your Quote</h3><p>Receive clear pricing, estimated turnaround, and delivery options for your official translation.</p></div>
-      <div class="step"><span class="dot">03</span><h3>Receive Your Translation</h3><p>We deliver your translation in the required format, including digital copy or in print and shipping where needed.</p></div>
-    </div>
+        <ol class="tl3 rv"><li><div class="node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div><span class="stp">STEP 01</span><h3>Send Us Your Documents</h3><p>Upload clear scans or photos of every page, including any apostilles. Tell us the original language, your deadline, and the Colombian authority or institution receiving your documents. Include any instructions you already have—we’ll guide you through the requirements.</p></li><li><div class="node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h7l5 5v11H7z"/><path d="M14 4v5h5"/><path d="m10 14 2 2 4-4"/></svg></div><span class="stp">STEP 02</span><h3>Review Your Quote</h3><p>Receive clear pricing, estimated turnaround, and delivery options for your official translation.</p></li><li><div class="node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg></div><span class="stp">STEP 03</span><h3>Receive Your Translation</h3><p>We deliver your translation in the required format, including digital copy or in print and shipping where needed.</p></li></ol>
   </div>
 </section>
 
