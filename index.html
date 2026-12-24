@@ -45,6 +45,10 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
 .vtw-hd :is(a,button,summary):focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
 .vtw-hd .w{width:100%;max-width:1280px;margin-inline:auto;padding-inline:var(--pad)}
 
+/* menu items without a page yet: greyed out */
+.vtw-hd .vtw-hd-panel span.vtw-hd-soon{display:block;padding:10px 14px;opacity:.55;cursor:default}
+.vtw-hd .vtw-hd-panel span.vtw-hd-soon>span{display:block;font-size:15px;font-weight:700;color:var(--night)}
+.vtw-hd .vtw-hd-acc span.vtw-hd-soon{display:block;padding:10px 4px;color:rgba(255,255,255,.5);font-size:16px;font-weight:600;cursor:default}
 /* --- the navbar stays fixed at the top while you scroll; the spacer keeps its place in the page --- */
 .vtw-hd-space{display:block!important;height:84px;margin:0!important;padding:0!important;background:#0A1430}
 .vtw-hd{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;margin:0!important;z-index:1000!important;transition:box-shadow .3s}
@@ -114,6 +118,7 @@ html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
     font-size:18px;font-weight:700;
   }
   .vtw-hd .vtw-hd-acc>summary::-webkit-details-marker{display:none}
+  .vtw-hd .vtw-hd-acc-link{display:block;padding:18px 4px;border-bottom:1px solid rgba(255,255,255,.1);color:var(--white);font-size:18px;font-weight:700}
   .vtw-hd .vtw-hd-acc>summary svg{transition:transform .25s var(--ease)}
   .vtw-hd .vtw-hd-acc[open]>summary svg{transform:rotate(180deg)}
   .vtw-hd .vtw-hd-acc>div{padding:0 0 14px}
@@ -227,7 +232,7 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
       <ul>
         <li class="vtw-hd-item">
           <button class="vtw-hd-top" type="button" aria-haspopup="true">Services<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="vtw-hd-panel vtw-hd-panel-wide"><div class="vtw-hd-col"><p class="vtw-hd-gt">Translation services</p><ul><li><a href="certified-translations.html"><span>Certified Translations</span><small>With a signed Certificate of Accuracy</small></a></li><li><span class="vtw-nolink"><span>Standard Translations</span><small>When a certificate isn’t required</small></span></li><li><a href="sworn-translation.html"><span>Sworn Translations</span><small>For authorities that require a sworn translator</small></a></li></ul></div><div class="vtw-hd-col"><p class="vtw-hd-gt">For Businesses</p><ul><li><a href="become-our-partner.html"><span>Partnerships</span></a></li><li><a href="#"><span>White Labeling</span></a></li>  <!-- URL PENDING --><li><a href="#"><span>Enterprise Translations</span></a></li>  <!-- URL PENDING --></ul></div></div>
+          <div class="vtw-hd-panel vtw-hd-panel-wide"><div class="vtw-hd-col"><p class="vtw-hd-gt">Translation services</p><ul><li><a href="certified-translations.html"><span>Certified Translations</span></a></li><li><span class="vtw-nolink"><span>Standard Translations</span></span></li><li><a href="sworn-translation.html"><span>Sworn Translations</span></a></li></ul></div><div class="vtw-hd-col"><p class="vtw-hd-gt">For Businesses</p><ul><li><a href="become-our-partner.html"><span>Partnerships</span></a></li><li><a href="white-label.html"><span>White Labeling</span></a></li><li><span class="vtw-hd-soon"><span>Enterprise Translations</span></span></li></ul></div></div>
         </li>
         <li class="vtw-hd-item vtw-hd-item-mega">
           <button class="vtw-hd-top" type="button" aria-haspopup="true">Solutions<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -250,7 +255,7 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
               <a class="vtw-hd-tab" data-tab="industries" href="industries.html"><i class="vtw-hd-tico"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8l8 2v11M8 8h.01M8 12h.01M8 16h.01M16 13h.01M16 17h.01M2 21h20"/></svg></i><b>Industries<small>Support for teams and businesses</small></b><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <div class="vtw-hd-list" data-list="industries">
                 <p class="vtw-hd-gt vtw-hd-lh">Popular industries</p>
-                <ul class="c3"><li><a href="industries.html#legal">Legal</a></li><li><a href="industries-immigration-lawyers.html">Immigration</a></li><li><a href="industries.html#education">Education</a></li><li><a href="industries.html#healthcare">Healthcare</a></li><li><a href="industries.html#medical">Medical</a></li><li><a href="industries.html#corporate">Corporate</a></li><li><a href="industries.html#business">Business</a></li><li><a href="industries.html#financial">Financial</a></li><li><a href="industries.html#government">Government</a></li><li><a href="industries.html#real-estate">Real Estate</a></li><li><a href="industries.html#technology">Technology</a></li><li><a href="industries.html#publishing">Publishing</a></li></ul>
+                <ul class="c3"><li><a href="industries-legal.html">Legal</a></li><li><a href="industries-immigration-lawyers.html">Immigration</a></li><li><a href="industries.html#education">Education</a></li><li><a href="industries.html#healthcare">Healthcare</a></li><li><a href="industries.html#medical">Medical</a></li><li><a href="industries.html#corporate">Corporate</a></li><li><a href="industries.html#business">Business</a></li><li><a href="industries.html#financial">Financial</a></li><li><a href="industries.html#government">Government</a></li><li><a href="industries.html#real-estate">Real Estate</a></li><li><a href="industries.html#technology">Technology</a></li><li><a href="industries.html#publishing">Publishing</a></li></ul>
                 <a class="vtw-hd-viewall" href="industries.html">View all industries<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               </div>
             </div>
@@ -258,12 +263,9 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
         </li>
         <li class="vtw-hd-item">
           <button class="vtw-hd-top" type="button" aria-haspopup="true">Company<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="vtw-hd-panel"><div class="vtw-hd-col"><ul><li><span class="vtw-nolink"><span>About Us</span></span></li><li><a href="#"><span>Our Team</span></a></li>  <!-- URL PENDING --><li><span class="vtw-nolink"><span>Reviews</span></span></li><li><a href="contact-us.html"><span>Get a Quote</span></a></li><li><a href="#"><span>FAQ / Help</span></a></li>  <!-- URL PENDING --><li><a href="#"><span>Blog</span></a></li>  <!-- URL PENDING --></ul></div></div>
+          <div class="vtw-hd-panel"><div class="vtw-hd-col"><ul><li><a href="about-us.html"><span>About Us</span></a></li><li><span class="vtw-nolink"><span>Reviews</span></span></li><li><a href="#"><span>FAQ / Help</span></a></li>  <!-- URL PENDING --><li><a href="#"><span>Blog</span></a></li>  <!-- URL PENDING --></ul></div></div>
         </li>
-        <li class="vtw-hd-item">
-          <button class="vtw-hd-top" type="button" aria-haspopup="true">Pricing<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="vtw-hd-panel"><div class="vtw-hd-col"><ul><li><a href="#"><span>End Users</span></a></li>  <!-- URL PENDING --><li><a href="pricing-apostille-businesses.html"><span>Apostille Businesses</span></a></li><li><a href="pricing-immigration-lawyers.html"><span>Immigration</span></a></li></ul></div></div>
-        </li>
+        <li class="vtw-hd-item"><a class="vtw-hd-top" href="pricing.html">Pricing</a></li>
       </ul>
     </nav>
 
@@ -273,10 +275,10 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
       <summary aria-label="Open menu"><svg class="i m" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i x" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></summary>
       <div class="vtw-hd-drawer">
         <nav aria-label="Mobile navigation">
-          <details class="vtw-hd-acc"><summary>Services<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><p class="vtw-hd-gt">Translation services</p><ul><li><a href="certified-translations.html"><span>Certified Translations</span></a></li><li><span class="vtw-nolink"><span>Standard Translations</span></span></li><li><a href="sworn-translation.html"><span>Sworn Translations</span></a></li></ul><p class="vtw-hd-gt">For Businesses</p><ul><li><a href="become-our-partner.html"><span>Partnerships</span></a></li><li><a href="#"><span>White Labeling</span></a></li>  <!-- URL PENDING --><li><a href="#"><span>Enterprise Translations</span></a></li>  <!-- URL PENDING --></ul></div></details>
-          <details class="vtw-hd-acc"><summary>Solutions<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><details class="vtw-hd-sub"><summary>Languages<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a class="vtw-hd-all" href="languages.html">View all languages</a><ul><li><a href="languages-spanish.html">Spanish</a></li><li><a href="languages.html#french">French</a></li><li><a href="languages.html#italian">Italian</a></li><li><a href="languages.html#portuguese-brazilian">Portuguese (Brazilian)</a></li><li><a href="languages.html#portuguese-european">Portuguese (European)</a></li><li><a href="languages.html#arabic">Arabic</a></li><li><a href="languages.html#korean">Korean</a></li><li><a href="languages.html#german">German</a></li><li><a href="languages.html#chinese-simplified">Chinese (Simplified)</a></li><li><a href="languages.html#russian">Russian</a></li><li><a href="languages.html#japanese">Japanese</a></li><li><a href="languages.html#vietnamese">Vietnamese</a></li></ul></div></details><details class="vtw-hd-sub"><summary>Documents<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a class="vtw-hd-all" href="documents.html">View all documents</a><ul><li><a href="documents.html#birth-certificate">Birth Certificate</a></li><li><a href="documents.html#marriage-certificate">Marriage Certificate</a></li><li><a href="documents.html#death-certificate">Death Certificate</a></li><li><a href="documents.html#divorce-documents">Divorce Documents</a></li><li><a href="documents.html#passport">Passport</a></li><li><a href="documents.html#diploma">Diploma</a></li><li><a href="documents.html#academic-transcripts">Academic Transcripts</a></li><li><a href="documents-apostille.html">Apostille</a></li><li><a href="documents.html#affidavit">Affidavit</a></li><li><a href="documents.html#background-check">Background Check</a></li><li><a href="documents.html#drivers-license">Driver&#x27;s License</a></li><li><a href="documents.html#bank-statement">Bank Statement</a></li></ul></div></details><details class="vtw-hd-sub"><summary>Industries<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a class="vtw-hd-all" href="industries.html">View all industries</a><ul><li><a href="industries.html#legal">Legal</a></li><li><a href="industries-immigration-lawyers.html">Immigration</a></li><li><a href="industries.html#education">Education</a></li><li><a href="industries.html#healthcare">Healthcare</a></li><li><a href="industries.html#medical">Medical</a></li><li><a href="industries.html#corporate">Corporate</a></li><li><a href="industries.html#business">Business</a></li><li><a href="industries.html#financial">Financial</a></li><li><a href="industries.html#government">Government</a></li><li><a href="industries.html#real-estate">Real Estate</a></li><li><a href="industries.html#technology">Technology</a></li><li><a href="industries.html#publishing">Publishing</a></li></ul></div></details></div></details>
-          <details class="vtw-hd-acc"><summary>Company<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><ul><li><span class="vtw-nolink"><span>About Us</span></span></li><li><a href="#"><span>Our Team</span></a></li>  <!-- URL PENDING --><li><span class="vtw-nolink"><span>Reviews</span></span></li><li><a href="contact-us.html"><span>Get a Quote</span></a></li><li><a href="#"><span>FAQ / Help</span></a></li>  <!-- URL PENDING --><li><a href="#"><span>Blog</span></a></li>  <!-- URL PENDING --></ul></div></details>
-          <details class="vtw-hd-acc"><summary>Pricing<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><ul><li><a href="#"><span>End Users</span></a></li>  <!-- URL PENDING --><li><a href="pricing-apostille-businesses.html"><span>Apostille Businesses</span></a></li><li><a href="pricing-immigration-lawyers.html"><span>Immigration</span></a></li></ul></div></details>
+          <details class="vtw-hd-acc"><summary>Services<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><p class="vtw-hd-gt">Translation services</p><ul><li><a href="certified-translations.html"><span>Certified Translations</span></a></li><li><span class="vtw-nolink"><span>Standard Translations</span></span></li><li><a href="sworn-translation.html"><span>Sworn Translations</span></a></li></ul><p class="vtw-hd-gt">For Businesses</p><ul><li><a href="become-our-partner.html"><span>Partnerships</span></a></li><li><a href="white-label.html"><span>White Labeling</span></a></li><li><span class="vtw-hd-soon"><span>Enterprise Translations</span></span></li></ul></div></details>
+          <details class="vtw-hd-acc"><summary>Solutions<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><details class="vtw-hd-sub"><summary>Languages<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a class="vtw-hd-all" href="languages.html">View all languages</a><ul><li><a href="languages-spanish.html">Spanish</a></li><li><a href="languages.html#french">French</a></li><li><a href="languages.html#italian">Italian</a></li><li><a href="languages.html#portuguese-brazilian">Portuguese (Brazilian)</a></li><li><a href="languages.html#portuguese-european">Portuguese (European)</a></li><li><a href="languages.html#arabic">Arabic</a></li><li><a href="languages.html#korean">Korean</a></li><li><a href="languages.html#german">German</a></li><li><a href="languages.html#chinese-simplified">Chinese (Simplified)</a></li><li><a href="languages.html#russian">Russian</a></li><li><a href="languages.html#japanese">Japanese</a></li><li><a href="languages.html#vietnamese">Vietnamese</a></li></ul></div></details><details class="vtw-hd-sub"><summary>Documents<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a class="vtw-hd-all" href="documents.html">View all documents</a><ul><li><a href="documents.html#birth-certificate">Birth Certificate</a></li><li><a href="documents.html#marriage-certificate">Marriage Certificate</a></li><li><a href="documents.html#death-certificate">Death Certificate</a></li><li><a href="documents.html#divorce-documents">Divorce Documents</a></li><li><a href="documents.html#passport">Passport</a></li><li><a href="documents.html#diploma">Diploma</a></li><li><a href="documents.html#academic-transcripts">Academic Transcripts</a></li><li><a href="documents-apostille.html">Apostille</a></li><li><a href="documents.html#affidavit">Affidavit</a></li><li><a href="documents.html#background-check">Background Check</a></li><li><a href="documents.html#drivers-license">Driver&#x27;s License</a></li><li><a href="documents.html#bank-statement">Bank Statement</a></li></ul></div></details><details class="vtw-hd-sub"><summary>Industries<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a class="vtw-hd-all" href="industries.html">View all industries</a><ul><li><a href="industries-legal.html">Legal</a></li><li><a href="industries-immigration-lawyers.html">Immigration</a></li><li><a href="industries.html#education">Education</a></li><li><a href="industries.html#healthcare">Healthcare</a></li><li><a href="industries.html#medical">Medical</a></li><li><a href="industries.html#corporate">Corporate</a></li><li><a href="industries.html#business">Business</a></li><li><a href="industries.html#financial">Financial</a></li><li><a href="industries.html#government">Government</a></li><li><a href="industries.html#real-estate">Real Estate</a></li><li><a href="industries.html#technology">Technology</a></li><li><a href="industries.html#publishing">Publishing</a></li></ul></div></details></div></details>
+          <details class="vtw-hd-acc"><summary>Company<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><ul><li><a href="about-us.html"><span>About Us</span></a></li><li><span class="vtw-nolink"><span>Reviews</span></span></li><li><a href="#"><span>FAQ / Help</span></a></li>  <!-- URL PENDING --><li><a href="#"><span>Blog</span></a></li>  <!-- URL PENDING --></ul></div></details>
+          <a class="vtw-hd-acc-link" href="pricing.html">Pricing</a>
         </nav>
       </div>
     </details>
@@ -450,6 +452,27 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
 .cx .dark .ft-more{background:var(--sun);color:var(--navy);box-shadow:none}
 .cx .dark .ft-more .ft-plus{background:rgba(10,26,63,.12)}
 
+/* service cards (shared: home, languages, ...) */
+.cx .pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cx .pcard{--c1:#1F4FE0;--c2:#3F74F2;position:relative;display:flex;flex-direction:column;min-height:440px;padding:32px;border-radius:24px;overflow:hidden;isolation:isolate;color:rgba(255,255,255,.82);background:linear-gradient(150deg,var(--c2),var(--c1));transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.cx .pcard.sw{--c1:#071330;--c2:#13285E}
+.cx .pcard.st{--c1:#F2AE0B;--c2:#FFD25A;color:rgba(11,26,63,.78)}
+.cx .pcard:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(11,26,63,.55)}
+.cx .pcard .big{position:absolute;z-index:-1;right:-46px;top:-40px;width:250px;height:250px;color:#fff;opacity:.09;transition:transform .8s var(--ease)}
+.cx .pcard.st .big{color:#0B1A3F;opacity:.08}
+.cx .pcard .big svg{width:100%;height:100%;stroke-width:1.1}
+.cx .pcard:hover .big{transform:rotate(-8deg) scale(1.05)}
+.cx .pcard::after{content:"";position:absolute;z-index:-1;left:-30%;bottom:-45%;width:90%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent)}
+.cx .pcard .ico{width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.cx .pcard .ico svg{width:28px;height:28px}
+.cx .pcard.st .ico{background:#0B1A3F;color:#F6B91C;box-shadow:none}
+.cx .pcard h3{margin-top:auto;padding-top:48px;font-size:26px;color:#fff;letter-spacing:-.025em}
+.cx .pcard.st h3{color:#0B1A3F}
+.cx .pcard p{margin-top:12px;font-size:15px;line-height:1.62}
+.cx .pcard .b{margin-top:26px;align-self:flex-start}
+.cx .pcard.st .b{background:#0B1A3F;color:#fff}
+@media(max-width:1000px){.cx .pcards{grid-template-columns:minmax(0,1fr)}.cx .pcard{min-height:380px}}
+
 /* faq */
 .cx .faq{display:grid;gap:10px}
 .cx .faq details{border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:box-shadow .3s,background .3s}
@@ -515,16 +538,6 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
 
 .cx .head-s{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 60px;align-items:end;margin-bottom:clamp(40px,5vw,56px)}
 .cx .head-s .lead{margin-top:0}
-.cx .pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.cx .pcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:540px;padding:28px;border-radius:24px;overflow:hidden;isolation:isolate;color:#D5DFF2}
-.cx .pcard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
-.cx .pcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,26,63,.1) 0%,rgba(10,26,63,.55) 38%,rgba(7,19,48,.96) 78%)}
-.cx .pcard:hover>img{transform:scale(1.06)}
-.cx .pcard .ico{position:absolute;top:24px;left:24px;background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.cx .pcard h3{font-size:23px;color:#fff;letter-spacing:-.02em}
-.cx .pcard p{margin-top:10px;font-size:15px;line-height:1.6}
-.cx .pcard .b{margin-top:22px;align-self:flex-start}
-
 .cx .docs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:start}
 .cx .docs .lead{color:#B9C8E6}
 .cx .drows{border-top:1px solid rgba(255,255,255,.12)}
@@ -561,7 +574,7 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
 .cx .ctaw .cta .h2{color:#fff}
 
 @media(max-width:1000px){.cx .hh-grid,.cx .docs,.cx .lng,.cx .head-s{grid-template-columns:minmax(0,1fr)}.cx .pcards,.cx .ucards,.cx .ind{grid-template-columns:minmax(0,1fr)}
- .cx .svc-nav{left:16px}.cx .trust{grid-template-columns:repeat(2,minmax(0,1fr))}.cx .trust>*+*{border-left:0}.cx .trust>*{border-top:1px solid var(--line)}.cx .trust>*:nth-child(-n+2){border-top:0}.cx .pcard{min-height:460px}}
+ .cx .svc-nav{left:16px}.cx .trust{grid-template-columns:repeat(2,minmax(0,1fr))}.cx .trust>*+*{border-left:0}.cx .trust>*{border-top:1px solid var(--line)}.cx .trust>*:nth-child(-n+2){border-top:0}.cx .pcard{min-height:380px}}
 @media(max-width:560px){.cx .trust{grid-template-columns:minmax(0,1fr)}.cx .trust>*:nth-child(2){border-top:1px solid var(--line)}}
 
 /* this page's hero runs under the floating navbar */
@@ -602,13 +615,13 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
       <p class="lead">From personal records to business documents, we’ll help you choose the right translation based on how and where you’ll use it.</p>
     </div>
     <div class="pcards">
-      <article class="pcard rv"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=78" alt="Professional signing a document at a desk" loading="lazy"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v8"/><path d="M6 3v18h7"/><circle cx="17" cy="18" r="3"/><path d="m15.5 20.5-.8 2.5 2.3-1 2.3 1-.8-2.5"/></svg></span>
+      <article class="pcard rv"><span class="big" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v8"/><path d="M6 3v18h7"/><circle cx="17" cy="18" r="3"/><path d="m15.5 20.5-.8 2.5 2.3-1 2.3 1-.8-2.5"/></svg></span><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v8"/><path d="M6 3v18h7"/><circle cx="17" cy="18" r="3"/><path d="m15.5 20.5-.8 2.5 2.3-1 2.3 1-.8-2.5"/></svg></span>
         <h3>Certified Translations</h3><p>For documents submitted to USCIS, courts, universities, or other institutions that request a certified translation. Includes a signed Certificate of Accuracy. Notarization and printed copies are available when needed.</p>
         <a class="b b-white b-sm" href="certified-translations.html">View Certified Translation Services<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-      <article class="pcard rv d1"><img src="https://images.unsplash.com/photo-1619418602850-35ad20aa1700?auto=format&fit=crop&w=900&q=78" alt="Rubber stamp resting on an open legal document" loading="lazy"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 7h-4z"/><path d="M5 14h14v4H5zM4 21h16"/></svg></span>
+      <article class="pcard sw rv d1"><span class="big" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 7h-4z"/><path d="M5 14h14v4H5zM4 21h16"/></svg></span><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 7h-4z"/><path d="M5 14h14v4H5zM4 21h16"/></svg></span>
         <h3>Sworn Translations</h3><p>For documents submitted to foreign authorities that require a sworn or official translation. We coordinate with a qualified translator and guide you through the certification and delivery requirements for your destination.</p>
         <a class="b b-white b-sm" href="sworn-translation.html">View Sworn Translation Services<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-      <article class="pcard rv d2"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=78" alt="Person writing notes next to a cup of coffee" loading="lazy"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10M7 11h10M7 15h6"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></span>
+      <article class="pcard st rv d2"><span class="big" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10M7 11h10M7 15h6"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></span><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10M7 11h10M7 15h6"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></span>
         <h3>Standard Translations</h3><p>For business, personal, and literary texts that don’t require certification. We translate employee handbooks, product manuals, internal communications, manuscripts, and more.</p>
         <a class="b b-white b-sm" href="#">View Standard Translation Services<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
     </div>
@@ -634,7 +647,6 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
     </div>
   </div>
 </section>
-<div class="link" aria-hidden="true"></div>
 <!-- NEXT STEP -->
 <section class="sec paper">
   <div class="w">
@@ -806,6 +818,9 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
 .vtw-ft .vtw-ft-mail{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--white);font-weight:700}
 .vtw-ft .vtw-ft-mail span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.08);color:var(--sun)}
 .vtw-ft .vtw-ft-mail:hover{color:var(--sun)}
+.vtw-ft .vtw-ft-ct{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px}
+.vtw-ft .vtw-ft-ct .vtw-ft-mail{margin-top:0}
+.vtw-ft .vtw-ft-mail small{margin-left:2px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--mist);font-size:11.5px;font-weight:700;letter-spacing:.04em}
 .vtw-ft .vtw-ft-ata{display:flex;align-items:center;gap:12px;margin-top:22px;color:var(--mist);font-size:13px;font-weight:600}
 .vtw-ft .vtw-ft-ata img{width:46px;height:auto;filter:brightness(0) invert(1);opacity:.85}
 .vtw-ft h3{color:var(--white);font-size:13px!important;letter-spacing:.12em!important;text-transform:uppercase!important;margin-bottom:16px}
@@ -828,7 +843,11 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
     <div class="vtw-ft-brand">
       <a href="index.html" aria-label="Visa Translators home"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/FjpLBy1JLPyNXZorivyF/media/6898b1ae0d42f95b48977e94.png" alt="Visa Translators" width="140" height="70"></a>
       <p>Expert translation. Personal service. Global reach.</p>
-      <a class="vtw-ft-mail" href="mailto:hello@visatranslators.com"><span><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>hello@visatranslators.com</a>
+      <div class="vtw-ft-ct">
+        <a class="vtw-ft-mail" href="mailto:hello@visatranslators.com"><span><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>hello@visatranslators.com</a>
+        <a class="vtw-ft-mail" href="tel:+19726967203"><span><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>+1 (972) 696-7203</a>
+        <a class="vtw-ft-mail" href="tel:+16614909542"><span><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>+1 (661) 490-9542<small>Alternative</small></a>
+      </div>
       <a class="vtw-ft-ata" href="https://www.atanet.org/member-directory/visa-translators-llc/" target="_blank" rel="noopener"><img src="data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAAdgAALQAAQUxQSNwCAAABkHJbW5BZTya/2alYx4rVqZLJZDPZ/Gby81sFXj7nzlo3RsQE4P+qu8vflMk/aeffJEqWvyiTDH+QkFS0nXyt277v61+gJK+flK9bOaj7v8zJuv9kzt7+UXJp5WfjP8rx4+EfBeef6aHlqc2Onvjd7mvbY4zbjLaSVMF82fYYU/yRV63pUnavWTtJCubKnm8OLq9ZU2W/6nVMEiUZMdNF5Wi9k3vJWtitaRfMP0kWTJTMfkm7OLx1LWzX0+OjQpIyIVa2y+7wYilsF49PZ5IRZilsZ49XH5XN4vHxjaTCvCibt8erpbB94IVKMphCZTPh3aGyWT1eeJIssJ5s1oB3n2yr4IVCkmI52V7w7sx2FdgPZ1OSGcaT7QP2HzdDomtkdj3sJ1fTSZJiSGxH2E8uE0S5PBK7EXYhnWUhyYzxzLbCLpXrhJuNk92MiTcrjKIPGcvshgmZXGyJVADCvkw4yGIpJFkwnNl3toMkzCfJAEB7F+xSyWQ4+QwjrrBfYBaSatpIKoCd/WATJfk9dvJZMehufkB0xlJJBgA6sJhESXIdCmyWAXdzNFvczQlLJakAPAfFIsqnjAS2U09uDheDu/msY0slSQEQR1bDVtnE4MFu7IhyvI65m20ZCZUkMyxpyCV2peMS+6m1KK3biCi7secSnyqPPMI4sCr7qbUqB0vjqDTXtXdU9qu0NmUzwEbdHZxsqXA4C9xaOB4Fy8WpefsSWWPlsO5fssbKdsGMNyt/q0or/pZ+DeVlAe3jl9UF/l0RXTfvnnBNqAuAMitPSRjMk9R7W0A1qQCA1Cn1QJmQMCp1SnZAMVQPnJbi0PQzdAG8LWL8mKDfAODHbgHg6tiBfrAlBwDFoB7W01JPh+Y1khyex0hZMPpdx4pHU3QoOdiDjujp0HV3pyzonp3iYZSrV4tHX7RTs2DudyqqeudjwXi4SU0eo6GQmjwmLvEq5Uq7w3goqpoPBztWUDggwgAAADAIAJ0BKncALgA+ZSyMRbuioRqt/QG4BkS0gzgzQF4Az0mw/8qt/JfsAAGPMSpc8r4IlWAS3FgLdGqPWwEFms3DXPx9A9aQZfIAAP78XjLt//uKJkXGShbPq1+3IPni/eHByfh7973uBPXo6IJLrQKcbw/JjIKoBFc4KSA1/nFRTntiEwo5hB3BLccV6QZQke59qMZH98Mt2WkNb0Jqau6lxPlLlu9ld9AFckobQ6FgnSJHJCFaNdCq+Ojaf/oDOQAA" alt="" width="119" height="46">American Translators Association Member</a>
     </div>
     <nav aria-label="Services">
@@ -850,7 +869,7 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
     <nav aria-label="Company">
       <h3>Company</h3>
       <ul>
-          <li><span class="vtw-nolink">About Us</span></li>
+          <li><a href="about-us.html">About Us</a></li>
           <li><span class="vtw-nolink">Reviews</span></li>
           <li><span class="vtw-nolink">FAQ / Help</span></li>
           <li><span class="vtw-nolink">Blog</span></li>
