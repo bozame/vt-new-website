@@ -335,13 +335,8 @@
 .cx .ab-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,90px);align-items:center;padding-bottom:clamp(50px,6vw,80px)}
 .cx .ab h1{font-size:clamp(46px,5.8vw,86px);line-height:1.02;letter-spacing:-.05em;color:#fff;font-weight:800}
 .cx .ab h1 span{display:block}
-.cx .ab h1 .hl{position:relative;display:inline-block;color:var(--navy);padding:0 .12em;margin-left:-.12em;isolation:isolate}
-.cx .ab h1 .hl::before{content:"";position:absolute;z-index:-1;inset:.08em 0 .02em;border-radius:.14em;background:var(--sun);transform:scaleX(0) skewX(-6deg);transform-origin:left;animation:hlin .8s .7s var(--ease) forwards}
-@keyframes hlin{to{transform:scaleX(1) skewX(-6deg)}}
-.cx .ab h1 .fast{position:relative;display:inline-block;color:#8FB4FF;font-style:italic;padding-right:.1em}
-.cx .ab h1 .fast i{position:absolute;right:100%;top:50%;width:.9em;height:.07em;margin-right:.18em;border-radius:9px;background:#8FB4FF;transform-origin:right;animation:speed 1.6s 1.2s ease-in-out infinite}
-.cx .ab h1 .fast i:nth-child(2){top:32%;width:.55em;animation-delay:1.35s}.cx .ab h1 .fast i:nth-child(3){top:68%;width:.7em;animation-delay:1.5s}
-@keyframes speed{0%,100%{transform:scaleX(.3);opacity:.2}50%{transform:scaleX(1);opacity:1}}
+.cx .ab h1 .hl{color:var(--sun)}
+.cx .ab h1 .fast{color:#8FB4FF}
 .cx .ab .lead{color:#D5DFF2;max-width:540px;font-size:clamp(18px,1.5vw,21px)}
 .cx .ab-v{position:relative;width:100%;max-width:470px;margin-left:auto}
 .cx .ab-ph{position:relative;aspect-ratio:4/5;border-radius:34px;overflow:hidden;transform:rotate(3deg);box-shadow:0 60px 100px -45px rgba(0,0,0,.9),0 0 0 10px rgba(255,255,255,.08)}
@@ -425,9 +420,48 @@
 .cx .apl-art{position:absolute;z-index:-1;right:-120px;bottom:-120px;width:min(620px,50vw);opacity:.08;transform:rotate(10deg)}
 .cx .fq2-l .lead{margin-top:14px}
 .cx .fq2-l .tl{display:inline-flex;align-items:center;gap:6px;margin-top:18px;color:var(--royal);font-weight:800}
-@media(max-width:1100px){.cx .pks{grid-template-columns:repeat(2,minmax(0,1fr))}.cx .vds{grid-template-columns:repeat(3,minmax(0,1fr))}.cx .vd:nth-child(even){transform:none}}
-@media(max-width:1000px){.cx .ab-grid,.cx .fq2{grid-template-columns:minmax(0,1fr)}.cx .ab-v{margin:30px auto 0;max-width:420px}.cx .fq2-l{position:static}.cx .hws{grid-template-columns:minmax(0,1fr)}.cx .hws::before,.cx .hws::after{display:none}.cx .ab-bs{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cx .pks,.cx .vds{grid-template-columns:repeat(2,minmax(0,1fr))}.cx .pk{min-height:170px}}
+@media(max-width:1100px){.cx .vds{grid-template-columns:repeat(3,minmax(0,1fr))}.cx .vd:nth-child(even){transform:none}}
+@media(max-width:1000px){.cx .ab-grid,.cx .fq2{grid-template-columns:minmax(0,1fr)}.cx .ab-v{margin:30px auto 0;max-width:420px}.cx .fq2-l{position:static}.cx .ab-bs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cx .pks,.cx .vds{grid-template-columns:repeat(2,minmax(0,1fr))}.cx .pk{min-height:170px}}
+/* ---- responsive (tablet / phone) ---- */
+@media(max-width:1000px){.cx .apl-grid{grid-template-columns:minmax(0,1fr)}.cx .apl-l{position:static}.cx .fcard{margin-top:10px}.cx .ab-ph{transform:rotate(2deg)}.cx .ab-top{margin-bottom:34px}.cx .hs{padding-bottom:34px}}
+@media(max-width:700px){.cx .hws{grid-template-columns:minmax(0,1fr)}.cx .hws::before,.cx .hws::after{display:none}}
+@media(max-width:900px){
+ .cx .pt{min-width:620px}
+ .cx .pt th,.cx .pt td{padding:14px 12px}
+ .cx .pt thead th:first-child{width:122px}
+ .cx .pt thead th:first-child,.cx .pt tbody th{position:sticky;left:0;z-index:2;background:#fff;box-shadow:1px 0 0 var(--line),6px 0 12px -8px rgba(11,26,63,.25)}
+ .cx .pt tbody tr:nth-child(even)>th{background:#F8FAFE}
+ .cx .pt thead th b{margin-left:0;font-size:28px}
+ .cx .pt thead th+th::before{left:12px;right:12px}
+ .cx .pt tbody th{font-size:13.5px}
+ .cx .pt-price td{font-size:21px}.cx .pt-main td{font-size:25px}
+ .cx .pt-time td{font-size:13.5px}.cx .pt-lang td{font-size:13px}
+ .cx .pr-foot{font-size:13.5px}
+}
+@media(max-width:760px){.cx .sws{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:900px){.cx .pt-hint{display:none}}
+@media(max-width:660px){.cx .pt-hint{display:block}}
+@media(max-width:600px){
+ .cx .ab h1{font-size:clamp(40px,11.5vw,52px)}
+ .cx .ab h1 .fast i{display:none}
+ .cx .ab .btns{flex-wrap:wrap}
+ .cx .ab .btns .b{flex:1 1 auto;justify-content:center}
+ .cx .ab-v{max-width:340px}
+ .cx .ab-b{padding:14px;font-size:14.5px}
+ .cx .ab-bs{padding-bottom:56px}
+ .cx .pk-i{width:78px;height:78px}.cx .pk-i .i{width:30px;height:30px}.cx .pk h3{font-size:16.5px;margin-top:20px}
+ .cx .pks{gap:30px 12px}
+ .cx .swc{padding:14px}
+ .cx .vds{gap:12px}
+ .cx .apl .h2{font-size:clamp(32px,9vw,40px)}
+ .cx .reach{padding:18px}
+ .cx .reach a{padding:12px 6px}
+ .cx .reach b{font-size:15px}
+ .cx .reach .go{display:none}
+ .cx .reach .ico{width:40px;height:40px}
+ .cx .fcard{padding:8px;border-radius:24px}
+}
 @media(prefers-reduced-motion:reduce){.cx .rb ul,.cx .hws::after,.cx .ab h1 .fast i{animation:none}.cx .ab h1 .hl::before{animation:none;transform:skewX(-6deg)}}
 
 /* this page's hero runs under the floating navbar */
@@ -442,7 +476,7 @@
   <svg class="ab-art" viewBox="0 0 480 480" aria-hidden="true"><path fill="#448CC6" d="M149 17h212v446H149z"/><path fill="#FFCC00" d="M60 119H216V265H178A38 38 0 0 0 216 303V360A156 160 0 0 1 60 200Z"/><path fill="#FF0000" d="M263 119A155 171 0 0 1 418 290V360H263V215H303A40 40 0 0 0 263 175Z"/></svg>
   <div class="w ab-grid">
     <div>
-      <h1 class="rv"><span>Certified Translations.</span><span><span class="hl">Done Right.</span></span><span><span class="fast"><i></i><i></i><i></i>Done Fast.</span></span></h1>
+      <h1 class="rv"><span>Certified Translations.</span><span><span class="hl">Done Right.</span></span><span><span class="fast">Done Fast.</span></span></h1>
       <p class="lead rv d1">Certified, sworn, and notarized translations for apostille providers nationwide.</p>
       <div class="btns rv d2"><a class="b b-sun" href="#order">Try One Page Free<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b b-glass" href="#rates">Our Pricing</a></div>
     </div>
