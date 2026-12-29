@@ -443,16 +443,37 @@
 @media(max-width:900px){.cx .pt-hint{display:none}}
 @media(max-width:660px){.cx .pt-hint{display:block}}
 @media(max-width:600px){
- .cx .ab h1{font-size:clamp(40px,11.5vw,52px)}
- .cx .ab h1 .fast i{display:none}
+ .cx .ab-top{margin-bottom:26px}
+ .cx .ab-logo img{width:120px}
+ .cx .ab h1{font-size:clamp(44px,13.4vw,58px);line-height:1}
+ .cx .ab .lead{font-size:17px;margin-top:16px}
  .cx .ab .btns{flex-wrap:wrap}
  .cx .ab .btns .b{flex:1 1 auto;justify-content:center}
- .cx .ab-v{max-width:340px}
- .cx .ab-b{padding:14px;font-size:14.5px}
- .cx .ab-bs{padding-bottom:56px}
- .cx .pk-i{width:78px;height:78px}.cx .pk-i .i{width:30px;height:30px}.cx .pk h3{font-size:16.5px;margin-top:20px}
- .cx .pks{gap:30px 12px}
- .cx .swc{padding:14px}
+ .cx .ab-grid{gap:30px}
+ .cx .ab-v{max-width:none;margin-top:6px}
+ .cx .ab-ph{aspect-ratio:4/3;border-radius:24px;transform:rotate(1.5deg);box-shadow:0 40px 70px -40px rgba(0,0,0,.9),0 0 0 6px rgba(255,255,255,.08)}
+ .cx .ab-bs{gap:8px;padding-bottom:48px}
+ .cx .ab-b{gap:10px;padding:10px 12px;border-radius:14px;font-size:13px}
+ .cx .ab-b small{font-size:11.5px}
+ .cx .ab-b .ico{width:34px;height:34px;border-radius:10px}
+ .cx .ab-b .ico .i{width:17px;height:17px}
+ .cx .ab-b .ico.ata{height:34px;padding:4px 8px}
+ .cx .ab-b .ico.ata img{height:20px}
+ .cx .pks{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:30px}
+ .cx .pk{min-height:0}
+ .cx .pk{flex-direction:row;align-items:center;gap:10px;text-align:left}
+ .cx .pk-i{flex:none;width:44px;height:44px;box-shadow:0 0 0 4px var(--pr)}
+ .cx .pk-i .i{width:20px;height:20px}
+ .cx .pk h3{margin-top:0;font-size:14px;line-height:1.25}
+ .cx .sws{grid-template-columns:minmax(0,1fr);gap:0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+ .cx .swc{display:grid;grid-template-columns:1fr auto;grid-template-areas:"h p" "h t";align-items:center;column-gap:12px;row-gap:2px;padding:12px 16px;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line)}
+ .cx .swc:last-child{border-bottom:0}
+ .cx .swc:hover{transform:none;box-shadow:none;background:#F8FAFE}
+ .cx .swc-h{grid-area:h}
+ .cx .swc h3{font-size:15px}
+ .cx .swc b{grid-area:p;margin-top:0;font-size:20px;text-align:right}
+ .cx .swc span{grid-area:t;justify-content:flex-end;font-size:12px}
+ .cx .swc span .i{width:13px;height:13px}
  .cx .vds{gap:12px}
  .cx .apl .h2{font-size:clamp(32px,9vw,40px)}
  .cx .reach{padding:18px}
@@ -507,7 +528,7 @@
   <div class="w">
     <div class="hc rv"><h2 class="h2">Our Pricing</h2><p class="lead">USD rates for language pairs that include English.</p></div>
     <p class="pt-hint">Swipe across the table to compare all four scopes.</p><div class="pt-scroll rv d1" role="region" aria-label="Translation rates by scope" tabindex="0"><table class="pt"><caption>Certified translation rates in USD</caption><thead><tr><th scope="col">Scope</th><th scope="col"><b>1</b></th><th scope="col"><b>2</b></th><th scope="col"><b>3</b></th><th scope="col"><b>4</b></th></tr></thead><tbody><tr class="pt-price"><th scope="row">FBI background checks,<br>Apostilles</th><td>$19</td><td>$24</td><td>$29</td><td>$34</td></tr><tr class="pt-price pt-main"><th scope="row">Standard page price</th><td>$24</td><td>$29</td><td>$34</td><td>$39</td></tr><tr class="pt-time"><th scope="row">Standard turnaround</th><td><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 business day</td><td><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 business day</td><td><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 business days</td><td><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 business days</td></tr><tr class="pt-lang"><th scope="row">Languages</th><td><p>French, Italian, Portuguese (Brazilian), Portuguese (European), Spanish</p></td><td><p>Albanian, Arabic, Bengali/Bangla, Bosnian (Cyrillic), Bosnian (Latin), Chinese (Simplified), Croatian, Dutch, German, Greek, Hindi, Japanese, Korean, Polish, Romanian, Russian, Serbian (Cyrillic), Serbian (Latin), Slovak, Slovenian/Slovene, Thai, Turkish, Ukrainian, Vietnamese</p><p class="more">and more...</p></td><td><p>Belarusian, Chinese (Traditional), Czech, Georgian, Hebrew, Hungarian, Kyrgyz, Lithuanian, Tajik</p><p class="more">and more...</p></td><td><p>Armenian, Dari, Farsi, Flemish, Swedish</p><p class="more">and more...</p></td></tr></tbody></table></div>
-    <p class="pr-foot rv">Unlisted languages and language pairs without English require a custom quote. Additional services are quoted separately.<br>Pages that are heavily formatted may be subject to additional charges.</p>
+    <p class="pr-foot rv">Unlisted languages and language pairs without English require a custom quote.<br>Additional services are quoted separately.<br>Pages that are heavily formatted may be subject to additional charges.</p>
   </div>
 </section>
 
