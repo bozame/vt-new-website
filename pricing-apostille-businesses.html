@@ -17,11 +17,15 @@
   padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;
   border-top:0!important;border-bottom:0!important;
 }
+:is(.c-section,.c-row,.c-column):has(.vtw-hd)>.inner{padding:0!important;min-height:0!important;max-width:none!important;width:100%!important}
+:is(.c-section,.c-row,.c-column,.c-custom-code,.custom-code-container):has(.vtw-hd){padding-left:0!important;padding-right:0!important;max-width:none!important;width:100%!important}
 html:has(.vtw-hd),body:has(.vtw-hd){overflow-x:clip}
 :is([id^="section-"],[id^="row-"],[id^="col-"],.c-custom-code,.custom-code-container):has(.vtw-hd-space){
   padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;
   border-top:0!important;border-bottom:0!important;
 }
+:is(.c-section,.c-row,.c-column):has(.vtw-hd-space)>.inner{padding:0!important;min-height:0!important;max-width:none!important;width:100%!important}
+:is(.c-section,.c-row,.c-column,.c-custom-code,.custom-code-container):has(.vtw-hd-space){padding-left:0!important;padding-right:0!important;max-width:none!important;width:100%!important}
 html:has(.vtw-hd-space),body:has(.vtw-hd-space){overflow-x:clip}
 .vtw-hd{
   --deep:#0A1430;--night:#0B1A3F;--cobalt:#1F4FE0;--cobalt-d:#1A40B8;--sun:#F6B91C;--red:#EF2B2D;
@@ -263,7 +267,7 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
         </li>
         <li class="vtw-hd-item">
           <button class="vtw-hd-top" type="button" aria-haspopup="true">Company<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="vtw-hd-panel"><div class="vtw-hd-col"><ul><li><a href="about-us.html"><span>About Us</span></a></li><li><span class="vtw-nolink"><span>Reviews</span></span></li><li><a href="#"><span>FAQ / Help</span></a></li>  <!-- URL PENDING --><li><a href="#"><span>Blog</span></a></li>  <!-- URL PENDING --></ul></div></div>
+          <div class="vtw-hd-panel"><div class="vtw-hd-col"><ul><li><a href="about-us.html"><span>About Us</span></a></li><li><span class="vtw-nolink"><span>Reviews</span></span></li><li><span class="vtw-nolink"><span>FAQ / Help</span></span></li><li><span class="vtw-nolink"><span>Blog</span></span></li></ul></div></div>
         </li>
         <li class="vtw-hd-item"><a class="vtw-hd-top" href="pricing.html">Pricing</a></li>
       </ul>
@@ -277,7 +281,7 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
         <nav aria-label="Mobile navigation">
           <details class="vtw-hd-acc"><summary>Services<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><p class="vtw-hd-gt">Translation services</p><ul><li><a href="certified-translations.html"><span>Certified Translations</span></a></li><li><span class="vtw-nolink"><span>Standard Translations</span></span></li><li><a href="sworn-translation.html"><span>Sworn Translations</span></a></li></ul><p class="vtw-hd-gt">For Businesses</p><ul><li><a href="become-our-partner.html"><span>Partnerships</span></a></li><li><a href="white-label.html"><span>White Labeling</span></a></li><li><span class="vtw-hd-soon"><span>Enterprise Translations</span></span></li></ul></div></details>
           <details class="vtw-hd-acc"><summary>Solutions<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><details class="vtw-hd-sub"><summary>Languages<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a class="vtw-hd-all" href="languages.html">View all languages</a><ul><li><a href="languages-spanish.html">Spanish</a></li><li><a href="languages.html#french">French</a></li><li><a href="languages.html#italian">Italian</a></li><li><a href="languages.html#portuguese-brazilian">Portuguese (Brazilian)</a></li><li><a href="languages.html#portuguese-european">Portuguese (European)</a></li><li><a href="languages.html#arabic">Arabic</a></li><li><a href="languages.html#korean">Korean</a></li><li><a href="languages.html#german">German</a></li><li><a href="languages.html#chinese-simplified">Chinese (Simplified)</a></li><li><a href="languages.html#russian">Russian</a></li><li><a href="languages.html#japanese">Japanese</a></li><li><a href="languages.html#vietnamese">Vietnamese</a></li></ul></div></details><details class="vtw-hd-sub"><summary>Documents<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a class="vtw-hd-all" href="documents.html">View all documents</a><ul><li><a href="documents.html#birth-certificate">Birth Certificate</a></li><li><a href="documents.html#marriage-certificate">Marriage Certificate</a></li><li><a href="documents.html#death-certificate">Death Certificate</a></li><li><a href="documents.html#divorce-documents">Divorce Documents</a></li><li><a href="documents.html#passport">Passport</a></li><li><a href="documents.html#diploma">Diploma</a></li><li><a href="documents.html#academic-transcripts">Academic Transcripts</a></li><li><a href="documents-apostille.html">Apostille</a></li><li><a href="documents.html#affidavit">Affidavit</a></li><li><a href="documents.html#background-check">Background Check</a></li><li><a href="documents.html#drivers-license">Driver&#x27;s License</a></li><li><a href="documents.html#bank-statement">Bank Statement</a></li></ul></div></details><details class="vtw-hd-sub"><summary>Industries<svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a class="vtw-hd-all" href="industries.html">View all industries</a><ul><li><a href="industries-legal.html">Legal</a></li><li><a href="industries-immigration-lawyers.html">Immigration</a></li><li><a href="industries.html#education">Education</a></li><li><a href="industries.html#healthcare">Healthcare</a></li><li><a href="industries.html#medical">Medical</a></li><li><a href="industries.html#corporate">Corporate</a></li><li><a href="industries.html#business">Business</a></li><li><a href="industries.html#financial">Financial</a></li><li><a href="industries.html#government">Government</a></li><li><a href="industries.html#real-estate">Real Estate</a></li><li><a href="industries.html#technology">Technology</a></li><li><a href="industries.html#publishing">Publishing</a></li></ul></div></details></div></details>
-          <details class="vtw-hd-acc"><summary>Company<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><ul><li><a href="about-us.html"><span>About Us</span></a></li><li><span class="vtw-nolink"><span>Reviews</span></span></li><li><a href="#"><span>FAQ / Help</span></a></li>  <!-- URL PENDING --><li><a href="#"><span>Blog</span></a></li>  <!-- URL PENDING --></ul></div></details>
+          <details class="vtw-hd-acc"><summary>Company<svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><ul><li><a href="about-us.html"><span>About Us</span></a></li><li><span class="vtw-nolink"><span>Reviews</span></span></li><li><span class="vtw-nolink"><span>FAQ / Help</span></span></li><li><span class="vtw-nolink"><span>Blog</span></span></li></ul></div></details>
           <a class="vtw-hd-acc-link" href="pricing.html">Pricing</a>
         </nav>
       </div>
@@ -335,6 +339,8 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
   padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;
   border-top:0!important;border-bottom:0!important;
 }
+:is(.c-section,.c-row,.c-column):has(.vtw)>.inner{padding:0!important;min-height:0!important;max-width:none!important;width:100%!important}
+:is(.c-section,.c-row,.c-column,.c-custom-code,.custom-code-container):has(.vtw){padding-left:0!important;padding-right:0!important;max-width:none!important;width:100%!important}
 html:has(.vtw),body:has(.vtw){overflow-x:clip}
 .vtw{
   --deep:#0A1430;--night:#0B1A3F;--cobalt:#1F4FE0;--cobalt-d:#1A40B8;--sun:#F6B91C;--red:#EF2B2D;
@@ -2048,6 +2054,8 @@ html:has(.vap),body:has(.vap){overflow-x:clip}
   padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;
   border-top:0!important;border-bottom:0!important;
 }
+:is(.c-section,.c-row,.c-column):has(.vtw-ft)>.inner{padding:0!important;min-height:0!important;max-width:none!important;width:100%!important}
+:is(.c-section,.c-row,.c-column,.c-custom-code,.custom-code-container):has(.vtw-ft){padding-left:0!important;padding-right:0!important;max-width:none!important;width:100%!important}
 html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
 .vtw-ft{
   --deep:#0A1430;--night:#0B1A3F;--cobalt:#1F4FE0;--cobalt-d:#1A40B8;--sun:#F6B91C;--red:#EF2B2D;
@@ -2114,16 +2122,16 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
       <h3>Services</h3>
       <ul>
           <li><a href="https://visatranslators.com/certified-translations">Certified Translations</a></li>
-          <li><a href="https://visatranslators.com/our-services">Standard Translations</a></li>
+          <li><a href="https://visatranslators.com/">Standard Translations</a></li>
           <li><a href="https://visatranslators.com/sworn-translation">Sworn Translations</a></li>
       </ul>
     </nav>
     <nav aria-label="Solutions">
       <h3>Solutions</h3>
       <ul>
-          <li><a href="https://visatranslators.com/our-services">Documents</a></li>
-          <li><a href="https://visatranslators.com/our-services">Languages</a></li>
-          <li><a href="https://visatranslators.com/our-services">Industries</a></li>
+          <li><a href="https://visatranslators.com/">Documents</a></li>
+          <li><a href="https://visatranslators.com/">Languages</a></li>
+          <li><a href="https://visatranslators.com/">Industries</a></li>
       </ul>
     </nav>
     <nav aria-label="Company">
