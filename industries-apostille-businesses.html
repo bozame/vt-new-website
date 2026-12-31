@@ -459,21 +459,19 @@
  .cx .ab-b .ico .i{width:17px;height:17px}
  .cx .ab-b .ico.ata{height:34px;padding:4px 8px}
  .cx .ab-b .ico.ata img{height:20px}
- .cx .pks{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:30px}
+ .cx .pks{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;margin-top:32px}
  .cx .pk{min-height:0}
- .cx .pk{flex-direction:row;align-items:center;gap:10px;text-align:left}
- .cx .pk-i{flex:none;width:44px;height:44px;box-shadow:0 0 0 4px var(--pr)}
- .cx .pk-i .i{width:20px;height:20px}
- .cx .pk h3{margin-top:0;font-size:14px;line-height:1.25}
- .cx .sws{grid-template-columns:minmax(0,1fr);gap:0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden}
- .cx .swc{display:grid;grid-template-columns:1fr auto;grid-template-areas:"h p" "h t";align-items:center;column-gap:12px;row-gap:2px;padding:12px 16px;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line)}
- .cx .swc:last-child{border-bottom:0}
- .cx .swc:hover{transform:none;box-shadow:none;background:#F8FAFE}
- .cx .swc-h{grid-area:h}
- .cx .swc h3{font-size:15px}
- .cx .swc b{grid-area:p;margin-top:0;font-size:20px;text-align:right}
- .cx .swc span{grid-area:t;justify-content:flex-end;font-size:12px}
- .cx .swc span .i{width:13px;height:13px}
+ .cx .pk-i{width:60px;height:60px;box-shadow:0 0 0 5px var(--pr)}
+ .cx .pk-i .i{width:24px;height:24px}
+ .cx .pk h3{margin-top:14px;font-size:14.5px;line-height:1.3}
+ .cx .sws{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .cx .swc{padding:12px;gap:4px;border-radius:14px}
+ .cx .swc-h{gap:8px}
+ .cx .swc-h img{width:24px;height:16px}
+ .cx .swc h3{font-size:13.5px;line-height:1.25}
+ .cx .swc b{margin-top:4px;font-size:21px}
+ .cx .swc span{font-size:11.5px;gap:5px}
+ .cx .swc span .i{width:12px;height:12px}
  .cx .vds{gap:12px}
  .cx .apl .h2{font-size:clamp(32px,9vw,40px)}
  .cx .reach{padding:18px}
@@ -487,6 +485,11 @@
 
 /* this page's hero runs under the floating navbar */
 .vtw-hd-space{display:none!important}
+
+/* full width inside the Elite 360 section, row, and column */
+:is(.c-section,.c-row,.c-column,.c-custom-code,.custom-code-container):has(.cx){padding:0!important;margin:0!important;max-width:none!important;width:100%!important;border:0!important}
+:is(.c-section,.c-row,.c-column):has(.cx)>.inner{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+html:has(.cx),body:has(.cx){overflow-x:clip}
 </style>
 
 <div class="cx">
