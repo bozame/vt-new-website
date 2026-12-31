@@ -608,10 +608,40 @@ html body .vtw-hd .vtw-hd-cta:hover svg{transform:translateX(3px)}
 .cx .bk-faq .pm::after{transform:rotate(90deg)}
 .cx .bk-faq details[open] .pm::after{transform:none}
 .cx .bk-faq details p{padding-bottom:22px;font-size:16px}
-@media(max-width:1100px){.cx .bk-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.cx .bk-steps li::after{display:none}.cx .bk-keep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px) and (min-width:601px){.cx .bk-steps{display:flex;flex-wrap:wrap;justify-content:center}.cx .bk-steps li{flex:0 0 calc((100% - 36px)/3)}}
+@media(max-width:1100px){.cx .bk-steps li::after{display:none}.cx .bk-keep{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:960px){.cx .bkh-g,.cx .bk-gen,.cx .bk-smp{grid-template-columns:minmax(0,1fr)}.cx .bk-stage{min-height:470px}.cx .bk{width:min(48vw,240px)}.cx .bk-why{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.cx .bk-keep,.cx .bk-why,.cx .bk-gen ul{grid-template-columns:minmax(0,1fr)}.cx .bk-steps{grid-template-columns:minmax(0,1fr)}.cx .bk{width:min(46vw,200px)}.cx .bk-stage{min-height:420px}
   .cx .bk.open{transform:translateX(50%)}.cx .bk-pg{padding:20px 16px 20px 20px;gap:8px}.cx .bk-pg>span{font-size:20px}.cx .bk-f{padding:20px 16px 18px 26px}.cx .bk-f .bk-t{font-size:22px}.cx .bk-f .bk-st{font-size:11.5px}.cx .bkh h1{font-size:clamp(40px,11vw,52px)}}
+@media(max-width:600px){
+  .cx .bkh{padding-bottom:56px}
+  .cx .bkh h1{font-size:clamp(44px,12.4vw,56px)}
+  .cx .bkh .lead{font-size:17px}
+  .cx .bk-aud{gap:8px;margin-top:26px}
+  .cx .bk-aud span{padding:6px 11px;font-size:12.5px}
+  .cx .bk-stage{min-height:380px;margin-top:6px}
+  .cx .bk-note{margin-top:40px}
+  .cx .bk-keep{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cx .bk-keep li{padding:18px 14px;text-align:center}
+  .cx .bk-keep .ico{margin-inline:auto;width:52px;height:52px}
+  .cx .bk-keep h3{margin-top:12px;font-size:17px}
+  .cx .bk-keep p{font-size:13.5px;line-height:1.5}
+  .cx .bk-gen li{padding:13px 16px}
+  .cx .bk-gen b{font-size:15px}.cx .bk-gen li span{font-size:13px}
+  .cx .bk-steps{gap:10px}
+  .cx .bk-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start;padding:16px 16px}
+  .cx .bk-steps .ico{grid-row:1/3;width:44px;height:44px;border-radius:13px}
+  .cx .bk-steps .ico .i{width:20px;height:20px}
+  .cx .bk-steps h3{margin-top:0;font-size:17px}
+  .cx .bk-steps p{margin-top:2px;font-size:14px}
+  .cx .bk-steps .no{top:14px;right:16px;font-size:24px}
+  .cx .bk-smp{padding:26px 20px;border-radius:22px}
+  .cx .bk-smp li{padding:14px 16px}
+  .cx .bk-why{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cx .bk-why li{flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 12px}
+  .cx .bk-why h3{font-size:15px}.cx .bk-why p{font-size:13px;line-height:1.5}
+  .cx .bk-faq details{padding:0 18px}.cx .bk-faq summary{font-size:16px;padding:16px 0}
+}
 
 /* this page's hero runs under the floating navbar */
 .vtw-hd-space{display:none!important}
