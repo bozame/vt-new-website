@@ -1280,10 +1280,12 @@ html:has(.vtw-ft),body:has(.vtw-ft){overflow-x:clip}
 /* preview: pages that aren't in this site are shown without a link */
 .vtw-nolink{cursor:default!important}
 .vtw .b.vtw-nolink,.vtw .tl.vtw-nolink,.vtw .chip.vtw-nolink{opacity:.55}
-.vtw-hd .vtw-hd-panel span.vtw-nolink{display:block;padding:10px 14px;opacity:.55}
-.vtw-hd .vtw-hd-panel span.vtw-nolink>span{display:block;font-size:15px;font-weight:700;color:var(--night)}
+.vtw-hd .vtw-hd-panel span.vtw-nolink{display:flex;align-items:center;padding:10px 14px}
+.vtw-hd .vtw-hd-panel span.vtw-nolink>span{display:block;font-size:15px;font-weight:700;color:var(--night);opacity:.55}
+.vtw-hd span.vtw-nolink::after{content:"Soon";font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:4px 7px;border-radius:999px;margin-left:8px;white-space:nowrap;background:#FFF4CC;color:#8A6200}
+.vtw-hd .vtw-hd-acc span.vtw-nolink::after{background:rgba(255,201,40,.18);color:#FFD465}
 .vtw-hd .vtw-hd-panel span.vtw-nolink>small{display:block;margin-top:1px;color:var(--muted);font-size:13px;line-height:1.4}
-.vtw-hd .vtw-hd-acc span.vtw-nolink{display:block;padding:10px 4px;color:rgba(255,255,255,.5);font-size:16px;font-weight:600}
+.vtw-hd .vtw-hd-acc span.vtw-nolink{display:flex;align-items:center;padding:10px 4px;color:rgba(255,255,255,.5);font-size:16px;font-weight:600}
 .vtw-ft li span.vtw-nolink{color:var(--mist);opacity:.6}
 .vtw .float-list span.vtw-nolink{display:flex;align-items:center;gap:12px;padding:11px 12px;margin-top:4px;border-radius:12px;font-weight:700;font-size:15px;color:var(--night);opacity:.55}
 .vtw .float-list span.vtw-nolink>svg:last-child{margin-left:auto;width:16px;height:16px;color:var(--cobalt)}
